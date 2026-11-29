@@ -45,13 +45,16 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
 
             a = SimpleNamespace(out=str(tmp / "profiles.json"), lengths=[64, 128, 256],
                 output_tokens=4, suffix_tokens=16, reps=2, warmup_reps=1, timeout_s=10,
-                gpu_cache_tokens=512, tpu_cache_tokens=512)
+                gpu_cache_tokens=512, tpu_cache_tokens=512, parallel_probe_k=4, parallel_probe_tokens=64,
+                tpu_parallelism=3)
             with patch("httpx.AsyncClient", client), patch("scripts.profile_backends.MODEL", MODEL), \
                     patch("scripts.profile_backends.BACKENDS", BACKENDS), \
                     patch("replay.replay.router_mod.MODEL", MODEL), patch("replay.replay.router_mod.BACKENDS", BACKENDS):
                 await profile(a)
                 measured = json.loads(Path(a.out).read_text())
                 self.assertEqual(len(measured["backends"]["gpu"]["samples"]), 6)
+                self.assertTrue(1 <= measured["backends"]["gpu"]["queue_parallelism"] <= 4)
+                self.assertEqual(measured["backends"]["tpu"]["queue_parallelism"], 3)
                 Profiles(measured, MODEL, BACKENDS).validate_lengths([64, 128, 256])
                 trace = tmp / "trace.jsonl"
                 trace.write_text("\n".join(json.dumps({"wf_id": f"w{i}", "steps": [

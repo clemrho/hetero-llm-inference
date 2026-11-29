@@ -1,0 +1,23 @@
+http://127.0.0.1:8000 serves ['Qwen/Qwen3-4B']
+  cold ok (228.3 ms), sending warm request (prefix-cache hit)...
+  cold:   228.3 ms  prompt_tokens=3028  cached_tokens=0
+  warm:    85.9 ms  prompt_tokens=3028  cached_tokens=3008
+OK  speedup cold/warm = 2.7x
+http://127.0.0.1:8001 serves ['Qwen/Qwen3-4B']
+  cold ok (311.0 ms), sending warm request (prefix-cache hit)...
+  cold:   311.0 ms  prompt_tokens=3030  cached_tokens=0
+  warm:   255.3 ms  prompt_tokens=3030  cached_tokens=3008
+OK  speedup cold/warm = 1.2x
+tpu median probe ms: 0.9678395001628814
+ec2_l40s median probe ms: 113.8687074999325
+gpu n=1024: cold=0.2261s warm=0.1923s cached=960 decode=0.01231s/token
+gpu n=2048: cold=0.2582s warm=0.2269s cached=1984 decode=0.01268s/token
+gpu n=4096: cold=0.3574s warm=0.2272s cached=4032 decode=0.01358s/token
+gpu n=8192: cold=0.5753s warm=0.3104s cached=8128 decode=0.01406s/token
+gpu n=16128: cold=1.5807s warm=0.5628s cached=16064 decode=0.01630s/token
+tpu n=1024: cold=0.0583s warm=0.0216s cached=992 decode=0.01229s/token
+tpu n=2048: cold=0.1094s warm=0.0236s cached=2016 decode=0.01246s/token
+tpu n=4096: cold=0.2269s warm=0.0270s cached=4064 decode=0.01299s/token
+tpu n=8192: cold=0.5095s warm=0.0327s cached=8160 decode=0.01371s/token
+tpu n=16128: cold=1.2503s warm=0.0449s cached=16096 decode=0.01489s/token
+saved measured profiles to /home/jovyan/hetero-llm-inference/logs/profiles_16384.json

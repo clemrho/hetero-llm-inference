@@ -1,0 +1,104 @@
+wrote 12 workflows -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12.jsonl   (max_model_len=16384)
+steps  ctx0   n kept steps  max ctx truncated
+    3  2048   3        [3]     3267      0/3
+    3  8192   3        [3]     9385      0/3
+    5  2048   3        [5]     4234      0/3
+    5  8192   3        [5]    10461      0/3
+total LLM calls=48, total tool wait=20s (lower bound on a concurrency-1 run, before any LLM time)
+trace /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12.jsonl: 12 workflows, 48 LLM calls; backends {'gpu': 'http://127.0.0.1:8001', 'tpu': 'http://127.0.0.1:8000'}
+GPU_ONLY_c4_r0: 12/12 workflows in 19.9s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/GPU_ONLY_c4_r0.jsonl
+TPU_ONLY_c4_r0: 12/12 workflows in 19.4s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/TPU_ONLY_c4_r0.jsonl
+LB_c4_r0: 12/12 workflows in 19.5s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/LB_c4_r0.jsonl
+FF_c4_r0: 12/12 workflows in 20.7s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/FF_c4_r0.jsonl
+CA_c4_r0: 12/12 workflows in 19.1s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/CA_c4_r0.jsonl
+RR_c4_r0: 12/12 workflows in 19.5s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/RR_c4_r0.jsonl
+PROFILE_c4_r0: 12/12 workflows in 19.3s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/PROFILE_c4_r0.jsonl
+GAPSHIFT_c4_r0: 12/12 workflows in 17.3s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/GAPSHIFT_c4_r0.jsonl
+GPU_ONLY_c8_r0: 12/12 workflows in 14.8s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/GPU_ONLY_c8_r0.jsonl
+TPU_ONLY_c8_r0: 12/12 workflows in 15.6s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/TPU_ONLY_c8_r0.jsonl
+LB_c8_r0: 12/12 workflows in 13.9s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/LB_c8_r0.jsonl
+FF_c8_r0: 12/12 workflows in 13.5s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/FF_c8_r0.jsonl
+CA_c8_r0: 12/12 workflows in 12.6s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/CA_c8_r0.jsonl
+RR_c8_r0: 12/12 workflows in 14.8s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/RR_c8_r0.jsonl
+PROFILE_c8_r0: 12/12 workflows in 12.7s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/PROFILE_c8_r0.jsonl
+GAPSHIFT_c8_r0: 12/12 workflows in 13.1s -> /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/GAPSHIFT_c8_r0.jsonl
+      CA /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/CA_c4_r0.jsonl
+    calls=48 makespan=19.13s wf_mean=5.396s wf_p50/p95=5.297/7.230s
+    ttft p50/p99=0.289/1.285s cache_hit=71.7% (reference 71.9%)
+    devices={'tpu': 21, 'gpu': 27} wf_switched=0/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+      CA /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/CA_c8_r0.jsonl
+    calls=48 makespan=12.55s wf_mean=5.920s wf_p50/p95=6.057/7.707s
+    ttft p50/p99=0.251/1.730s cache_hit=71.7% (reference 71.9%)
+    devices={'tpu': 24, 'gpu': 24} wf_switched=0/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+      FF /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/FF_c4_r0.jsonl
+    calls=48 makespan=20.66s wf_mean=6.089s wf_p50/p95=6.529/8.152s
+    ttft p50/p99=0.239/1.380s cache_hit=71.6% (reference 71.9%)
+    devices={'gpu': 48} wf_switched=0/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+      FF /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/FF_c8_r0.jsonl
+    calls=48 makespan=13.50s wf_mean=6.681s wf_p50/p95=7.016/8.861s
+    ttft p50/p99=0.323/1.452s cache_hit=57.8% (reference 71.9%)
+    devices={'tpu': 21, 'gpu': 27} wf_switched=7/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+GAPSHIFT /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/GAPSHIFT_c4_r0.jsonl
+    calls=48 makespan=17.32s wf_mean=5.154s wf_p50/p95=5.356/6.538s
+    ttft p50/p99=0.188/0.830s cache_hit=66.2% (reference 71.9%)
+    devices={'tpu': 27, 'gpu': 21} wf_switched=5/12 failed_wf=0 failed_attempts=0
+    prewarm=1/1 extra_uncached_tokens=2048 unmeasured_attempts=0
+GAPSHIFT /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/GAPSHIFT_c8_r0.jsonl
+    calls=48 makespan=13.07s wf_mean=6.355s wf_p50/p95=6.706/8.332s
+    ttft p50/p99=0.300/1.245s cache_hit=58.2% (reference 71.9%)
+    devices={'gpu': 21, 'tpu': 27} wf_switched=9/12 failed_wf=0 failed_attempts=0
+    prewarm=2/2 extra_uncached_tokens=8770 unmeasured_attempts=0
+GPU_ONLY /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/GPU_ONLY_c4_r0.jsonl
+    calls=48 makespan=19.91s wf_mean=6.021s wf_p50/p95=6.438/7.952s
+    ttft p50/p99=0.264/1.414s cache_hit=71.6% (reference 71.9%)
+    devices={'gpu': 48} wf_switched=0/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+GPU_ONLY /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/GPU_ONLY_c8_r0.jsonl
+    calls=48 makespan=14.78s wf_mean=7.747s wf_p50/p95=7.405/10.604s
+    ttft p50/p99=0.285/2.329s cache_hit=71.6% (reference 71.9%)
+    devices={'gpu': 48} wf_switched=0/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+      LB /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/LB_c4_r0.jsonl
+    calls=48 makespan=19.53s wf_mean=5.572s wf_p50/p95=5.302/7.435s
+    ttft p50/p99=0.311/1.254s cache_hit=51.0% (reference 71.9%)
+    devices={'tpu': 23, 'gpu': 25} wf_switched=10/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+      LB /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/LB_c8_r0.jsonl
+    calls=48 makespan=13.85s wf_mean=6.541s wf_p50/p95=6.405/9.223s
+    ttft p50/p99=0.330/1.882s cache_hit=51.1% (reference 71.9%)
+    devices={'tpu': 25, 'gpu': 23} wf_switched=9/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+ PROFILE /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/PROFILE_c4_r0.jsonl
+    calls=48 makespan=19.27s wf_mean=5.473s wf_p50/p95=5.988/7.157s
+    ttft p50/p99=0.285/0.852s cache_hit=56.1% (reference 71.9%)
+    devices={'tpu': 26, 'gpu': 22} wf_switched=8/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+ PROFILE /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/PROFILE_c8_r0.jsonl
+    calls=48 makespan=12.70s wf_mean=6.484s wf_p50/p95=7.408/8.343s
+    ttft p50/p99=0.331/1.252s cache_hit=52.8% (reference 71.9%)
+    devices={'gpu': 22, 'tpu': 26} wf_switched=10/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+      RR /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/RR_c4_r0.jsonl
+    calls=48 makespan=19.53s wf_mean=5.579s wf_p50/p95=5.492/7.561s
+    ttft p50/p99=0.286/1.252s cache_hit=51.6% (reference 71.9%)
+    devices={'tpu': 24, 'gpu': 24} wf_switched=9/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+      RR /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/RR_c8_r0.jsonl
+    calls=48 makespan=14.83s wf_mean=6.896s wf_p50/p95=7.614/9.249s
+    ttft p50/p99=0.327/1.946s cache_hit=51.7% (reference 71.9%)
+    devices={'tpu': 24, 'gpu': 24} wf_switched=10/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+TPU_ONLY /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/TPU_ONLY_c4_r0.jsonl
+    calls=48 makespan=19.37s wf_mean=5.743s wf_p50/p95=6.236/7.815s
+    ttft p50/p99=0.109/1.244s cache_hit=71.8% (reference 71.9%)
+    devices={'tpu': 48} wf_switched=0/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0
+TPU_ONLY /home/jovyan/hetero-llm-inference/logs/ec2_quick12/ec2_quick12/TPU_ONLY_c8_r0.jsonl
+    calls=48 makespan=15.57s wf_mean=8.522s wf_p50/p95=8.313/12.085s
+    ttft p50/p99=0.159/2.098s cache_hit=62.6% (reference 71.9%)
+    devices={'tpu': 48} wf_switched=0/12 failed_wf=0 failed_attempts=0
+    prewarm=0/0 extra_uncached_tokens=0 unmeasured_attempts=0

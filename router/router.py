@@ -42,8 +42,11 @@ class GapConfig:
     gap_estimate_s: float = 1.0
     growth_tokens: int = 512
     output_tokens: int = 32
-    max_prewarms: int = 1
-    prewarm_max_inflight: int = 1
+    # Up to 4 concurrent pre-warms. A destination may have up to 8 requests in
+    # flight; its queue is already part of the rebuild-time constraint, so the
+    # old limit (1) blocked almost every pre-warm at concurrency >= 8.
+    max_prewarms: int = 4
+    prewarm_max_inflight: int = 8
     prewarm_timeout_s: float = 5.0
     cache_ttl_s: float = 30.0
     arrival_recheck: bool = True
@@ -53,6 +56,9 @@ class GapConfig:
     prewarm_failure_cooldown_s: float = 2.0
     queue_overdue_s: float = 0.01
     partial_prewarm: bool = True
+    # Weight of the eviction cost: placing a prefix on a full cache evicts other
+    # active workflows' prefixes (LRU), which they must recompute later. 0 disables.
+    eviction_weight: float = 1.0
 
     def __post_init__(self):
         for key, value in asdict(self).items():
@@ -79,6 +85,8 @@ class Router:
         self.pending = {k: {} for k in self.backends}
         self.pending_service = {k: {} for k in self.backends}
         self.residency = {k: OrderedDict() for k in self.backends}
+        # Cache capacity learned online from cached_tokens feedback (None = unknown).
+        self.learned_capacity = {k: None for k in self.backends}
         self.home, self.previous_lengths, self.growth = {}, {}, {}
         self.last_output, self.gap_history = {}, {}
         self.shared_gaps = GapHistory()
@@ -105,11 +113,72 @@ class Router:
             return 0
         return min(n, entry[0])
 
+    def _capacity(self, dev):
+        """Smallest known KV capacity: profile value and/or online estimate."""
+        known = [c for c in (self.profiles.devices[dev].get("cache_capacity_tokens") if self.profiles else None,
+                             self.learned_capacity.get(dev)) if c is not None]
+        return min(known) if known else None
+
+    def _resident_tokens(self, dev):
+        now = time.monotonic()
+        return sum(n for n, t in self.residency[dev].values() if now - t <= self.config.cache_ttl_s)
+
+    def _learn_capacity(self, dev, wf_id, n, predicted, actual):
+        """Correct the cache model with the engine's real cached_tokens.
+
+        A predicted hit that comes back as a miss means the engine evicted it while
+        the table held `resident` tokens, so the real capacity is below that. A hit
+        with more resident tokens than the estimate means the estimate was too low.
+        """
+        if predicted < 256 or actual is None:
+            return
+        resident = self._resident_tokens(dev)
+        old = self.learned_capacity[dev]
+        if actual < 0.5 * predicted:
+            new = max(n, int(0.9 * resident))
+            if old is None or new < old:
+                self.learned_capacity[dev] = new
+        elif actual >= 0.9 * predicted and old is not None and resident > old:
+            self.learned_capacity[dev] = resident
+        if self.learned_capacity[dev] != old:
+            self.event(kind="capacity_update", dev=dev, wf_id=wf_id, predicted_cached=predicted,
+                       actual_cached=actual, resident_tokens=resident, old=old,
+                       new=self.learned_capacity[dev])
+
+    def _eviction_penalty(self, dev, wf_id, n):
+        """Recompute cost this placement pushes onto other active workflows.
+
+        If the device's modelled cache cannot hold `n` more tokens, the LRU prefixes
+        of other live workflows are evicted; each one's next call pays cold instead
+        of warm prefill. Unknown capacity -> no penalty.
+        """
+        capacity = self._capacity(dev)
+        if capacity is None or self.config.eviction_weight == 0:
+            return 0.0
+        now = time.monotonic()
+        others = [(w, tokens) for w, (tokens, t) in self.residency[dev].items()
+                  if w != wf_id and w in self.home and now - t <= self.config.cache_ttl_s]
+        need = sum(tokens for _, tokens in others) + n - capacity
+        penalty = 0.0
+        for _, tokens in others:  # OrderedDict order = least recently used first
+            if need <= 0:
+                break
+            penalty += max(0.0, self.profiles.service(dev, tokens, 0, 1) -
+                           self.profiles.service(dev, tokens, tokens, 1))
+            need -= tokens
+        return self.config.eviction_weight * penalty
+
+    def _arrival_cost(self, dev, wf_id, n, output):
+        cost = self._cost(dev, wf_id, n, output)
+        if self.cached(dev, wf_id, n) < n:
+            cost += self._eviction_penalty(dev, wf_id, n)
+        return cost
+
     def _remember(self, dev, wf_id, n):
         cache = self.residency[dev]
         cache[wf_id] = (n, time.monotonic())
         cache.move_to_end(wf_id)
-        capacity = self.profiles.devices[dev].get("cache_capacity_tokens") if self.profiles else None
+        capacity = self._capacity(dev) if self.profiles else None
         if capacity is not None:
             while cache and sum(v[0] for v in cache.values()) > capacity:
                 cache.popitem(last=False)
@@ -158,7 +227,7 @@ class Router:
         if self.profiles:
             healthy = [d for d in self.backends if time.monotonic() >= self.backend_failed_until[d]]
             eligible = healthy or list(self.backends)
-            costs = {d: self._cost(d, wf_id, n, output) for d in eligible}
+            costs = {d: self._arrival_cost(d, wf_id, n, output) for d in eligible}
             best = min(costs, key=lambda d: (costs[d], d != FAST))
             home = self.home.get(wf_id)
             fixed_home = self.policy == "GAPSHIFT" and not self.config.arrival_recheck
@@ -186,6 +255,8 @@ class Router:
             result = await completion(self.client, url, self.model, prompt, max_tokens, wf_id)
             rec = {**base, **result, "status": "ok"}
             if self.profiles:
+                if kind == "call" and estimated_cache:
+                    self._learn_capacity(dev, wf_id, n, estimated_cache, result.get("cached_tokens"))
                 self._remember(dev, wf_id, result["prompt_tokens"] or n)
                 self.backend_failed_until[dev] = 0.0
             self.event(**rec)
@@ -211,7 +282,7 @@ class Router:
         n = len(prompt)
         dev = self.pick(wf_id, n, max_tokens)
         if self.profiles:
-            costs = {d: self._cost(d, wf_id, n, max_tokens) for d in self.backends}
+            costs = {d: self._arrival_cost(d, wf_id, n, max_tokens) for d in self.backends}
             self.event(kind="route_decision", wf_id=wf_id, step=step, home=self.home.get(wf_id),
                        selected=dev, costs_s=costs, arrival_recheck=self.config.arrival_recheck)
         rec = await self._request(dev, wf_id, step, prompt, max_tokens, "call")
@@ -244,7 +315,10 @@ class Router:
         candidates = []
         rejected = []
         for dev in self.backends:
-            if dev == h or self.inflight[dev] > self.config.prewarm_max_inflight:
+            if dev == h:
+                continue
+            if self.inflight[dev] > self.config.prewarm_max_inflight:
+                rejected.append("destination_busy")
                 continue
             if dev not in direct_costs:
                 rejected.append("backend_unavailable")
@@ -252,8 +326,9 @@ class Router:
             if time.monotonic() < self.prewarm_blocked_until[dev]:
                 rejected.append("prewarm_cooldown")
                 continue
-            capacity = self.profiles.devices[dev].get("cache_capacity_tokens")
+            capacity = self._capacity(dev)
             if capacity is not None and len(prompt) > capacity:
+                rejected.append("exceeds_cache_capacity")
                 continue
             cached = self.cached(dev, wf_id, len(prompt))
             if cached >= len(prompt):
@@ -281,7 +356,8 @@ class Router:
                 warm = self._cost(dev, wf_id, n, out, after_s=gap, cached=length)
                 extra_work = max(0.0, self.profiles.service(dev, length, min(cached, length), 1) -
                                  self.profiles.service(dev, length, length, 1))
-                penalty = self.config.prewarm_work_weight * extra_work
+                penalty = (self.config.prewarm_work_weight * extra_work +
+                           self._eviction_penalty(dev, wf_id, length))
                 candidates.append((warm + penalty, dev, rebuild, uncached, penalty, length))
         if not candidates:
             return None, {"reason": rejected[0] if rejected else "destination_busy_or_capacity",
@@ -352,7 +428,7 @@ class Router:
             mapping.pop(wf_id, None)
         if self.profiles:
             for dev, cache in self.residency.items():
-                if self.profiles.devices[dev].get("cache_capacity_tokens") is None:
+                if self._capacity(dev) is None:
                     cache.pop(wf_id, None)
 
     async def close(self):

@@ -25,6 +25,22 @@ def tokens(seed, count):
     return [rng.randrange(1000, 150000) for _ in range(count)]
 
 
+async def effective_parallelism(client, url, k, n, output_tokens):
+    """How many requests the engine serves at once: k * single latency / k-batch time.
+
+    vLLM batches requests, so a queue model with one lane overestimates waiting time.
+    """
+    async def one():
+        tag = f"parallel-{uuid.uuid4().hex}"
+        return await completion(client, url, MODEL, tokens(tag, n), output_tokens, tag)
+    await one()  # compile/warm this shape
+    single = statistics.median([(await one())["latency_s"] for _ in range(3)])
+    start = time.perf_counter()
+    await asyncio.gather(*(one() for _ in range(k)))
+    batch = time.perf_counter() - start
+    return max(1, min(k, round(k * single / batch))), single, batch
+
+
 async def profile(a):
     data = {"version": 1, "model": MODEL, "created_at": time.time(),
             "notes": "Client-measured seconds, including network; unloaded engine required.",
@@ -107,6 +123,17 @@ async def profile(a):
                 info["points"].append(point)
                 print(f"{dev} n={n}: cold={point['cold_ttft_s']:.4f}s warm={point['warm_ttft_s']:.4f}s "
                       f"cached={point['warm_cached_tokens']:.0f} decode={point['decode_s_per_token']:.5f}s/token", flush=True)
+            override = getattr(a, f"{dev}_parallelism", None)
+            if override:
+                info["queue_parallelism"] = override
+            elif getattr(a, "parallel_probe_k", 0) > 1:
+                lanes, single, batch = await effective_parallelism(
+                    client, url, a.parallel_probe_k, a.parallel_probe_tokens, a.output_tokens)
+                info["queue_parallelism"] = lanes
+                info["parallel_probe"] = {"k": a.parallel_probe_k, "prompt_tokens": a.parallel_probe_tokens,
+                                          "single_s": single, "batch_s": batch}
+                print(f"{dev} parallelism: {a.parallel_probe_k} requests in {batch:.3f}s, "
+                      f"single {single:.3f}s -> queue_parallelism={lanes}", flush=True)
             data["backends"][dev] = info
             # Checkpoint each completed backend, so a long TPU run is recoverable.
             Path(a.out).parent.mkdir(parents=True, exist_ok=True)
@@ -127,6 +154,11 @@ def main():
     ap.add_argument("--timeout_s", type=float, default=1200)
     ap.add_argument("--gpu_cache_tokens", type=int, help="optional measured capacity from GPU startup log")
     ap.add_argument("--tpu_cache_tokens", type=int, help="optional measured capacity from TPU startup log")
+    ap.add_argument("--parallel_probe_k", type=int, default=8,
+                    help="concurrent requests used to measure queue_parallelism; 0 or 1 keeps 1")
+    ap.add_argument("--parallel_probe_tokens", type=int, default=2048)
+    ap.add_argument("--gpu_parallelism", type=int, help="override measured GPU queue_parallelism")
+    ap.add_argument("--tpu_parallelism", type=int, help="override measured TPU queue_parallelism")
     a = ap.parse_args()
     if min(a.lengths) <= a.suffix_tokens or a.suffix_tokens < 1 or a.output_tokens < 2 or a.reps < 1 or a.warmup_reps < 0:
         ap.error("lengths must exceed positive suffix_tokens; output_tokens >= 2, reps >= 1, warmup_reps >= 0")

@@ -151,6 +151,8 @@ def main():
                   f"failed_attempts={s['failed_call_attempts']}\n"
                   f"    prewarm={s['prewarm_completed']}/{s['prewarm_attempts']} "
                   f"extra_uncached_tokens={s['prewarm_uncached_tokens']} unmeasured_attempts={s['prewarm_unmeasured']}")
+            if s["gap_decisions"]:
+                print(f"    gap_decisions={s['gap_decisions']}")
             if s["cache_hit"] > s["cache_hit_max"] + 0.01:
                 print("    !! hit rate exceeds previous-prompt reference; check run isolation/retries")
     if a.json:

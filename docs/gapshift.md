@@ -120,3 +120,19 @@ pre-warm attempts, completed requests, uncached tokens, charged tokens and
 unknown partial work. Foreground latency/cache metrics exclude background calls.
 A higher hit rate alone does not establish a faster or more efficient system.
 No EC2/GapShift performance result is claimed by these code changes.
+
+## Changes after the first EC2 run (2026-11-29)
+
+The first full run ([results](../results/2026-11-29_tpu-v5e_ec2-l40s_short64/README.md)) showed
+GAPSHIFT ≈ PROFILE, both behind CA. Causes and changes:
+
+| Problem seen | Change | Flag to get the old behavior |
+|---|---|---|
+| Only 3 pre-warms in 9 runs: a destination with >1 request in flight was skipped, and at most 1 pre-warm ran globally | `prewarm_max_inflight` 1 → 8, `max_prewarms` 1 → 4; rejected gaps now log `destination_busy` / `exceeds_cache_capacity` | `--prewarm_max_inflight 1 --max_prewarms 1` |
+| Queue model treated each engine as serial (`queue_parallelism=1`), so a few in-flight requests looked like seconds of queue | `profile_backends.py` measures effective parallelism (8 concurrent requests vs one) and stores it as `queue_parallelism` | `--gpu_parallelism 1 --tpu_parallelism 1` when profiling |
+| Router believed TPU kept every prefix for 30 s while v5e's small KV cache thrashed (TPU_ONLY hit rate 4% at c16) | Notebook passes KV capacities from the startup logs; the router also learns capacity online: a predicted hit that returns as a miss lowers the estimate (`capacity_update` events) | none (only tightens the model) |
+| PROFILE piled new workflows onto the unloaded-faster TPU and evicted the others' prefixes | Eviction cost: placing a prefix on a full cache adds the cold-minus-warm prefill of the LRU prefixes of other live workflows it would evict; also added to the pre-warm score | `--eviction_weight 0` |
+| Tool waits of 0.2–0.8 s are shorter than any GPU rebuild (≥ 0.23 s incl. network), so "rebuild fits in the gap" almost never held | New `GAPS` workload (tool waits 1–4 s) in the notebook; the short trace stays as the low-gap case | – |
+
+On the local mock servers (toy timings, direction check only) PROFILE/GAPSHIFT hit rate went from
+29.9% to 42.8% and TPU share from 51 to 36 of 64 calls; CA was 52.7%. Real-hardware numbers pending.

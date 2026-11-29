@@ -166,7 +166,7 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(s["compute_accounting_complete"])
 
     async def test_global_prewarm_budget_and_no_prewarm_ablation(self):
-        router, fake = self.router(gap_config=GapConfig(margin_s=0, growth_tokens=16))
+        router, fake = self.router(gap_config=GapConfig(margin_s=0, growth_tokens=16, max_prewarms=1))
         router.home.update(a="gpu", b="gpu")
         router.foreground_uncached_tokens = 128
         router.pending["gpu"]["other"] = time.monotonic() + 1
@@ -197,10 +197,10 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
         dev, decision = router._gap_decision("w", list(range(64)), None)
         self.assertIsNone(dev)
         self.assertEqual(decision["reason"], "gap_too_short")
-        router.inflight["tpu"] = 2
+        router.inflight["tpu"] = 9
         dev, decision = router._gap_decision("w", list(range(64)), None)
         self.assertIsNone(dev)
-        self.assertEqual(decision["reason"], "destination_busy_or_capacity")
+        self.assertEqual(decision["reason"], "destination_busy")
         router.inflight["tpu"] = 0
         router.profiles.devices["tpu"]["cache_capacity_tokens"] = 32
         self.assertIsNone(router._gap_decision("w", list(range(64)), None)[0])
@@ -213,6 +213,35 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(router.cached("gpu", "a", 256), 0)
         router.config.cache_ttl_s = 0
         self.assertEqual(router.cached("gpu", "c", 256), 0)
+
+    async def test_cached_tokens_feedback_learns_capacity(self):
+        router, _ = self.router()
+        router.profiles.devices["tpu"]["cache_capacity_tokens"] = None
+        for wf in ("a", "b", "c"):
+            router._remember("tpu", wf, 300)
+        # Predicted a 300-token hit on "a" but the engine had evicted it.
+        router._learn_capacity("tpu", "a", 320, 300, 0)
+        self.assertEqual(router.learned_capacity["tpu"], 810)
+        router._remember("tpu", "d", 300)
+        self.assertEqual(router.cached("tpu", "a", 300), 0)  # LRU entry dropped
+        self.assertEqual(router.cached("tpu", "d", 300), 300)
+        # A confirmed hit with more resident tokens raises the estimate again.
+        router.learned_capacity["tpu"] = 500
+        router._learn_capacity("tpu", "d", 320, 300, 300)
+        self.assertEqual(router.learned_capacity["tpu"], router._resident_tokens("tpu"))
+
+    async def test_eviction_penalty_counts_other_live_prefixes(self):
+        router, _ = self.router()  # capacity 512 in the test profile
+        router._remember("tpu", "a", 256)
+        router._remember("tpu", "b", 200)
+        router.home.update(a="tpu", b="tpu")
+        self.assertEqual(router._eviction_penalty("tpu", "c", 32), 0)  # 488 <= 512
+        evict_a = router.profiles.service("tpu", 256, 0, 1) - router.profiles.service("tpu", 256, 256, 1)
+        self.assertAlmostEqual(router._eviction_penalty("tpu", "c", 64), evict_a)  # LRU "a" goes
+        router.finish_workflow("a")
+        router._remember("tpu", "b", 200)
+        self.assertGreater(router._eviction_penalty("tpu", "c", 400), 0)
+        self.assertEqual(GapConfig(eviction_weight=0).eviction_weight, 0)
 
     async def test_queue_reservations_do_not_double_count(self):
         router, _ = self.router()
