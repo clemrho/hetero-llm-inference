@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Run on the EC2 L40S instance, with a working NVIDIA driver. No Slurm/modules.
+# Conda: activate a dedicated environment, then HAR_ENV_MANAGER=conda bash scripts/ec2/setup.sh.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 source "$HERE/env.sh"
@@ -7,11 +8,16 @@ source "$HERE/env.sh"
 nvidia-smi
 mkdir -p "$HAR_ROOT" "$REPO/logs/ec2_setup"
 if ! command -v uv >/dev/null; then
-  python3 -m pip install --user uv
+  if [[ "$HAR_ENV_MANAGER" == conda ]]; then
+    "$VENV/bin/python" -m pip install uv
+  else
+    python3 -m pip install --user uv
+  fi
 fi
-if [[ ! -x "$VENV/bin/python" ]]; then
+if [[ "$HAR_ENV_MANAGER" == venv && ! -x "$VENV/bin/python" ]]; then
   uv venv --python 3.12 "$VENV"
 fi
+echo "Installing into $HAR_ENV_MANAGER environment: $VENV"
 # vLLM owns its matching Torch/CUDA wheels; never install it into the ASR environment.
 uv pip install --python "$VENV/bin/python" --torch-backend=auto \
   "vllm${VLLM_VERSION:+==$VLLM_VERSION}" -r "$REPO/requirements.txt" ninja
@@ -31,4 +37,4 @@ print(snapshot_download(os.environ['MODEL']))
 PY
 uv pip freeze --python "$VENV/bin/python" > "$REPO/logs/ec2_setup/requirements.lock.txt"
 nvidia-smi -q > "$REPO/logs/ec2_setup/nvidia-smi.txt"
-echo "Setup complete. Start the backend: bash scripts/ec2/serve.sh"
+echo "Setup complete. Start the backend: HAR_ENV_MANAGER=$HAR_ENV_MANAGER bash scripts/ec2/serve.sh"

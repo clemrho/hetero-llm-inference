@@ -27,13 +27,48 @@ Defaults match the short-context experiments: `Qwen/Qwen3-4B`, bfloat16,
 per-request cached-token reporting are enabled. Startup may compile kernels.
 The instance must have enough free GPU memory; stop other model servers first.
 
-`setup.sh` creates `.venv-ec2`, separate from any speech/ASR environment. Caches
+By default, `setup.sh` creates `.venv-ec2`, separate from any speech/ASR environment. Caches
 live in `$HOME/har-ec2` by default. Set `HAR_ROOT` to a sufficiently large EBS path
 if needed. It installs a matching vLLM/Torch stack using uv's automatic Torch
 backend selection, checks CUDA, downloads weights and available precompiled
 kernels, and records resolved packages and driver details in `logs/ec2_setup/`.
 To reproduce a tested version, set `VLLM_VERSION` when running setup.
 Driver/wheel compatibility must still be checked on the actual instance.
+
+### Use a Conda environment on EC2
+
+Create and activate a dedicated Python environment, then select it explicitly:
+
+```bash
+conda create -n hetero-llm python=3.12 pip -y
+conda activate hetero-llm
+python -m pip install --upgrade uv
+
+cd ~/hetero-llm-inference
+HAR_ENV_MANAGER=conda bash scripts/ec2/setup.sh
+```
+
+In the tmux session that runs the server, activate the same environment:
+
+```bash
+conda activate hetero-llm
+cd ~/hetero-llm-inference
+HAR_ENV_MANAGER=conda MODEL=Qwen/Qwen3-4B MAX_LEN=16384 \
+  bash scripts/ec2/serve.sh 2>&1 | tee logs/ec2_serve.log
+```
+
+Conda mode uses the active `CONDA_PREFIX` for Python and vLLM, including when a
+previously exported `VENV` points elsewhere. It installs packages directly into
+that Conda environment and does not create `.venv-ec2`. The installer is uv;
+Conda owns the environment. Activate the environment and select Conda mode in
+each new terminal, or export `HAR_ENV_MANAGER=conda` for that session.
+
+The Colab TPU notebook and SSH tunnel use the same settings as before. To check
+the GPU in another terminal with `hetero-llm` activated:
+
+```bash
+python scripts/check_backend.py --url http://127.0.0.1:8000 --model Qwen/Qwen3-4B
+```
 
 Overrides are environment variables, and additional vLLM flags are arguments:
 

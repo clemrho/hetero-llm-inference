@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Foreground server, suitable for tmux. Pass additional vLLM options as arguments.
+# Conda: activate the environment, then HAR_ENV_MANAGER=conda bash scripts/ec2/serve.sh.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 source "$HERE/env.sh"
