@@ -1,79 +1,122 @@
 # GapShift implementation
 
-This implements the policy proposed in Section 3.4 of `11868_report.pdf` and
-Section 3.5 of the Markdown midterm report. Each backend hosts a full model
-replica. A pre-warm recomputes a known prefix through a normal one-token
-completion; it does not move KV tensors or separate prefill from decode.
+The starting design comes from Section 3.4 of `11868_report.pdf` and Section 3.5
+of the Markdown midterm report. Each backend hosts a full model replica. A
+pre-warm rebuilds a known prefix through an ordinary one-token completion;
+it does not transfer KV tensors or separate prefill from decode.
 
-## Decision and information boundary
+The current controller adds partial-prefix actions, arrival-time rechecking,
+shared gap estimates and limits on redundant prefill. These are implementation
+extensions that still require evaluation on the real EC2/TPU pair.
 
-`PROFILE` chooses each foreground request by predicted queue + cached-prefill +
-decode cost. Its cache term comes from recent completed requests for that
-workflow, with optional capacity bounds and a TTL. It moves only when the saving
-exceeds the configured margin. It never sends pre-warm requests.
+## Routing and pre-warming
 
-`GAPSHIFT` initially chooses the device with the lowest measured cost and keeps a
-home device. At each tool gap it compares staying with rebuilding the previous
-prompt on another device:
+PROFILE chooses each foreground request by predicted queue + cached-prefill +
+decode cost. GAPSHIFT uses the same decision at arrival, with a margin that
+preserves affinity when the predicted saving is small. A successful pre-warm
+creates another possible cached placement; it does not force the next request
+onto a destination whose load has changed. `--no_arrival_recheck` restores a
+fixed home between successful pre-warms for a separate ablation.
 
-`max(0, estimated_rebuild_time - estimated_gap) + next_warm_cost + margin < next_stay_cost`
+At a tool gap, GapShift considers each alternative device and several lengths
+of the already-known prompt. Candidates include the full prefix, measured
+profile lengths and intermediate fractions of the uncached tail. It chooses
+the lowest predicted next-call cost among feasible actions, not necessarily
+the largest prefix. `--full_prefix_only` restricts it to the original full
+prefix action. A partial rebuild can fit a gap that cannot hide the full prefill.
 
-Rebuild and next-call costs include the client/network path and predicted queue,
-prefill and decode. Queue reservations include background work. The destination
-must also satisfy the pre-warm in-flight and optional capacity bounds.
-The rebuild must be predicted to finish within both the estimated gap and the
-pre-warm timeout; otherwise this bounded implementation stays on the home engine.
+For a candidate destination and prefix length:
 
-Only the previous prompt is sent during the gap. Tool observations and future
-synthetic token IDs are not supplied. By default, gap duration starts from a
-configurable prior and adapts to past observed gaps; prompt growth adapts to
-previous completed steps; output length uses the preceding request. The actual
-tool duration ends the wait but is not an input to the decision. `--gap_mode
-oracle` explicitly reveals the next request's sizes and actual gap for a separate
-labelled ablation. `--gap_scale` changes the simulated workload, not the estimated
-prior; report both settings.
+1. Estimate completion time of a one-token rebuild, including the current queue.
+2. Require it to fit both the estimated tool gap and the pre-warm timeout.
+3. Estimate next-call cost with the rebuilt prefix, including predicted queue,
+   remaining prefill and decode on the destination.
+4. Add a small penalty for redundant prefill work. The default weight is 0.1;
+   it is a tunable objective weight, not a measured performance constant.
+5. Require this score plus the decision margin to beat the **best direct route**
+   without pre-warming. Comparing only with the home device would overstate the
+   value of warming when ordinary adaptive routing can already move cheaply.
 
-The new home is committed only after a successful streamed pre-warm response.
-An unfinished pre-warm is cancelled when the tool returns, so it does not extend
-the foreground critical path. A failed or timed-out pre-warm retains the old home.
-Client cancellation does not prove that the engine performed no work. The global
-pre-warm budget bounds issued requests; there is no unbounded background queue.
+Copies believed to hold the entire known prompt are reused at request arrival
+without another pre-warm. Busy destinations, recent failures, estimated capacity,
+concurrent pre-warms and the token budget also constrain admission. The budget
+charges estimated uncached tokens at issue time and retains the charge after a
+cancellation because actual partial engine work is unknown. Its default ratio
+is 1.0 against cumulative foreground uncached tokens; tighter ratios are available
+for throughput-sensitive runs. This is a token estimate, not a bound on GPU time.
 
-## Cost model and limits
+A completed background request releases its concurrency slot immediately, while
+the associated tool can still be running. A successful rebuild updates the
+preferred home; arrival-time routing then rechecks all eligible devices. Failed
+or unfinished pre-warms retain the previous home and start a cooldown. Observed
+transport failures, HTTP 429 and server errors also temporarily exclude a backend
+from adaptive foreground placement. If every backend is excluded, requests can
+still attempt service rather than waiting indefinitely.
 
-`scripts/profile_backends.py` measures cold and warm TTFT at several total context
-lengths, including actual cached lengths, and decode seconds per output token.
-The model interpolates over total length, then between cold and warm anchors by
-reusable-prefix fraction. This retains dependence on total context length while
-remaining simple enough to inspect. It is an approximation between unloaded
-samples, not an exact model of batched attention.
+## Information available to the policy
 
-Queue time is estimated from projected finish times of the router's outstanding
-requests. `queue_parallelism` in each device profile defaults to one and can be
-calibrated independently. It is not automatically equated to vLLM's
-`max_num_seqs`: batched requests share compute and do not run at unloaded speed.
-Reservations are counted once, avoiding repeated addition of earlier queue time.
+Only a slice of the previous prompt is sent during a gap. Tool observations
+and future synthetic token IDs are unavailable to the policy. The initial gap
+prior is configurable. Completed gaps update a shared exponentially weighted
+history, so new workflows can learn from earlier workflows, then their own
+history is used after two observations. The estimate subtracts a multiple of
+observed variability to avoid repeatedly assuming a long gap. This is a
+conservative heuristic, not a statistical confidence guarantee; mixed tool
+classes may need separate histories in future work.
 
-The controller does not observe exact cache residency. Optional token capacities
-bound an LRU placement estimate; TTL limits stale reuse assumptions. A request
-may still miss after a successful pre-warm. Raw engine metrics and actual
-`cached_tokens` are recorded to study that failure mode. Predicted next sizes
-outside the measured grid use the nearest endpoint; foreground trace sizes must
-be covered by the grid. Network placement, model, software and serving settings
-must match profiling. The profile JSON is embedded in every run's metadata.
+Prompt growth uses previous completed steps; output length uses the preceding
+request. Actual tool duration ends the simulated tool but is not an input to
+its current decision. `--gap_mode oracle` explicitly reveals the next request's
+sizes and actual gap as a labelled ablation. `--gap_scale` changes the workload,
+not the initial prior. Tool observations are recorded before cancellation cleanup
+so network cleanup does not inflate the learned gap duration.
 
-## Controlled comparison
+An unfinished request is cancelled at tool return. Client cancellation does not
+prove that the engine performed no work or released resources immediately. Those
+attempts remain explicit in the logs and compute totals remain lower bounds.
 
-Compare CA, PROFILE, and GAPSHIFT on identical trace shapes and concurrency with
-fresh prefix salts per run. Include LB/FF/RR and the official PS session baseline
-where available. Repeat runs and report variation. Ablate gap scale, decision
-margin, disabled pre-warming (`--max_prewarms 0`), and estimated versus oracle
-information. Disabling pre-warms leaves GapShift's profile-based initial placement
-and fixed home, which differs from CA's least-loaded initial placement.
+## Cost model and limitations
 
-Foreground cache hit rate and latency exclude pre-warm requests. Report pre-warm
-attempts, successes, uncached prompt tokens, request time, subsequent hits, and
-failed/cancelled attempts alongside foreground results. Unknown partial work is
-explicitly marked; token counts do not establish GPU utilization. Workflow events
-make completion times include retries and tool gaps and distinguish failed runs.
-No benchmark results for this new implementation are included yet.
+`scripts/profile_backends.py` measures cold, near-warm and 25/50/75% cached
+requests across total context lengths, along with decode seconds per token.
+Partial-cache probes use fresh prefixes and separately prime only the requested
+prefix. The engine-reported cached length is the interpolation anchor, rather
+than the requested fraction. This matters when cache blocks round the hit down.
+
+The router interpolates across cached fractions and total lengths instead of
+assuming a straight line between cold and almost-fully-cached requests. Older
+cold/warm profiles remain readable. Pass `--cache_fractions` with no values to
+collect the original two anchors. These are unloaded measurements, not an exact
+model of batching or contention. Re-profile from the router's actual location
+when network paths, model, serving settings or the measured range change.
+
+Queue reservations count earlier queued work once. A request that outlives its
+predicted finish remains visible through a backlog floor until its response
+actually finishes. `queue_parallelism` is an explicit calibration parameter,
+not automatically vLLM's `max_num_seqs`; batched requests share compute.
+
+Exact cache residency remains unobserved. Optional capacities bound an LRU
+placement estimate and TTL limits stale reuse assumptions. A rebuilt prefix may
+still be evicted before use. Raw engine metrics and actual `cached_tokens` must
+be inspected when evaluating eviction and interference. Future size estimates
+outside the profile grid use endpoint values; foreground trace sizes must be
+covered by the grid. Every run embeds the profile and controller settings.
+
+## Comparison and ablations
+
+The primary comparison is GPU_ONLY, TPU_ONLY, CA, PROFILE and GAPSHIFT on the
+same trace shapes and concurrency, with fresh prefix salts and repeated runs.
+LB/FF/RR and the official PS session router provide additional references.
+The single-device controls test whether using both devices is beneficial at all.
+
+Disabling pre-warms (`--max_prewarms 0`) leaves the same request-time adaptive
+rule as PROFILE. Other ablations vary gap scale, margin, token budget,
+full-prefix versus partial-prefix actions, fixed home versus arrival rechecking,
+and estimated versus oracle information. Controller-only ablations do not
+rerun unchanged baselines in `scripts/run_experiments.sh`.
+
+Report workflow latency, makespan, TTFT, failures and throughput together with
+pre-warm attempts, completed requests, uncached tokens, charged tokens and
+unknown partial work. Foreground latency/cache metrics exclude background calls.
+A higher hit rate alone does not establish a faster or more efficient system.
+No EC2/GapShift performance result is claimed by these code changes.

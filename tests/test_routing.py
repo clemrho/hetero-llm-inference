@@ -168,6 +168,7 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
     async def test_global_prewarm_budget_and_no_prewarm_ablation(self):
         router, fake = self.router(gap_config=GapConfig(margin_s=0, growth_tokens=16))
         router.home.update(a="gpu", b="gpu")
+        router.foreground_uncached_tokens = 128
         router.pending["gpu"]["other"] = time.monotonic() + 1
         await asyncio.gather(*(router.tool_gap(w, 0, list(range(64)), 0.01) for w in ("a", "b")))
         self.assertEqual(len(fake.requests), 1)
@@ -191,6 +192,7 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
     async def test_short_predicted_gap_and_busy_destination_do_not_prewarm(self):
         router, fake = self.router(gap_config=GapConfig(margin_s=0, gap_estimate_s=0.001))
         router.home["w"] = "gpu"
+        router.foreground_uncached_tokens = 64
         router.pending["gpu"]["other"] = time.monotonic() + 1
         dev, decision = router._gap_decision("w", list(range(64)), None)
         self.assertIsNone(dev)
@@ -245,6 +247,163 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
         data["backends"]["gpu"]["url"] = "http://another-path"
         with self.assertRaisesRegex(ValueError, "different URL"):
             Profiles(data, MODEL, BACKENDS)
+
+    async def test_rechecks_destination_after_prewarm_load_changes(self):
+        router, _ = self.router(gap_config=GapConfig(margin_s=0, growth_tokens=16))
+        await router.call("w", 0, list(range(64)), 2)
+        router.pending["gpu"]["other"] = time.monotonic() + 1
+        await router.tool_gap("w", 0, list(range(64)), 0.01)
+        self.assertEqual(router.home["w"], "tpu")
+        router.pending["gpu"].clear()
+        router.pending["tpu"]["new_load"] = time.monotonic() + 5
+        result = await router.call("w", 1, list(range(80)), 2)
+        self.assertEqual(result["dev"], "gpu")
+        self.assertEqual(result["cached_tokens"], 64)
+        router.home["w"] = "tpu"
+        router.config.arrival_recheck = False
+        self.assertEqual(router.pick("w", 80, 2), "tpu")
+
+    async def test_cached_destination_copy_is_used_without_another_prewarm(self):
+        router, fake = self.router(gap_config=GapConfig(margin_s=0))
+        router.home["w"] = "gpu"
+        router._remember("tpu", "w", 64)
+        dev, decision = router._gap_decision("w", list(range(64)), None)
+        self.assertIsNone(dev)
+        self.assertEqual(decision["reason"], "prefix_already_cached")
+        self.assertEqual(router.pick("w", 80, 2), "tpu")
+        self.assertFalse(fake.requests)
+
+    async def test_prewarm_must_beat_best_direct_route(self):
+        router, _ = self.router(gap_config=GapConfig(margin_s=0))
+        data = profiles()
+        for point in data["backends"]["tpu"]["points"]:
+            point["cold_ttft_s"] = point["warm_ttft_s"] = 0.001
+        router.profiles = Profiles(data, MODEL, BACKENDS)
+        router.home["w"] = "gpu"
+        router.foreground_uncached_tokens = 64
+        router.pending["gpu"]["busy"] = time.monotonic() + 5
+        dev, decision = router._gap_decision("w", list(range(64)), None)
+        self.assertIsNone(dev)
+        self.assertEqual(decision["baseline_dev"], "tpu")
+        self.assertEqual(decision["reason"], "no_predicted_saving")
+
+    async def test_cancelled_prewarm_keeps_charge_and_backs_off(self):
+        router, _ = self.router(fake=FakeBackends(tpu_delay=0.1),
+                                gap_config=GapConfig(margin_s=0, growth_tokens=16))
+        await router.call("w", 0, list(range(64)), 2)
+        router.pending["gpu"]["busy"] = time.monotonic() + 2
+        await router.tool_gap("w", 0, list(range(64)), 0.005)
+        self.assertEqual(router.prewarm_charged_tokens, 64)
+        dev, decision = router._gap_decision("w", list(range(64)), None)
+        self.assertIsNone(dev)
+        self.assertEqual(decision["reason"], "prewarm_cooldown")
+
+    async def test_shared_history_learns_short_gaps_for_new_workflows(self):
+        router, _ = self.router("PROFILE")
+        await router.tool_gap("old", 0, list(range(64)), 0.005)
+        router.finish_workflow("old")
+        router.home["new"] = "gpu"
+        router.foreground_uncached_tokens = 64
+        _, decision = router._gap_decision("new", list(range(64)), None)
+        self.assertLess(decision["gap_estimate_s"], 0.03)
+        router.shared_gaps.observe(0.8)
+        prediction = router.shared_gaps.predict(1, uncertainty=1)
+        self.assertLess(prediction, router.shared_gaps.mean)
+        self.assertGreaterEqual(prediction, 0)
+
+    async def test_partial_prewarm_fits_gap_when_full_prefix_does_not(self):
+        router, fake = self.router(gap_config=GapConfig(margin_s=0, growth_tokens=0, gap_estimate_s=0.04))
+        data = profiles()
+        for point in data["backends"]["gpu"]["points"]:
+            point["cold_ttft_s"], point["warm_ttft_s"] = 1, 0.3
+        data["backends"]["tpu"]["points"][0].update(cold_ttft_s=0.01, warm_ttft_s=0.005)
+        data["backends"]["tpu"]["points"][1].update(cold_ttft_s=0.12, warm_ttft_s=0.01)
+        router.profiles = Profiles(data, MODEL, BACKENDS)
+        router.home["w"] = "gpu"
+        router._remember("gpu", "w", 256)
+        router.foreground_uncached_tokens = 256
+        dev, decision = router._gap_decision("w", list(range(256)), None)
+        self.assertEqual(dev, "tpu")
+        self.assertLess(decision["prewarm_tokens"], 256)
+        self.assertLessEqual(decision["prewarm_estimate_s"], 0.04)
+        router.config.partial_prewarm = False
+        self.assertIsNone(router._gap_decision("w", list(range(256)), None)[0])
+        router.config.partial_prewarm = True
+        await router.tool_gap("w", 0, list(range(256)), 0.01)
+        self.assertLess(len(fake.requests[0][1]["prompt"]), 256)
+        self.assertEqual(fake.requests[0][1]["prompt"], list(range(decision["prewarm_tokens"])))
+
+    async def test_partial_prewarm_obeys_token_budget(self):
+        router, _ = self.router(gap_config=GapConfig(margin_s=0, growth_tokens=0))
+        router.home["w"] = "gpu"
+        router.pending["gpu"]["busy"] = time.monotonic() + 5
+        router.foreground_uncached_tokens = 64
+        dev, decision = router._gap_decision("w", list(range(256)), None)
+        self.assertEqual(dev, "tpu")
+        self.assertLessEqual(decision["charged_tokens"], 64)
+        router.foreground_uncached_tokens = 0
+        self.assertIsNone(router._gap_decision("w", list(range(256)), None)[0])
+
+    async def test_completed_prewarm_frees_slot_before_tool_returns(self):
+        router, fake = self.router(gap_config=GapConfig(margin_s=0, growth_tokens=16))
+        router.home.update(a="gpu", b="gpu")
+        router.foreground_uncached_tokens = 128
+        router.pending["gpu"]["busy"] = time.monotonic() + 5
+        first = asyncio.create_task(router.tool_gap("a", 0, list(range(64)), 0.05))
+        for _ in range(50):
+            if router.home["a"] == "tpu":
+                break
+            await asyncio.sleep(0.001)
+        self.assertFalse(first.done())
+        self.assertFalse(router.prewarms)
+        await router.tool_gap("b", 0, list(range(100, 164)), 0.005)
+        await first
+        self.assertEqual(len(fake.requests), 2)
+
+    async def test_overdue_request_remains_visible_as_backlog(self):
+        router, _ = self.router()
+        router.pending["gpu"]["late"] = time.monotonic() - 1
+        self.assertGreater(router._queue("gpu"), 0)
+        router.pending["gpu"].clear()
+        self.assertEqual(router._queue("gpu"), 0)
+
+    async def test_partial_cache_profiles_capture_nonlinear_cost(self):
+        data = profiles()
+        for dev in data["backends"]:
+            data["backends"][dev]["points"] = [{
+                "prompt_tokens": n, "cold_ttft_s": scale, "warm_ttft_s": 0.1 * scale,
+                "warm_cached_tokens": n - 16, "decode_s_per_token": 0.01,
+                "partial_points": [{"cached_tokens": n / 2, "ttft_s": 0.9 * scale,
+                                    "decode_s_per_token": 0.01}]} for n, scale in [(128, 1), (256, 2)]]
+        profile = Profiles(data, MODEL, BACKENDS)
+        self.assertAlmostEqual(profile.service("gpu", 128, 64, 1), 0.9)
+        self.assertAlmostEqual(profile.service("gpu", 192, 96, 1), 1.35)
+
+    async def test_cumulative_token_budget_limits_redundant_prefill(self):
+        router, _ = self.router(gap_config=GapConfig(margin_s=0, partial_prewarm=False))
+        router.home["w"] = "gpu"
+        router.pending["gpu"]["busy"] = time.monotonic() + 2
+        router.foreground_uncached_tokens = 64
+        router.prewarm_charged_tokens = 64
+        dev, decision = router._gap_decision("w", list(range(64)), None)
+        self.assertIsNone(dev)
+        self.assertEqual(decision["reason"], "prewarm_token_budget")
+
+    async def test_no_prewarm_matches_profile_at_request_arrival(self):
+        adaptive, _ = self.router("PROFILE")
+        gapshift, _ = self.router(gap_config=GapConfig(max_prewarms=0))
+        for router in (adaptive, gapshift):
+            router.home["w"] = "gpu"
+            router._remember("gpu", "w", 64)
+            router._remember("tpu", "w", 64)
+        self.assertEqual(gapshift.pick("w", 80, 2), adaptive.pick("w", 80, 2))
+        self.assertEqual(gapshift.pick("w", 80, 2), "gpu")
+
+    async def test_single_device_controls_ignore_load(self):
+        for policy, dev in [("GPU_ONLY", "gpu"), ("TPU_ONLY", "tpu")]:
+            router, _ = self.router(policy)
+            router.inflight[dev] = 100
+            self.assertEqual(router.pick("w"), dev)
 
 
 if __name__ == "__main__":

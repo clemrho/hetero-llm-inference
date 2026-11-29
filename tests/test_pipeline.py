@@ -71,6 +71,9 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(s["calls"], 9)
                     self.assertEqual(s["wf_completed"], 3)
                     self.assertEqual(s["failed_call_attempts"], 0)
+                    if policy in ("PROFILE", "GAPSHIFT"):
+                        events = [json.loads(line) for line in path.read_text().splitlines()]
+                        self.assertEqual(sum(e.get("kind") == "route_decision" for e in events), 9)
                     self.assertTrue(path.with_suffix(".metrics.json").exists())
                     summaries.append(s)
                 self.assertEqual(len(aggregate(summaries)), len(POLICIES))

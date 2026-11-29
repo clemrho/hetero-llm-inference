@@ -76,6 +76,8 @@ def summarize(path):
         "calls_per_s": len(recs) / span if span else 0,
         "output_tokens_per_s": sum(r.get("output_tokens") or 0 for r in recs) / span if span else 0,
         "prewarm_attempts": len(prewarm), "prewarm_completed": len(warm_ok),
+        "prewarm_partial_completed": sum(bool(r.get("partial")) for r in warm_ok),
+        "prewarm_charged_tokens": sum(r.get("charged_uncached_tokens", 0) for r in prewarm),
         "prewarm_unmeasured": unknown, "prewarm_prompt_tokens": warm_prompt,
         "prewarm_uncached_tokens": warm_uncached,
         "prewarm_request_s": sum(r.get("latency_s", 0) for r in warm_ok),

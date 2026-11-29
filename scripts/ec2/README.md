@@ -83,11 +83,15 @@ For `MAX_LEN=32768`, extend the profile through 32000 tokens. The largest prompt
 plus profiling output must fit the served limit. Profiles must cover the trace's
 smallest and largest prompts; replay rejects an uncovered range.
 
-Profiles contain cold/warm streamed TTFT, actual warm cached-token counts,
+Profiles contain cold/warm and partial-cache streamed TTFT, actual cached-token counts,
 decode seconds per token, raw samples, versions, model metadata and a persistent
 connection probe. They include the network path, so do not subtract an old PSC RTT
 or use an EC2-local profile for a Colab router. Warmup pairs for each length are
 excluded from the measured samples. A cold hit or a missing warm hit is an error.
+
+By default the profiler also measures cache fractions 0.25, 0.5 and 0.75.
+These anchors help estimate growing-context calls with partly reusable prefixes.
+Pass `--cache_fractions` with no values for the original cold/warm probes only.
 
 If startup logs show the engines' token capacities, pass `--gpu_cache_tokens N`
 and `--tpu_cache_tokens N`. The router then uses a conservative LRU capacity
@@ -104,12 +108,13 @@ TRACE=logs/short.jsonl PROFILES=logs/profiles.json REPS=3 \
   CONCURRENCY='8 16 32' bash scripts/run_experiments.sh
 ```
 
-The default matrix compares `LB FF CA RR PROFILE GAPSHIFT`. Install and start the
+The default matrix compares `GPU_ONLY TPU_ONLY LB FF CA RR PROFILE GAPSHIFT`. Install and start the
 existing official Production Stack router, then add `PS` to `POLICIES` if testing
 that external baseline. It is not replaced by an in-house imitation.
 
-Set `WITH_ABLATIONS=1` for gap scales, decision margins, disabled pre-warming and
-an explicit oracle variant. This is a larger matrix; choose `REPS`, `CONCURRENCY`
+Set `WITH_ABLATIONS=1` for gap scales, decision margins, token budgets, disabled
+pre-warming, fixed home placement, full-prefix-only actions and an explicit oracle
+variant. Unchanged baselines are reused for controller-only ablations. This is a larger matrix; choose `REPS`, `CONCURRENCY`
 and the trace size to match the available compute budget. Use `RUN_DIR` to choose
 the output directory. Replaying directly also exposes every option:
 
@@ -120,6 +125,23 @@ python replay/replay.py --trace logs/short.jsonl --sweep \
   --max_prewarms 1 --prewarm_max_inflight 1 --log_dir logs/comparison
 python analysis/analyze.py --json --aggregate logs/comparison/short/*_r*.jsonl
 ```
+
+GapShift rechecks placement when the next call arrives. It considers partial
+prefixes when the full rebuild cannot fit the estimated gap, reuses existing
+cached copies, and compares a pre-warm with the best direct route. Shared
+gap history reduces repeated overestimates on new workflows. Background work
+is limited by both concurrency and cumulative charged uncached tokens.
+
+Useful controller options (all are recorded in run metadata):
+
+| Option | Purpose |
+|---|---|
+| `--prewarm_token_ratio 0.25` | Charge at most one background token per four foreground uncached tokens |
+| `--prewarm_work_weight 0.1` | Penalize redundant prefill in the move score |
+| `--gap_uncertainty 1` | Reduce the predicted gap by observed variability |
+| `--no_arrival_recheck` | Ablate arrival-time adaptive placement |
+| `--full_prefix_only` | Ablate partial-prefix pre-warming |
+| `--prewarm_failure_cooldown_s 2` | Pause repeated warming after failures or cancellations |
 
 Run logs record foreground calls, pre-warms, decisions and workflow completion.
 Metadata embeds profiles, tuning parameters and a source-code hash; engine `/metrics`, `/version`

@@ -45,13 +45,17 @@ instance address, username or private-key path.
 | CA | First request by LB, then keep the workflow on that device |
 | RR | Alternate devices using a global request counter |
 | PS | Forward to the official vLLM Production Stack session router |
+| GPU_ONLY | Run every call on EC2 L40S as a single-device control |
+| TPU_ONLY | Run every call on TPU v5e as a single-device control |
 | PROFILE | Choose by measured queue, cached-prefill and decode cost; no pre-warming |
-| GAPSHIFT | Keep a home device; pre-warm the known prefix during a tool gap when predicted savings exceed a margin |
+| GAPSHIFT | Recheck placement at arrival; pre-warm a full or partial known prefix when it beats direct routing |
 
-`PROFILE` and `GAPSHIFT` require measured JSON profiles. GapShift bounds background
-work and changes home only after a successful pre-warm. Unfinished pre-warms are
-cancelled at tool return. Its default gap/size predictions use previous observed
-steps; `--gap_mode oracle` is an explicit separate ablation.
+`PROFILE` and `GAPSHIFT` require measured JSON profiles. GapShift limits concurrent
+and cumulative background work, learns gap durations from completed workflows,
+and reuses existing cached copies. Unfinished pre-warms are cancelled at tool
+return and receive a cooldown. Predictions use observed history; `--gap_mode
+oracle` is an explicit separate ablation. See the method notes for the cost model
+and limits. Hardware measurements are required to establish a speedup.
 
 ## Layout
 
@@ -60,7 +64,7 @@ steps; `--gap_mode oracle` is an explicit separate ablation.
 | `router/` | Baselines, GapShift, empirical cost model, shared streaming measurements |
 | `scripts/ec2/` | Dedicated GPU environment, model server, direct SSH tunnel, run guide |
 | `scripts/colab/tpu_ec2.ipynb` | TPU server, EC2 connection, profiles, repeated sweeps and ablations |
-| `scripts/profile_backends.py` | Unloaded cold/warm TTFT and decode profiles on the actual client path |
+| `scripts/profile_backends.py` | Cold, partial-cache and warm TTFT/decode profiles on the actual client path |
 | `scripts/run_experiments.sh` | Comparison matrix and optional ablations |
 | `replay/` | Validated token-exact trace replay, metadata, engine metrics, mock backend |
 | `analysis/analyze.py` | Workflow latency, TTFT, cache reuse, throughput, failures and pre-warm overhead |

@@ -18,9 +18,11 @@ from pathlib import Path
 import httpx
 
 try:
+    from .prediction import GapHistory
     from .profiles import Profiles
     from .transport import completion
 except ImportError:  # python router/router.py, or replay's historical module import
+    from prediction import GapHistory
     from profiles import Profiles
     from transport import completion
 
@@ -31,7 +33,7 @@ BACKENDS = {
 PS_URL = os.environ.get("PS_URL", "http://localhost:8080")
 FAST = "gpu"  # fixed baseline preference, not a measured device ranking
 MODEL = os.environ.get("MODEL", "Qwen/Qwen3-4B")
-POLICIES = ("LB", "FF", "CA", "RR", "PS", "PROFILE", "GAPSHIFT")
+POLICIES = ("LB", "FF", "CA", "RR", "PS", "GPU_ONLY", "TPU_ONLY", "PROFILE", "GAPSHIFT")
 
 
 @dataclass
@@ -44,6 +46,13 @@ class GapConfig:
     prewarm_max_inflight: int = 1
     prewarm_timeout_s: float = 5.0
     cache_ttl_s: float = 30.0
+    arrival_recheck: bool = True
+    gap_uncertainty: float = 1.0
+    prewarm_work_weight: float = 0.1
+    prewarm_token_ratio: float = 1.0
+    prewarm_failure_cooldown_s: float = 2.0
+    queue_overdue_s: float = 0.01
+    partial_prewarm: bool = True
 
     def __post_init__(self):
         for key, value in asdict(self).items():
@@ -68,9 +77,15 @@ class Router:
         self.profiles = Profiles(profiles, self.model, self.backends) if policy in ("PROFILE", "GAPSHIFT") else None
         self.inflight = {k: 0 for k in self.backends}
         self.pending = {k: {} for k in self.backends}
+        self.pending_service = {k: {} for k in self.backends}
         self.residency = {k: OrderedDict() for k in self.backends}
         self.home, self.previous_lengths, self.growth = {}, {}, {}
         self.last_output, self.gap_history = {}, {}
+        self.shared_gaps = GapHistory()
+        self.foreground_uncached_tokens = 0
+        self.prewarm_charged_tokens = 0
+        self.prewarm_blocked_until = {d: 0.0 for d in self.backends}
+        self.backend_failed_until = {d: 0.0 for d in self.backends}
         self.rr = 0
         self.prewarms = set()
         Path(log_path).parent.mkdir(parents=True, exist_ok=True)
@@ -107,7 +122,13 @@ class Router:
         lanes = int(self.profiles.devices[dev].get("queue_parallelism", 1))
         # Reservations already include preceding queue time. Summing them would
         # count that work repeatedly and grow the estimate exponentially.
-        return max(0.0, ends[-lanes] - now) if len(ends) >= lanes else 0.0
+        predicted = max(0.0, ends[-lanes] - now) if len(ends) >= lanes else 0.0
+        # A missed finish-time prediction does not mean the engine became idle.
+        # Keep a small backlog floor until the outstanding response really ends.
+        overdue = [key for key, end in self.pending[dev].items() if end <= time.monotonic()]
+        floor = sum(max(self.config.queue_overdue_s,
+                        0.25 * self.pending_service[dev].get(key, 0)) for key in overdue) / lanes
+        return max(predicted, floor - after_s, 0.0)
 
     def _cost(self, dev, wf_id, n, output, *, after_s=0, cached=None):
         c = self.cached(dev, wf_id, n) if cached is None else cached
@@ -117,6 +138,8 @@ class Router:
         return self._queue(dev, after_s) + self.profiles.service(dev, n, c, output)
 
     def pick(self, wf_id, n=None, output=None):
+        if self.policy in ("GPU_ONLY", "TPU_ONLY"):
+            return "gpu" if self.policy == "GPU_ONLY" else "tpu"
         if self.policy == "LB":
             return self._least_loaded()
         if self.policy == "FF":
@@ -133,10 +156,13 @@ class Router:
                 self.home[wf_id] = self._least_loaded()
             return self.home[wf_id]
         if self.profiles:
-            costs = {d: self._cost(d, wf_id, n, output) for d in self.backends}
+            healthy = [d for d in self.backends if time.monotonic() >= self.backend_failed_until[d]]
+            eligible = healthy or list(self.backends)
+            costs = {d: self._cost(d, wf_id, n, output) for d in eligible}
             best = min(costs, key=lambda d: (costs[d], d != FAST))
             home = self.home.get(wf_id)
-            if home and (self.policy == "GAPSHIFT" or costs[home] <= costs[best] + self.config.margin_s):
+            fixed_home = self.policy == "GAPSHIFT" and not self.config.arrival_recheck
+            if home in costs and (fixed_home or costs[home] <= costs[best] + self.config.margin_s):
                 return home
             return best
         return "ps"
@@ -152,6 +178,7 @@ class Router:
             self.inflight[dev] += 1
             if estimate is not None:
                 self.pending[dev][reservation] = time.monotonic() + estimate
+                self.pending_service[dev][reservation] = self.profiles.service(dev, n, estimated_cache, max_tokens)
         base = dict(kind=kind, wf_id=wf_id, step=step, dev=dev, t_arrive=t_arrive,
                     prompt_tokens=n, requested_output_tokens=max_tokens,
                     estimated_cached_tokens=estimated_cache, estimated_cost_s=estimate, **extra)
@@ -160,9 +187,15 @@ class Router:
             rec = {**base, **result, "status": "ok"}
             if self.profiles:
                 self._remember(dev, wf_id, result["prompt_tokens"] or n)
+                self.backend_failed_until[dev] = 0.0
             self.event(**rec)
             return rec
         except BaseException as error:
+            unavailable = isinstance(error, httpx.TransportError) or (
+                isinstance(error, httpx.HTTPStatusError) and
+                (error.response.status_code >= 500 or error.response.status_code == 429))
+            if self.profiles and unavailable:
+                self.backend_failed_until[dev] = time.monotonic() + self.config.prewarm_failure_cooldown_s
             self.event(**base, t_done=time.time(), status="cancelled" if isinstance(error, asyncio.CancelledError) else "error",
                        error=f"{type(error).__name__}: {error}"[:500])
             raise
@@ -170,13 +203,21 @@ class Router:
             if dev in self.inflight:
                 self.inflight[dev] -= 1
                 self.pending[dev].pop(reservation, None)
+                self.pending_service[dev].pop(reservation, None)
 
     async def call(self, wf_id, step, prompt, max_tokens):
         if self.profiles and not isinstance(prompt, list):
             raise ValueError("profile-based policies require token-ID prompts with exact lengths")
         n = len(prompt)
         dev = self.pick(wf_id, n, max_tokens)
+        if self.profiles:
+            costs = {d: self._cost(d, wf_id, n, max_tokens) for d in self.backends}
+            self.event(kind="route_decision", wf_id=wf_id, step=step, home=self.home.get(wf_id),
+                       selected=dev, costs_s=costs, arrival_recheck=self.config.arrival_recheck)
         rec = await self._request(dev, wf_id, step, prompt, max_tokens, "call")
+        if self.profiles:
+            count = rec.get("prompt_tokens") or n
+            self.foreground_uncached_tokens += max(0, count - (rec.get("cached_tokens") or 0))
         self.home[wf_id] = dev
         if wf_id in self.previous_lengths:
             growth = max(0, n - self.previous_lengths[wf_id])
@@ -186,32 +227,75 @@ class Router:
 
     def _gap_decision(self, wf_id, prompt, oracle):
         h = self.home[wf_id]
-        gap = self.gap_history.get(wf_id, self.config.gap_estimate_s)
+        own_history = self.gap_history.get(wf_id)
+        history = own_history if own_history and own_history.count >= 2 else self.shared_gaps
+        gap = history.predict(self.config.gap_estimate_s, self.config.gap_uncertainty)
         n = len(prompt) + round(self.growth.get(wf_id, self.config.growth_tokens))
         out = self.last_output.get(wf_id, self.config.output_tokens)
         if oracle is not None:
             gap, n, out = oracle["gap_s"], oracle["prompt_tokens"], oracle["output_tokens"]
         stay = self._cost(h, wf_id, n, out, after_s=gap)
+        direct_costs = {d: self._cost(d, wf_id, n, out, after_s=gap) for d in self.backends
+                        if time.monotonic() >= self.backend_failed_until[d]}
+        if not direct_costs:
+            direct_costs = {h: stay}
+        baseline_dev = min(direct_costs, key=direct_costs.get) if self.config.arrival_recheck or h not in direct_costs else h
+        direct = direct_costs[baseline_dev]
         candidates = []
+        rejected = []
         for dev in self.backends:
             if dev == h or self.inflight[dev] > self.config.prewarm_max_inflight:
+                continue
+            if dev not in direct_costs:
+                rejected.append("backend_unavailable")
+                continue
+            if time.monotonic() < self.prewarm_blocked_until[dev]:
+                rejected.append("prewarm_cooldown")
                 continue
             capacity = self.profiles.devices[dev].get("cache_capacity_tokens")
             if capacity is not None and len(prompt) > capacity:
                 continue
-            rebuild = self._cost(dev, wf_id, len(prompt), 1)
-            warm = self._cost(dev, wf_id, n, out, after_s=max(gap, rebuild), cached=len(prompt))
-            move = max(0.0, rebuild - gap) + warm
-            candidates.append((move, dev, rebuild))
+            cached = self.cached(dev, wf_id, len(prompt))
+            if cached >= len(prompt):
+                rejected.append("prefix_already_cached")
+                continue
+            available = self.foreground_uncached_tokens * self.config.prewarm_token_ratio - self.prewarm_charged_tokens
+            lengths = {len(prompt)}
+            if self.config.partial_prewarm:
+                minimum = self.profiles.devices[dev]["points"][0]["prompt_tokens"]
+                lengths.update(int(p["prompt_tokens"]) for p in self.profiles.devices[dev]["points"]
+                               if minimum <= p["prompt_tokens"] < len(prompt))
+                lengths.update(int(cached + (len(prompt) - cached) * f) for f in (0.25, 0.5, 0.75)
+                               if cached + (len(prompt) - cached) * f >= minimum)
+            for length in sorted(lengths):
+                uncached = max(0, length - cached)
+                if uncached <= 0:
+                    continue
+                if uncached > available:
+                    rejected.append("prewarm_token_budget")
+                    continue
+                rebuild = self._cost(dev, wf_id, length, 1)
+                if gap <= 0 or rebuild > min(gap, self.config.prewarm_timeout_s):
+                    rejected.append("gap_too_short")
+                    continue
+                warm = self._cost(dev, wf_id, n, out, after_s=gap, cached=length)
+                extra_work = max(0.0, self.profiles.service(dev, length, min(cached, length), 1) -
+                                 self.profiles.service(dev, length, length, 1))
+                penalty = self.config.prewarm_work_weight * extra_work
+                candidates.append((warm + penalty, dev, rebuild, uncached, penalty, length))
         if not candidates:
-            return None, {"reason": "destination_busy_or_capacity", "stay_s": stay, "gap_estimate_s": gap}
-        move, dev, rebuild = min(candidates)
-        fits = gap > 0 and rebuild <= min(gap, self.config.prewarm_timeout_s)
-        useful = fits and move + self.config.margin_s < stay
+            return None, {"reason": rejected[0] if rejected else "destination_busy_or_capacity",
+                          "stay_s": stay, "direct_s": direct, "baseline_dev": baseline_dev,
+                          "gap_estimate_s": gap, "next_prompt_estimate": n}
+        move, dev, rebuild, uncached, penalty, length = min(candidates)
+        useful = move + self.config.margin_s < direct
         return dev if useful else None, {
-            "reason": "prewarm" if useful else ("gap_too_short" if not fits else "no_predicted_saving"), "home": h,
+            "reason": "prewarm" if useful else "no_predicted_saving", "home": h,
             "target": dev, "stay_s": stay, "move_s": move, "prewarm_estimate_s": rebuild,
             "gap_estimate_s": gap, "next_prompt_estimate": n, "next_output_estimate": out,
+            "direct_s": direct, "baseline_dev": baseline_dev, "work_penalty_s": penalty,
+            "predicted_saving_s": direct - move, "charged_tokens": uncached,
+            "prewarm_tokens": length, "partial": length < len(prompt),
         }
 
     async def tool_gap(self, wf_id, step, prompt, duration_s, *, oracle=None):
@@ -228,27 +312,40 @@ class Router:
                 dev, decision["reason"] = None, "prewarm_budget"
             self.event(kind="gap_decision", wf_id=wf_id, step=step, oracle=oracle is not None, **decision)
             if dev is not None:
+                # Charge once before scheduling, so concurrent gaps cannot all spend
+                # the same budget. Retain charges on cancellation: partial work is unknown.
+                self.prewarm_charged_tokens += decision["charged_tokens"]
                 async def prewarm():
                     try:
-                        await asyncio.wait_for(self._request(dev, wf_id, step, prompt, 1, "prewarm"),
+                        await asyncio.wait_for(self._request(dev, wf_id, step,
+                                               prompt[:decision["prewarm_tokens"]], 1, "prewarm",
+                                               charged_uncached_tokens=decision["charged_tokens"],
+                                               partial=decision["partial"]),
                                                timeout=self.config.prewarm_timeout_s)
                         self.home[wf_id] = dev  # commit only after a successful response
+                        self.prewarm_blocked_until[dev] = 0.0
+                    except asyncio.CancelledError:
+                        self.prewarm_blocked_until[dev] = time.monotonic() + self.config.prewarm_failure_cooldown_s
+                        raise
                     except Exception as error:
+                        self.prewarm_blocked_until[dev] = time.monotonic() + self.config.prewarm_failure_cooldown_s
                         self.event(kind="prewarm_failure", wf_id=wf_id, step=step,
                                    dev=dev, error=f"{type(error).__name__}: {error}"[:500])
                 task = asyncio.create_task(prewarm())
                 self.prewarms.add(task)
+                task.add_done_callback(self.prewarms.discard)
         try:
             await asyncio.sleep(max(0, duration_s))
         finally:
+            observed = time.monotonic() - started
             if task is not None:
                 if not task.done():
                     task.cancel()
                 with contextlib.suppress(asyncio.CancelledError):
                     await task
                 self.prewarms.discard(task)
-            observed = time.monotonic() - started
-            self.gap_history[wf_id] = 0.5 * observed + 0.5 * self.gap_history.get(wf_id, observed)
+            self.gap_history.setdefault(wf_id, GapHistory()).observe(observed)
+            self.shared_gaps.observe(observed)
 
     def finish_workflow(self, wf_id):
         for mapping in (self.home, self.previous_lengths, self.growth, self.last_output, self.gap_history):

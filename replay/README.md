@@ -36,14 +36,15 @@ Collect profiles from the router machine while both engines are idle, then run:
 ```bash
 python scripts/profile_backends.py --out logs/profiles.json
 python replay/replay.py --trace traces/synthetic.jsonl --sweep \
-    --policies CA PROFILE GAPSHIFT --profiles logs/profiles.json \
+    --policies GPU_ONLY TPU_ONLY CA PROFILE GAPSHIFT --profiles logs/profiles.json \
     --concurrency_list 4 8 16 --reps 3
 ```
 
-PROFILE adapts placement without pre-warming; GAPSHIFT can rebuild the previous
-prompt during the tool wait. Default predictions use only previous observed
-steps. `--gap_mode oracle` reveals actual future sizes/gaps as a labelled ablation.
-`--gap_scale`, `--gap_margin_s` and `--max_prewarms 0` support controlled ablations.
+PROFILE adapts placement without pre-warming; GAPSHIFT can rebuild all or part
+of the previous prompt during the tool wait, then rechecks placement at arrival.
+Default predictions use previous observed steps and shared completed-gap history. `--gap_mode oracle` reveals actual future sizes/gaps as a labelled ablation.
+`--gap_scale`, `--gap_margin_s`, `--max_prewarms 0`, `--prewarm_token_ratio`,
+`--no_arrival_recheck` and `--full_prefix_only` support controlled ablations.
 The [EC2 guide](../scripts/ec2/README.md) and [method notes](../docs/gapshift.md)
 describe the full comparison and model assumptions.
 

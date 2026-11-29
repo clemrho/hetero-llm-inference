@@ -270,6 +270,13 @@ async def main():
     ap.add_argument("--prewarm_max_inflight", type=int, default=1)
     ap.add_argument("--prewarm_timeout_s", type=float, default=5)
     ap.add_argument("--cache_ttl_s", type=float, default=30)
+    ap.add_argument("--no_arrival_recheck", action="store_true", help="GapShift ablation: keep the selected home between gaps")
+    ap.add_argument("--gap_uncertainty", type=float, default=1, help="gap predictor subtracts this many EW standard deviations")
+    ap.add_argument("--prewarm_work_weight", type=float, default=0.1, help="penalty for extra prefill service in the gap decision")
+    ap.add_argument("--prewarm_token_ratio", type=float, default=1, help="cumulative estimated prewarm tokens / observed foreground uncached tokens")
+    ap.add_argument("--prewarm_failure_cooldown_s", type=float, default=2)
+    ap.add_argument("--queue_overdue_s", type=float, default=0.01)
+    ap.add_argument("--full_prefix_only", action="store_true", help="ablate partial-prefix pre-warming")
     a = ap.parse_args()
     if (min(a.concurrency_list + [a.concurrency, a.reps]) < 1 or
             not math.isfinite(a.gap_scale) or a.gap_scale < 0 or
@@ -278,7 +285,10 @@ async def main():
     a.gap_config = router_mod.GapConfig(margin_s=a.gap_margin_s, gap_estimate_s=a.gap_estimate_s,
         growth_tokens=a.growth_tokens, max_prewarms=a.max_prewarms,
         prewarm_max_inflight=a.prewarm_max_inflight, prewarm_timeout_s=a.prewarm_timeout_s,
-        cache_ttl_s=a.cache_ttl_s)
+        cache_ttl_s=a.cache_ttl_s, arrival_recheck=not a.no_arrival_recheck,
+        gap_uncertainty=a.gap_uncertainty, prewarm_work_weight=a.prewarm_work_weight,
+        prewarm_token_ratio=a.prewarm_token_ratio, prewarm_failure_cooldown_s=a.prewarm_failure_cooldown_s,
+        queue_overdue_s=a.queue_overdue_s, partial_prewarm=not a.full_prefix_only)
     a.profile_data = json.loads(Path(a.profiles).read_text()) if a.profiles else None
 
     wfs = load_trace(a.trace, a.limit)
