@@ -1,5 +1,10 @@
 # GapShift implementation
 
+The default controller now adds capacity-aware workflow leases, stronger affinity
+and online contention/cache feedback. See [the current design and comparison
+commands](gapshift_v2.md). The profile-based arrival rule and immediate prewarm
+home commit described below remain available with `--legacy_gapshift`.
+
 The starting design comes from Section 3.4 of `11868_report.pdf` and Section 3.5
 of the Markdown midterm report. Each backend hosts a full model replica. A
 pre-warm rebuilds a known prefix through an ordinary one-token completion;
@@ -109,8 +114,9 @@ same trace shapes and concurrency, with fresh prefix salts and repeated runs.
 LB/FF/RR and the official PS session router provide additional references.
 The single-device controls test whether using both devices is beneficial at all.
 
-Disabling pre-warms (`--max_prewarms 0`) leaves the same request-time adaptive
-rule as PROFILE. Other ablations vary gap scale, margin, token budget,
+Disabling pre-warms (`--max_prewarms 0`) in the legacy controller leaves the same
+arrival rule as PROFILE. In the new controller, capacity and affinity still apply
+with prewarming disabled. Other ablations vary gap scale, margin, token budget,
 full-prefix versus partial-prefix actions, fixed home versus arrival rechecking,
 and estimated versus oracle information. Controller-only ablations do not
 rerun unchanged baselines in `scripts/run_experiments.sh`.

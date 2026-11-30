@@ -13,6 +13,7 @@ common=(--trace "$TRACE" --sweep --concurrency_list "${conc[@]}"
   --reps "${REPS:-3}" --profiles "$PROFILES")
 "$PYTHON" replay/replay.py "${common[@]}" --policies "${policies[@]}" --log_dir "$RUN_DIR/main" "$@"
 if [[ ${WITH_ABLATIONS:-0} == 1 ]]; then
+  "$PYTHON" replay/replay.py "${common[@]}" --policies GAPSHIFT --legacy_gapshift --log_dir "$RUN_DIR/legacy_gapshift" "$@"
   # Actual gap changes affect every policy; controller-only ablations do not
   # rerun unchanged baselines.
   for scale in 0 0.25 4; do

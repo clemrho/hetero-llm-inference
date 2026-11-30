@@ -18,6 +18,7 @@ import httpx
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from router.router import BACKENDS, MODEL  # noqa: E402
 from router.transport import completion  # noqa: E402
+from router.placement import cache_parameters  # noqa: E402
 
 
 def tokens(seed, count):
@@ -45,6 +46,13 @@ async def profile(a):
             for endpoint in ("/version", "/metrics"):
                 response = await client.get(url + endpoint)
                 info[endpoint] = response.text if response.is_success else {"http_status": response.status_code}
+            detected, block = cache_parameters(info.get('/metrics'))
+            if info['cache_capacity_tokens'] is None:
+                info['cache_capacity_tokens'] = detected
+            elif detected:
+                info['cache_capacity_tokens'] = min(info['cache_capacity_tokens'], detected)
+            info['cache_block_tokens'] = block
+            print(f"{dev}: KV capacity={info['cache_capacity_tokens']} tokens, block={block}", flush=True)
             # Prime the same keep-alive client that measures completions.
             probes = []
             for _ in range(5):
