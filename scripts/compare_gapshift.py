@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANTS = ('GPU_ONLY', 'TPU_ONLY', 'LB', 'FF', 'CA', 'RR', 'PROFILE',
-            'GAPSHIFT_LEGACY', 'GAPSHIFT', 'GAPSHIFT_NO_PREWARM', 'GAPSHIFT_FIXED_HOME')
+            'GAPSHIFT_LEGACY', 'GAPSHIFT_V2', 'GAPSHIFT', 'GAPSHIFT_NO_PREWARM', 'GAPSHIFT_FIXED_HOME')
 
 
 def experiment_plan(variants, concurrency, reps, seed):
@@ -36,6 +36,8 @@ def command(a, rep, conc, variant):
            '--shuffle_seed', str(a.seed)]
     if variant == 'GAPSHIFT_LEGACY':
         cmd.append('--legacy_gapshift')
+    elif variant == 'GAPSHIFT_V2':
+        cmd.append('--gapshift_v2')
     elif variant == 'GAPSHIFT_NO_PREWARM':
         cmd += ['--max_prewarms', '0']
     elif variant == 'GAPSHIFT_FIXED_HOME':
@@ -59,11 +61,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--trace', type=Path, required=True)
     ap.add_argument('--profiles', type=Path, required=True)
-    ap.add_argument('--out', type=Path, default=Path('logs') / ('gapshift_v2_' + datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')))
+    ap.add_argument('--out', type=Path, default=Path('logs') / ('gapshift_v3_' + datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')))
     ap.add_argument('--concurrency', type=int, nargs='+', default=[2, 4, 8])
     ap.add_argument('--reps', type=int, default=5)
     ap.add_argument('--seed', type=int, default=2026)
-    ap.add_argument('--variants', nargs='+', choices=VARIANTS, default=['CA', 'LB', 'PROFILE', 'GAPSHIFT_LEGACY', 'GAPSHIFT'])
+    ap.add_argument('--variants', nargs='+', choices=VARIANTS, default=['CA', 'LB', 'PROFILE', 'GAPSHIFT_V2', 'GAPSHIFT'])
     ap.add_argument('--dry_run', action='store_true', help='print the full plan without sending requests or writing results')
     a = ap.parse_args()
     if a.reps < 1 or min(a.concurrency) < 1:

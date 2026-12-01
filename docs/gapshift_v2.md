@@ -1,5 +1,10 @@
 # Capacity-aware GapShift
 
+This documents v2, now selected with `--gapshift_v2`. The latest default is
+[benefit-aware v3](gapshift_v3.md). To reproduce the v1/v2 comparison below, add
+`--variants CA LB PROFILE GAPSHIFT_LEGACY GAPSHIFT_V2` to its command. Current
+comparison defaults include v3 and v2 instead of v2 and the original controller.
+
 The November 29–30 logs show that the original controller frequently predicted
 TPU cache hits that did not occur. In long16 at concurrency 8, 48/57 TPU requests
 with a predicted nonzero prefix returned zero cached tokens. Reported 32K KV

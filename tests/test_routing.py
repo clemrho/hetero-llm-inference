@@ -1,5 +1,6 @@
 """Deterministic protocol/policy tests; fake timings are never experiment results."""
 import asyncio
+import io
 import json
 import sys
 import tempfile
@@ -37,7 +38,8 @@ class Stream(httpx.AsyncByteStream):
 
     async def __aiter__(self):
         for event in self.events:
-            await asyncio.sleep(self.delay)
+            if self.delay:
+                await asyncio.sleep(self.delay)
             yield f"data: {json.dumps(event) if isinstance(event, dict) else event}\n\n".encode()
 
 
@@ -78,20 +80,32 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
             await router.close()
         self.tmp.cleanup()
 
-    def router(self, policy="GAPSHIFT", fake=None, enhanced=False, **kwargs):
+    def router(self, policy="GAPSHIFT", fake=None, enhanced=False, balanced=False, **kwargs):
         fake = fake or FakeBackends()
         client = httpx.AsyncClient(transport=httpx.MockTransport(fake.handle))
         # Keep the original controller regression cases explicit; enhanced-mode
         # invariants and protocol behavior are exercised below.
         config = kwargs.pop('gap_config', GapConfig())
-        kwargs['gap_config'] = replace(config, enhanced=enhanced)
+        kwargs['gap_config'] = replace(config, enhanced=enhanced, balanced=balanced)
         router = Router(policy, self.path, profiles=profiles(), backends=BACKENDS, model=MODEL,
                         client=client, **kwargs)
+        # Unit scheduling tests must not depend on filesystem flush latency.
+        # Real JSONL writes/hashes are covered by test_pipeline.py.
+        router.log.close()
+        router.log = io.StringIO()
         self.routers.append(router)
         return router, fake
 
     def records(self):
-        return [json.loads(line) for line in self.path.read_text().splitlines()]
+        return [json.loads(line) for router in self.routers for line in router.log.getvalue().splitlines()]
+
+    def summary(self):
+        self.path.write_text(''.join(router.log.getvalue() for router in self.routers))
+        return summarize(self.path)
+
+    def balanced_router(self, **kwargs):
+        kwargs.setdefault('gap_config', GapConfig(growth_tokens=16, margin_s=0))
+        return self.router(enhanced=True, balanced=True, **kwargs)
 
     async def test_baseline_rules(self):
         for policy in ("LB", "FF", "CA", "RR", "PS"):
@@ -121,24 +135,24 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(fake.requests[1][1]["max_tokens"], 1)
         result = await router.call("w", 1, list(range(80)), 2)
         self.assertEqual(result["cached_tokens"], 64)
-        summary = summarize(self.path)
+        summary = self.summary()
         self.assertEqual(summary["calls"], 2)
         self.assertEqual(summary["prewarm_completed"], 1)
         self.assertEqual(summary["prewarm_uncached_tokens"], 64)
         self.assertEqual(summary["prewarm_followed_by_hit"], 1)
 
     async def test_unfinished_prewarm_keeps_home_and_releases_reservation(self):
-        router, _ = self.router(fake=FakeBackends(tpu_delay=0.1),
+        router, _ = self.router(fake=FakeBackends(tpu_delay=10),
                                 gap_config=GapConfig(margin_s=0, growth_tokens=16))
         await router.call("w", 0, list(range(64)), 2)
         router.pending["gpu"]["other"] = time.monotonic() + 1
-        start = time.monotonic()
-        await router.tool_gap("w", 0, list(range(64)), 0.01)
-        self.assertLess(time.monotonic() - start, 0.1)
+        # Finish well before the first backend chunk, with enough scheduling
+        # tolerance for a busy development host.
+        await asyncio.wait_for(router.tool_gap("w", 0, list(range(64)), 0.01), timeout=2)
         self.assertEqual(router.home["w"], "gpu")
         self.assertEqual(router.inflight["tpu"], 0)
         self.assertFalse(router.pending["tpu"])
-        self.assertEqual(summarize(self.path)["prewarm_unmeasured"], 1)
+        self.assertEqual(self.summary()["prewarm_unmeasured"], 1)
 
     async def test_failed_prewarm_does_not_fail_workflow(self):
         router, _ = self.router(fake=FakeBackends(fail_tpu=True),
@@ -151,11 +165,13 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
         await router.call("w", 1, list(range(80)), 2)
 
     async def test_prewarm_timeout_keeps_home(self):
-        router, _ = self.router(fake=FakeBackends(tpu_delay=0.03), gap_config=GapConfig(
+        router, _ = self.router(fake=FakeBackends(tpu_delay=10), gap_config=GapConfig(
             margin_s=0, growth_tokens=16, prewarm_timeout_s=0.05))
         await router.call("w", 0, list(range(64)), 2)
         router.pending["gpu"]["other"] = time.monotonic() + 1
-        await router.tool_gap("w", 0, list(range(64)), 0.08)
+        # Separate the request timeout from tool completion so this checks the
+        # timeout path even when the development host briefly stalls.
+        await router.tool_gap("w", 0, list(range(64)), 1.0)
         self.assertEqual(router.home["w"], "gpu")
         self.assertEqual(router.inflight["tpu"], 0)
         self.assertTrue(any(r["kind"] == "prewarm_failure" and "TimeoutError" in r["error"]
@@ -168,7 +184,7 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(httpx.HTTPStatusError):
             await router.call("w", 1, list(range(80)), 2)
         self.assertEqual(router.inflight["tpu"], 0)
-        s = summarize(self.path)
+        s = self.summary()
         self.assertEqual(s["failed_call_attempts"], 1)
         self.assertFalse(s["compute_accounting_complete"])
 
@@ -356,16 +372,34 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
         router.home.update(a="gpu", b="gpu")
         router.foreground_uncached_tokens = 128
         router.pending["gpu"]["busy"] = time.monotonic() + 5
-        first = asyncio.create_task(router.tool_gap("a", 0, list(range(64)), 0.05))
-        for _ in range(50):
-            if router.home["a"] == "tpu":
-                break
-            await asyncio.sleep(0.001)
-        self.assertFalse(first.done())
-        self.assertFalse(router.prewarms)
-        await router.tool_gap("b", 0, list(range(100, 164)), 0.005)
-        await first
-        self.assertEqual(len(fake.requests), 2)
+        # Hold tool returns explicitly: the invariant concerns completion order,
+        # not whether the host schedules both tasks within a 50 ms window.
+        real_sleep = asyncio.sleep
+        tools = {0.05: asyncio.Event(), 0.005: asyncio.Event()}
+
+        async def tool_sleep(delay):
+            if delay in tools:
+                await tools[delay].wait()
+            else:
+                await real_sleep(delay)
+
+        tasks = []
+        with patch("router.router.asyncio.sleep", new=tool_sleep):
+            try:
+                for wf, prompt, duration in (("a", list(range(64)), 0.05),
+                                              ("b", list(range(100, 164)), 0.005)):
+                    tasks.append(asyncio.create_task(router.tool_gap(wf, 0, prompt, duration)))
+                    await real_sleep(0)  # Run the gap until it waits for its tool.
+                    self.assertEqual(len(router.prewarms), 1)
+                    await asyncio.gather(*router.prewarms)
+                    self.assertFalse(router.prewarms)
+                    self.assertFalse(tasks[-1].done())
+                    self.assertEqual(router.home[wf], "tpu")
+                self.assertEqual(len(fake.requests), 2)
+            finally:
+                for tool in tools.values():
+                    tool.set()
+                await asyncio.gather(*tasks, return_exceptions=True)
 
     async def test_overdue_request_remains_visible_as_backlog(self):
         router, _ = self.router()
@@ -654,6 +688,153 @@ class RoutingTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(router._gap_decision('w', list(range(64)), None)[0])
         router.config.background_interference_weight = 0
         self.assertEqual(router._gap_decision('w', list(range(64)), None)[0], 'tpu')
+
+    async def test_balanced_forecast_overcommit_does_not_force_a_slower_move(self):
+        router, _ = self.balanced_router()
+        router.home['w'] = 'tpu'
+        router._remember('tpu', 'w', 128)
+        placement = router.placement
+        placement.capacities['tpu'] = 200
+        placement.reserve('tpu', 'w', 200, current=128)
+        placement.reserve('tpu', 'other', 160, current=32)
+        self.assertGreater(placement.used('tpu'), placement.budget('tpu'))
+        self.assertLess(placement.current_used('tpu'), placement.capacities['tpu'])
+        self.assertEqual(router.pick('w', 128, 2), 'tpu')
+        self.assertEqual(router.route_reason, 'balanced_affinity')
+        # The frozen v2 controller still uses its original hard admission rule.
+        old, _ = self.router(enhanced=True, gap_config=GapConfig(growth_tokens=16))
+        old.home['w'] = 'tpu'
+        old._remember('tpu', 'w', 128)
+        old.placement.capacities['tpu'] = 200
+        old.placement.reserve('tpu', 'w', 200)
+        old.placement.reserve('tpu', 'other', 160)
+        self.assertEqual(old.pick('w', 128, 2), 'gpu')
+
+    async def test_balanced_individual_request_still_must_fit(self):
+        router, _ = self.balanced_router()
+        router.home['w'] = 'tpu'
+        router._remember('tpu', 'w', 64)
+        router.placement.capacities['tpu'] = 80
+        self.assertEqual(router.pick('w', 128, 2), 'gpu')
+        self.assertEqual(router.route_reason, 'health_or_request_size_move')
+
+    async def test_balanced_can_use_soft_overcommit_instead_of_overloading_gpu(self):
+        router, _ = self.balanced_router()
+        router.placement.capacities['tpu'] = 200
+        router.placement.reserve('tpu', 'other', 200, current=176)
+        for i in range(20):
+            router.pending['gpu'][i] = time.monotonic() + 10
+        self.assertFalse(router.placement.fits('tpu', 'w', 66))
+        self.assertTrue(router.placement.request_fits('tpu', 66))
+        self.assertEqual(router.pick('w', 64, 2), 'tpu')
+
+    async def test_balanced_prices_delay_to_existing_requests(self):
+        router, _ = self.balanced_router()
+        for i in range(2):
+            router.pending['gpu'][i] = time.monotonic() + 0.1
+            router.pending_service['gpu'][i] = 1
+        self.assertLess(router._cost('gpu', 'w', 64, 2), router._cost('tpu', 'w', 64, 2))
+        self.assertGreater(router._score('gpu', 'w', 64, 2), router._score('tpu', 'w', 64, 2))
+        self.assertEqual(router.pick('w', 64, 2), 'tpu')
+        router.config.placement_interference_weight = 0
+        self.assertEqual(router.pick('w', 64, 2), 'gpu')
+
+    async def test_balanced_cold_migration_requires_rebuild_margin(self):
+        router, _ = self.balanced_router(gap_config=GapConfig(growth_tokens=16, margin_s=0,
+            migration_min_s=0, migration_relative_gain=0, placement_interference_weight=0))
+        router.home['w'] = 'gpu'
+        router.previous_lengths['w'] = 64
+        router._remember('gpu', 'w', 64)
+        for i in range(10):
+            router.pending['gpu'][i] = time.monotonic() + 10
+        self.assertEqual(router.pick('w', 80, 2), 'gpu')
+        router.config.cold_migration_weight = 0
+        self.assertEqual(router.pick('w', 80, 2), 'tpu')
+
+    async def test_balanced_tracks_known_and_forecast_tokens_separately(self):
+        router, _ = self.balanced_router()
+        await router.call('w', 0, list(range(64)), 2)
+        self.assertEqual(router.placement.current_used('gpu'), 66)
+        self.assertEqual(router.placement.used('gpu'), 82)
+        await router.call('w', 1, list(range(80)), 2)
+        self.assertEqual(router.placement.current_used('gpu'), 82)
+        self.assertEqual(router.placement.used('gpu'), 98)
+        router.finish_workflow('w')
+        self.assertEqual(router.placement.current_used('gpu'), 0)
+        self.assertEqual(router.placement.used('gpu'), 0)
+
+    async def test_balanced_cache_estimate_uses_real_capacity_not_headroom(self):
+        router, _ = self.balanced_router()
+        router.placement.capacities['tpu'] = 128
+        router._remember('tpu', 'a', 64)
+        router._remember('tpu', 'b', 64)
+        self.assertEqual(router.cached('tpu', 'a', 64), 64)
+        router._remember('tpu', 'c', 64)
+        self.assertEqual(router.cached('tpu', 'a', 64), 0)
+
+    async def test_balanced_background_copy_still_requires_headroom(self):
+        router, _ = self.balanced_router()
+        router.home['w'] = 'gpu'
+        router.foreground_uncached_tokens = 64
+        router.placement.capacities['tpu'] = 200
+        router.placement.reserve('tpu', 'other', 200, current=176)
+        dev, decision = router._gap_decision('w', list(range(64)), None)
+        self.assertIsNone(dev)
+        self.assertEqual(decision['reason'], 'destination_kv_pressure')
+
+    async def test_balanced_warm_copy_commits_and_releases_both_source_budgets(self):
+        router, fake = self.balanced_router()
+        await router.call('w', 0, list(range(64)), 2)
+        router.pending['gpu']['other'] = time.monotonic() + 2
+        await router.tool_gap('w', 0, list(range(64)), 0.01)
+        self.assertEqual(router.home['w'], 'gpu')
+        self.assertEqual(router.warmed_targets['w'], 'tpu')
+        self.assertEqual(router.placement.current_tokens['tpu']['w'], 65)
+        self.assertEqual(fake.requests[-1][1]['prompt'], list(range(64)))
+        self.assertEqual(fake.requests[-1][1]['max_tokens'], 1)
+        result = await router.call('w', 1, list(range(80)), 2)
+        self.assertEqual(result['dev'], 'tpu')
+        self.assertEqual(result['cached_tokens'], 64)
+        self.assertNotIn('w', router.placement.current_tokens['gpu'])
+        self.assertNotIn('w', router.placement.leases['gpu'])
+
+    async def test_balanced_failed_call_restores_known_and_forecast_budgets(self):
+        router, _ = self.balanced_router(fake=FakeBackends(fail_tpu=True))
+        router.home['w'] = 'tpu'
+        with self.assertRaises(httpx.HTTPStatusError):
+            await router.call('w', 0, list(range(64)), 2)
+        self.assertFalse(router.placement.current_tokens['tpu'])
+        self.assertFalse(router.placement.leases['tpu'])
+
+    async def test_balanced_cancelled_copy_restores_known_and_forecast_budgets(self):
+        router, _ = self.balanced_router(fake=FakeBackends(tpu_delay=0.1))
+        await router.call('w', 0, list(range(64)), 2)
+        router.pending['gpu']['other'] = time.monotonic() + 2
+        await router.tool_gap('w', 0, list(range(64)), 0.005)
+        self.assertFalse(router.placement.current_tokens['tpu'])
+        self.assertFalse(router.placement.leases['tpu'])
+        self.assertEqual(router.placement.current_tokens['gpu']['w'], 66)
+        self.assertEqual(router.prewarm_charged_tokens, 64)
+
+    async def test_balanced_system_score_does_not_extend_latency_reservations(self):
+        router, _ = self.balanced_router()
+        router.home['w'] = 'gpu'
+        for i in range(2):
+            router.pending['gpu'][i] = time.monotonic() + 0.1
+            router.pending_service['gpu'][i] = 1
+        result = await router.call('w', 0, list(range(64)), 2)
+        self.assertEqual(result['dev'], 'gpu')
+        route = next(r for r in self.records() if r['kind']=='route_decision')
+        self.assertGreater(route['scores_s']['gpu'], result['estimated_cost_s'])
+
+    async def test_balanced_gap_prediction_uses_history_not_actual_tool_duration(self):
+        router, _ = self.balanced_router(gap_config=GapConfig(margin_s=0, growth_tokens=16, gap_estimate_s=0.7))
+        await router.call('w', 0, list(range(64)), 2)
+        await router.tool_gap('w', 0, list(range(64)), 0.002)
+        decision = next(r for r in self.records() if r['kind']=='gap_decision')
+        self.assertEqual(decision['gap_estimate_s'], 0.7)
+        self.assertEqual(decision['next_prompt_estimate'], 80)
+        self.assertFalse(decision['oracle'])
 
 
 if __name__ == "__main__":

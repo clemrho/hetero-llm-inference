@@ -1,5 +1,9 @@
 # GapShift implementation
 
+The current default is [benefit-aware v3](gapshift_v3.md), which keeps cached homes
+eligible under aggregate pressure and prices foreground interference. V2 remains
+available with `--gapshift_v2`; original behavior uses `--legacy_gapshift`.
+
 The default controller now adds capacity-aware workflow leases, stronger affinity
 and online contention/cache feedback. See [the current design and comparison
 commands](gapshift_v2.md). The profile-based arrival rule and immediate prewarm

@@ -50,6 +50,10 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('--legacy_gapshift', old)
         self.assertNotIn('--legacy_gapshift', new)
         self.assertNotEqual(old[old.index('--log_dir') + 1], new[new.index('--log_dir') + 1])
+        v2 = command(settings, 0, 2, 'GAPSHIFT_V2')
+        self.assertIn('--gapshift_v2', v2)
+        self.assertNotIn('--legacy_gapshift', v2)
+        self.assertNotEqual(v2[v2.index('--log_dir') + 1], new[new.index('--log_dir') + 1])
         measured = profiles()
         measured['backends']['gpu']['url'] = 'http://127.0.0.1:8001'
         measured['backends']['tpu']['url'] = 'http://127.0.0.1:8000'
@@ -79,7 +83,7 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
 
             def replay(cmd, **kwargs):
                 get = lambda key: cmd[cmd.index(key) + 1]
-                config = GapConfig(enhanced='--legacy_gapshift' not in cmd)
+                config = GapConfig(enhanced='--legacy_gapshift' not in cmd, balanced='--gapshift_v2' not in cmd)
                 settings = SimpleNamespace(trace=get('--trace'), profiles=get('--profiles'),
                     log_dir=get('--log_dir'), mode='closed', gap_mode='estimated', gap_scale=1,
                     gap_config=config, profile_data=json.loads(prof.read_text()),
@@ -92,15 +96,15 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
 
             args = ['compare_gapshift.py', '--trace', str(trace), '--profiles', str(prof),
                     '--out', str(tmp / 'compare'), '--concurrency', '1', '--reps', '1',
-                    '--variants', 'CA', 'GAPSHIFT_LEGACY', 'GAPSHIFT']
+                    '--variants', 'CA', 'GAPSHIFT_LEGACY', 'GAPSHIFT_V2', 'GAPSHIFT']
             with patch.object(sys, 'argv', args), patch('httpx.AsyncClient', client), \
                     patch('replay.replay.router_mod.MODEL', MODEL), \
                     patch('replay.replay.router_mod.BACKENDS', BACKENDS), \
                     patch('scripts.compare_gapshift.subprocess.run', replay):
                 await asyncio.to_thread(comparison.main)
                 summary = json.loads((tmp / 'compare/summary.json').read_text())
-                self.assertEqual(len(summary['aggregate']), 3)
-                self.assertEqual({r.get('gapshift_variant') for r in summary['runs'] if r['policy']=='GAPSHIFT'}, {'capacity', 'legacy'})
+                self.assertEqual(len(summary['aggregate']), 4)
+                self.assertEqual({r.get('gapshift_variant') for r in summary['runs'] if r['policy']=='GAPSHIFT'}, {'balanced', 'capacity', 'legacy'})
                 first_logs = sorted((tmp / 'compare').glob('*/*/*_r*.jsonl'))
                 hashes = [p.read_bytes() for p in first_logs]
                 await asyncio.to_thread(comparison.main)
@@ -151,7 +155,7 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
                     summaries.append(s)
                 self.assertEqual(len(aggregate(summaries)), len(POLICIES))
                 enhanced = next(s for s in summaries if s['policy'] == 'GAPSHIFT')
-                self.assertEqual(enhanced['gapshift_variant'], 'capacity')
+                self.assertEqual(enhanced['gapshift_variant'], 'balanced')
                 settings.log_dir = str(tmp / 'legacy')
                 settings.gap_config = replace(settings.gap_config, enhanced=False)
                 self.assertTrue(await run_one(settings, wfs, 'GAPSHIFT', 2, 0))

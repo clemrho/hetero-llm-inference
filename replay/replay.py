@@ -290,13 +290,18 @@ async def main():
     ap.add_argument("--prewarm_failure_cooldown_s", type=float, default=2)
     ap.add_argument("--queue_overdue_s", type=float, default=0.01)
     ap.add_argument("--full_prefix_only", action="store_true", help="ablate partial-prefix pre-warming")
-    ap.add_argument("--legacy_gapshift", action="store_true", help="run the original profile-based GapShift controller")
+    controller = ap.add_mutually_exclusive_group()
+    controller.add_argument("--legacy_gapshift", action="store_true", help="run the original profile-based GapShift controller")
+    controller.add_argument("--gapshift_v2", action="store_true", help="run the frozen hard-capacity v2 controller")
     ap.add_argument("--kv_budget_fraction", type=float, default=0.9, help="fraction of measured KV capacity reserved for workflow leases")
     ap.add_argument("--migration_min_s", type=float, default=0.15, help="minimum predicted gain for an unwarmed move")
     ap.add_argument("--migration_relative_gain", type=float, default=0.15, help="relative gain required for an unwarmed move")
     ap.add_argument("--online_alpha", type=float, default=0.2, help="EWMA update weight for observed contention and cache misses")
     ap.add_argument("--background_max_inflight", type=int, default=4, help="new GapShift destination load ceiling; feasibility/interference checks still apply")
     ap.add_argument("--background_interference_weight", type=float, default=1, help="weight of estimated prewarm interference on outstanding requests")
+    ap.add_argument("--placement_interference_weight", type=float, default=1, help="v3 weight of expected delay to outstanding foreground requests")
+    ap.add_argument("--kv_pressure_weight", type=float, default=1, help="v3 soft cost of aggregate known KV overcommit")
+    ap.add_argument("--cold_migration_weight", type=float, default=0.5, help="v3 switching margin proportional to destination prefix rebuild work")
     ap.add_argument("--shuffle_seed", type=int, default=2026, help="reproducibly randomize policy/concurrency order per repetition")
     ap.add_argument("--ordered", action="store_true", help="disable randomized run order")
     a = ap.parse_args()
@@ -316,7 +321,9 @@ async def main():
         enhanced=not a.legacy_gapshift, kv_budget_fraction=a.kv_budget_fraction,
         migration_min_s=a.migration_min_s, migration_relative_gain=a.migration_relative_gain,
         online_alpha=a.online_alpha, background_max_inflight=a.background_max_inflight,
-        background_interference_weight=a.background_interference_weight)
+        background_interference_weight=a.background_interference_weight,
+        balanced=not a.gapshift_v2, placement_interference_weight=a.placement_interference_weight,
+        kv_pressure_weight=a.kv_pressure_weight, cold_migration_weight=a.cold_migration_weight)
     a.profile_data = json.loads(Path(a.profiles).read_text()) if a.profiles else None
 
     wfs = load_trace(a.trace, a.limit)

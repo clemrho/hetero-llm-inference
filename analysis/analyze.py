@@ -100,7 +100,8 @@ def summarize(path):
         result.update(concurrency=meta["concurrency"], rep=meta["rep"], run_failed=meta["failed"] > 0,
                       config=meta.get("config", {}))
         if result['policy'] == 'GAPSHIFT':
-            result['gapshift_variant'] = 'capacity' if meta.get('config', {}).get('gap_config', {}).get('enhanced', False) else 'legacy'
+            cfg = meta.get('config', {}).get('gap_config', {})
+            result['gapshift_variant'] = ('balanced' if cfg.get('balanced', False) else 'capacity') if cfg.get('enhanced', False) else 'legacy'
     return result
 
 
