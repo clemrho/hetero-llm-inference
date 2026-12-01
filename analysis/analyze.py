@@ -86,12 +86,21 @@ def summarize(path):
         "all_uncached_tokens_lower_bound": foreground_uncached + warm_uncached,
         "compute_accounting_complete": unknown == 0 and failed_attempts == 0 and usage_complete,
         "gap_decisions": dict(Counter(r["reason"] for r in events if r.get("kind") == "gap_decision")),
+        "route_reasons": dict(Counter(r["reason"] for r in events
+                                      if r.get("kind") == "route_decision" and r.get("reason"))),
+        "cache_prediction_checks": sum((r.get("estimated_cached_tokens") or 0) > 0 for r in recs),
+        "cache_prediction_misses": sum((r.get("estimated_cached_tokens") or 0) > 0 and
+                                       r.get("cached_tokens") == 0 for r in recs),
+        "request_mean_s": statistics.mean(r.get("latency_s", r["t_done"] - r["t_arrive"]) for r in recs),
+        "request_p95_s": pct([r.get("latency_s", r["t_done"] - r["t_arrive"]) for r in recs], 95),
     }
     meta_path = Path(path).with_suffix(".meta.json")
     if meta_path.exists():
         meta = json.loads(meta_path.read_text())
         result.update(concurrency=meta["concurrency"], rep=meta["rep"], run_failed=meta["failed"] > 0,
                       config=meta.get("config", {}))
+        if result['policy'] == 'GAPSHIFT':
+            result['gapshift_variant'] = 'capacity' if meta.get('config', {}).get('gap_config', {}).get('enhanced', False) else 'legacy'
     return result
 
 
@@ -107,8 +116,12 @@ def aggregate(summaries):
     for (policy, conc, _), group in groups.items():
         row = {"policy": policy, "concurrency": conc, "reps": len(group),
                "failed_runs": sum(s.get("run_failed", False) for s in group), "files": [s["file"] for s in group]}
-        for key in ("makespan_s", "wf_mean_s", "wf_p95_s", "ttft_p50_s", "ttft_p99_s", "cache_hit"):
-            values = [s[key] for s in group if math.isfinite(s[key]) and not s.get("run_failed", False)]
+        if 'gapshift_variant' in group[0]:
+            row['gapshift_variant'] = group[0]['gapshift_variant']
+        if 'comparison_variant' in group[0]:
+            row['comparison_variant'] = group[0]['comparison_variant']
+        for key in ("makespan_s", "wf_mean_s", "wf_p95_s", "request_mean_s", "request_p95_s", "ttft_p50_s", "ttft_p99_s", "cache_hit"):
+            values = [s[key] for s in group if math.isfinite(s.get(key, float('nan'))) and not s.get("run_failed", False)]
             row[key] = {"mean": statistics.mean(values) if values else None,
                         "stdev": statistics.stdev(values) if len(values) > 1 else None, "n": len(values)}
         out.append(row)

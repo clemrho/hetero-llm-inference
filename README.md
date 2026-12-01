@@ -13,9 +13,10 @@ known prefix on a better destination before the next call arrives.
 - [GapShift design, cost model and ablations](docs/gapshift.md)
 - [Midterm report](docs/midterm_report.md), [plan](docs/PLAN.md), [historical results](results/README.md)
 
-The November 3 results and midterm report describe PSC experiments. The EC2
-adaptation and GapShift implementation need fresh hardware measurements; no new
-performance improvement is claimed here.
+The November 3 results and midterm report describe PSC experiments. The November
+29–30 EC2 logs motivate a new [capacity-aware GapShift controller](docs/gapshift_v2.md).
+Its performance still needs a fresh hardware comparison; no speedup is claimed
+from the controller changes alone.
 
 ## Deployment
 
@@ -48,7 +49,7 @@ instance address, username or private-key path.
 | GPU_ONLY | Run every call on EC2 L40S as a single-device control |
 | TPU_ONLY | Run every call on TPU v5e as a single-device control |
 | PROFILE | Choose by measured queue, cached-prefill and decode cost; no pre-warming |
-| GAPSHIFT | Recheck placement at arrival; pre-warm a full or partial known prefix when it beats direct routing |
+| GAPSHIFT | Reserve workflow KV capacity, preserve affinity, adapt to observed load/cache misses, and selectively pre-warm known prefixes |
 
 `PROFILE` and `GAPSHIFT` require measured JSON profiles. GapShift limits concurrent
 and cumulative background work, learns gap durations from completed workflows,
@@ -66,6 +67,7 @@ and limits. Hardware measurements are required to establish a speedup.
 | `scripts/colab/tpu_ec2.ipynb` | TPU server, EC2 connection, profiles, repeated sweeps and ablations |
 | `scripts/profile_backends.py` | Cold, partial-cache and warm TTFT/decode profiles on the actual client path |
 | `scripts/run_experiments.sh` | Comparison matrix and optional ablations |
+| `scripts/compare_gapshift.py` | Interleaved comparison of original/new GapShift and unchanged baselines |
 | `replay/` | Validated token-exact trace replay, metadata, engine metrics, mock backend |
 | `analysis/analyze.py` | Workflow latency, TTFT, cache reuse, throughput, failures and pre-warm overhead |
 | `tests/` | Protocol, routing, cancellation and profile-to-analysis integration tests |
@@ -83,6 +85,5 @@ DRY_RUN=1 bash scripts/ec2/serve.sh
 ```
 
 Tests use an in-process HTTP transport and do not require accelerator access.
-Hardware work still needed: validate both serving stacks, collect EC2/TPU profiles,
-run repeated short/long context comparisons, calibrate queue estimates, and
-collect/replay real QA-derived traces.
+Hardware work still needed: compare the new controller on the existing short/long
+traces, calibrate contention estimates, and collect/replay real QA-derived traces.

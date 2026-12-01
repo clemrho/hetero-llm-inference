@@ -20,6 +20,13 @@ Profiles must be regenerated after changing the model, context range, serving
 settings or network path. When switching to long contexts, restart EC2 with the
 new limit, restart the TPU, then repeat the backend-check and profiling cells.
 
+The default GAPSHIFT now uses capacity admission, affinity and online latency/cache
+feedback. Capacity is read from engine metrics; hardware constants are not needed.
+The profiling grid includes 16K for 32K servers and filters lengths that do not fit.
+New notebook runs use `_v2` directories. See [the comparison guide](../../docs/gapshift_v2.md)
+for an interleaved test of original/new GapShift against CA, LB and PROFILE.
+On the course JupyterHub server, keep `SAVE_TO_DRIVE=False`; logs stay in `REPO/logs`.
+
 The previous [tpu_psc_smoke.ipynb](tpu_psc_smoke.ipynb) and its copy under
 `colab-tpu-psc/` are historical PSC notebooks. They are retained to reproduce the
 November results; use the EC2 notebook for current experiments.

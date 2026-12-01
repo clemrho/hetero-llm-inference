@@ -11,17 +11,19 @@ import json
 import math
 import os
 import time
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import httpx
 
 try:
+    from .placement import Placement
     from .prediction import GapHistory
     from .profiles import Profiles
     from .transport import completion
 except ImportError:  # python router/router.py, or replay's historical module import
+    from placement import Placement
     from prediction import GapHistory
     from profiles import Profiles
     from transport import completion
@@ -53,6 +55,13 @@ class GapConfig:
     prewarm_failure_cooldown_s: float = 2.0
     queue_overdue_s: float = 0.01
     partial_prewarm: bool = True
+    enhanced: bool = True
+    kv_budget_fraction: float = 0.9
+    migration_min_s: float = 0.15
+    migration_relative_gain: float = 0.15
+    online_alpha: float = 0.2
+    background_max_inflight: int = 4
+    background_interference_weight: float = 1.0
 
     def __post_init__(self):
         for key, value in asdict(self).items():
@@ -60,6 +69,10 @@ class GapConfig:
                 raise ValueError(f"{key} must be finite and nonnegative")
         if self.output_tokens < 1 or self.prewarm_timeout_s <= 0:
             raise ValueError("output_tokens and prewarm_timeout_s must be positive")
+        if not 0 < self.kv_budget_fraction <= 1 or not 0 < self.online_alpha <= 1:
+            raise ValueError("kv_budget_fraction and online_alpha must be in (0, 1]")
+        if self.migration_relative_gain > 1:
+            raise ValueError("migration_relative_gain must be at most 1")
 
 
 class Router:
@@ -75,6 +88,7 @@ class Router:
         self.model = model or MODEL
         self.config = gap_config or GapConfig()
         self.profiles = Profiles(profiles, self.model, self.backends) if policy in ("PROFILE", "GAPSHIFT") else None
+        self.placement = Placement(self.profiles.devices, self.config) if policy == "GAPSHIFT" and self.config.enhanced else None
         self.inflight = {k: 0 for k in self.backends}
         self.pending = {k: {} for k in self.backends}
         self.pending_service = {k: {} for k in self.backends}
@@ -87,6 +101,8 @@ class Router:
         self.prewarm_blocked_until = {d: 0.0 for d in self.backends}
         self.backend_failed_until = {d: 0.0 for d in self.backends}
         self.rr = 0
+        self.warmed_targets = {}
+        self.route_reason = None
         self.prewarms = set()
         Path(log_path).parent.mkdir(parents=True, exist_ok=True)
         self.log = open(log_path, "a")
@@ -109,7 +125,8 @@ class Router:
         cache = self.residency[dev]
         cache[wf_id] = (n, time.monotonic())
         cache.move_to_end(wf_id)
-        capacity = self.profiles.devices[dev].get("cache_capacity_tokens") if self.profiles else None
+        capacity = self.placement.budget(dev) if self.placement else (
+            self.profiles.devices[dev].get("cache_capacity_tokens") if self.profiles else None)
         if capacity is not None:
             while cache and sum(v[0] for v in cache.values()) > capacity:
                 cache.popitem(last=False)
@@ -135,7 +152,50 @@ class Router:
         entry = self.residency[dev].get(wf_id)
         if cached is None and entry and time.monotonic() + after_s - entry[1] > self.config.cache_ttl_s:
             c = 0
-        return self._queue(dev, after_s) + self.profiles.service(dev, n, c, output)
+        service = self.profiles.service(dev, n, c, output)
+        if self.placement:
+            if cached is None and c:
+                confidence = self.placement.hit_confidence[dev]
+                service = confidence * service + (1 - confidence) * self.profiles.service(dev, n, 0, output)
+            return self.placement.predict(dev, service, self.pending[dev].values(), after_s)
+        return self._queue(dev, after_s) + service
+
+    def _footprint(self, dev, wf_id, n, output):
+        return self.placement.footprint(dev, n, output, round(self.growth.get(wf_id, self.config.growth_tokens)))
+
+    def _pick_placement(self, wf_id, n, output):
+        healthy = [d for d in self.backends if time.monotonic() >= self.backend_failed_until[d]]
+        eligible = healthy or list(self.backends)
+        costs = {d: self._cost(d, wf_id, n, output) for d in eligible}
+        footprint = {d: self._footprint(d, wf_id, n, output) for d in eligible}
+        admitted = [d for d in eligible if self.placement.fits(d, wf_id, footprint[d])]
+        home = self.home.get(wf_id)
+        if not self.config.arrival_recheck and home in eligible:
+            warmed = self.warmed_targets.get(wf_id)
+            if warmed in admitted and self.cached(warmed, wf_id, n):
+                self.route_reason = 'fixed_warmed_move'
+                return warmed
+            self.route_reason = "fixed_home"
+            return home
+        if not admitted:
+            # Admission is a routing constraint, never a deadlock: if both devices
+            # are full, choose the smaller budget overrun and log the fallback.
+            self.route_reason = "capacity_fallback"
+            return min(eligible, key=lambda d: (self.placement.pressure(d, wf_id, footprint[d]), costs[d]))
+        best = min(admitted, key=lambda d: (costs[d], d != FAST))
+        if home not in admitted:
+            self.route_reason = "initial_placement" if home is None else "capacity_or_health_move"
+            return best
+        if best != home:
+            threshold = self.config.margin_s + max(self.config.migration_min_s,
+                self.config.migration_relative_gain * costs[home])
+            if self.warmed_targets.get(wf_id) == best and self.cached(best, wf_id, n):
+                threshold = self.config.margin_s
+            if costs[home] - costs[best] > threshold:
+                self.route_reason = "warmed_copy_move" if self.warmed_targets.get(wf_id) == best else "sustained_cost_move"
+                return best
+        self.route_reason = "preserve_affinity"
+        return home
 
     def pick(self, wf_id, n=None, output=None):
         if self.policy in ("GPU_ONLY", "TPU_ONLY"):
@@ -155,6 +215,8 @@ class Router:
             if wf_id not in self.home:
                 self.home[wf_id] = self._least_loaded()
             return self.home[wf_id]
+        if self.placement:
+            return self._pick_placement(wf_id, n, output)
         if self.profiles:
             healthy = [d for d in self.backends if time.monotonic() >= self.backend_failed_until[d]]
             eligible = healthy or list(self.backends)
@@ -174,6 +236,13 @@ class Router:
         reservation = object()
         estimated_cache = self.cached(dev, wf_id, n) if self.profiles else None
         estimate = self._cost(dev, wf_id, n, max_tokens) if self.profiles else None
+        previous_lease = None
+        result = None
+        if self.placement:
+            if kind == "call":
+                previous_lease = self.placement.reserve(dev, wf_id, self._footprint(dev, wf_id, n, max_tokens))
+            self.placement.begin(dev, reservation,
+                self.profiles.service(dev, n, estimated_cache, max_tokens), kind)
         if dev in self.inflight:
             self.inflight[dev] += 1
             if estimate is not None:
@@ -186,6 +255,9 @@ class Router:
             result = await completion(self.client, url, self.model, prompt, max_tokens, wf_id)
             rec = {**base, **result, "status": "ok"}
             if self.profiles:
+                if self.placement and kind == "call":
+                    self.placement.observe_hit(dev, estimated_cache, result.get("cached_tokens"))
+                    self.placement.commit(dev, wf_id, self._footprint(dev, wf_id, n, max_tokens))
                 self._remember(dev, wf_id, result["prompt_tokens"] or n)
                 self.backend_failed_until[dev] = 0.0
             self.event(**rec)
@@ -200,6 +272,12 @@ class Router:
                        error=f"{type(error).__name__}: {error}"[:500])
             raise
         finally:
+            if self.placement:
+                observed_base = self.profiles.service(dev, n, result['cached_tokens'], max_tokens) if (
+                    result is not None and result.get('cached_tokens') is not None) else None
+                self.placement.end(dev, reservation, result, observed_base)
+                if result is None and kind == "call":
+                    self.placement.rollback(dev, wf_id, previous_lease)
             if dev in self.inflight:
                 self.inflight[dev] -= 1
                 self.pending[dev].pop(reservation, None)
@@ -212,8 +290,10 @@ class Router:
         dev = self.pick(wf_id, n, max_tokens)
         if self.profiles:
             costs = {d: self._cost(d, wf_id, n, max_tokens) for d in self.backends}
+            details = {"reason": self.route_reason, "placement": self.placement.snapshot(),
+                "footprint_tokens": {d: self._footprint(d, wf_id, n, max_tokens) for d in self.backends}} if self.placement else {}
             self.event(kind="route_decision", wf_id=wf_id, step=step, home=self.home.get(wf_id),
-                       selected=dev, costs_s=costs, arrival_recheck=self.config.arrival_recheck)
+                       selected=dev, costs_s=costs, arrival_recheck=self.config.arrival_recheck, **details)
         rec = await self._request(dev, wf_id, step, prompt, max_tokens, "call")
         if self.profiles:
             count = rec.get("prompt_tokens") or n
@@ -223,6 +303,9 @@ class Router:
             growth = max(0, n - self.previous_lengths[wf_id])
             self.growth[wf_id] = 0.5 * growth + 0.5 * self.growth.get(wf_id, growth)
         self.previous_lengths[wf_id], self.last_output[wf_id] = n, max_tokens
+        if self.placement:
+            self.placement.commit(dev, wf_id, self._footprint(dev, wf_id, n, max_tokens))
+            self.warmed_targets.pop(wf_id, None)
         return rec
 
     def _gap_decision(self, wf_id, prompt, oracle):
@@ -237,6 +320,11 @@ class Router:
         stay = self._cost(h, wf_id, n, out, after_s=gap)
         direct_costs = {d: self._cost(d, wf_id, n, out, after_s=gap) for d in self.backends
                         if time.monotonic() >= self.backend_failed_until[d]}
+        if self.placement and self.config.arrival_recheck:
+            admitted = {d: cost for d, cost in direct_costs.items()
+                        if self.placement.fits(d, wf_id, self.placement.footprint(d, n, out))}
+            if admitted:
+                direct_costs = admitted
         if not direct_costs:
             direct_costs = {h: stay}
         baseline_dev = min(direct_costs, key=direct_costs.get) if self.config.arrival_recheck or h not in direct_costs else h
@@ -244,15 +332,26 @@ class Router:
         candidates = []
         rejected = []
         for dev in self.backends:
-            if dev == h or self.inflight[dev] > self.config.prewarm_max_inflight:
+            if dev == h:
                 continue
-            if dev not in direct_costs:
+            background_limit = self.config.background_max_inflight if self.placement else self.config.prewarm_max_inflight
+            if self.inflight[dev] > background_limit:
+                if self.placement:
+                    rejected.append('destination_busy')
+                continue
+            if time.monotonic() < self.backend_failed_until[dev]:
                 rejected.append("backend_unavailable")
                 continue
             if time.monotonic() < self.prewarm_blocked_until[dev]:
                 rejected.append("prewarm_cooldown")
                 continue
             capacity = self.profiles.devices[dev].get("cache_capacity_tokens")
+            if self.placement:
+                capacity = self.placement.budget(dev)
+                future_size = self.placement.footprint(dev, n, out)
+                if not self.placement.fits(dev, wf_id, future_size):
+                    rejected.append("destination_kv_pressure")
+                    continue
             if capacity is not None and len(prompt) > capacity:
                 continue
             cached = self.cached(dev, wf_id, len(prompt))
@@ -282,11 +381,24 @@ class Router:
                 extra_work = max(0.0, self.profiles.service(dev, length, min(cached, length), 1) -
                                  self.profiles.service(dev, length, length, 1))
                 penalty = self.config.prewarm_work_weight * extra_work
+                if self.placement:
+                    # A copy occupying a near-full destination can evict another
+                    # workflow's useful prefix. Charge that externality as well.
+                    pressure = self.placement.pressure(dev, wf_id, future_size)
+                    penalty += max(0.0, pressure - 0.75) * extra_work
+                    # Estimate the aggregate slowdown imposed on outstanding
+                    # foreground work by adding one background request. The
+                    # overlap fraction limits the charge for a short rebuild.
+                    foreground_work = sum(self.pending_service[dev].values())
+                    overlap = min(1.0, rebuild / max(gap, 1e-9))
+                    penalty += self.config.background_interference_weight * (
+                        self.placement.slope[dev] * foreground_work * overlap)
                 candidates.append((warm + penalty, dev, rebuild, uncached, penalty, length))
         if not candidates:
             return None, {"reason": rejected[0] if rejected else "destination_busy_or_capacity",
                           "stay_s": stay, "direct_s": direct, "baseline_dev": baseline_dev,
-                          "gap_estimate_s": gap, "next_prompt_estimate": n}
+                          "gap_estimate_s": gap, "next_prompt_estimate": n,
+                          **({'rejections': dict(Counter(rejected))} if self.placement else {})}
         move, dev, rebuild, uncached, penalty, length = min(candidates)
         useful = move + self.config.margin_s < direct
         return dev if useful else None, {
@@ -296,6 +408,7 @@ class Router:
             "direct_s": direct, "baseline_dev": baseline_dev, "work_penalty_s": penalty,
             "predicted_saving_s": direct - move, "charged_tokens": uncached,
             "prewarm_tokens": length, "partial": length < len(prompt),
+            **({"destination_lease_tokens": self.placement.footprint(dev, n, out)} if self.placement else {}),
         }
 
     async def tool_gap(self, wf_id, step, prompt, duration_s, *, oracle=None):
@@ -306,23 +419,32 @@ class Router:
         """
         started = time.monotonic()
         task = None
+        prewarm_completed = False
         if self.policy == "GAPSHIFT" and duration_s > 0:
             dev, decision = self._gap_decision(wf_id, prompt, oracle)
-            if len(self.prewarms) >= self.config.max_prewarms:
+            if len(self.prewarms) >= self.config.max_prewarms and (dev is not None or not self.placement):
                 dev, decision["reason"] = None, "prewarm_budget"
             self.event(kind="gap_decision", wf_id=wf_id, step=step, oracle=oracle is not None, **decision)
             if dev is not None:
                 # Charge once before scheduling, so concurrent gaps cannot all spend
                 # the same budget. Retain charges on cancellation: partial work is unknown.
                 self.prewarm_charged_tokens += decision["charged_tokens"]
+                previous_lease = self.placement.reserve(dev, wf_id, decision["destination_lease_tokens"]) if self.placement else None
                 async def prewarm():
+                    nonlocal prewarm_completed
                     try:
                         await asyncio.wait_for(self._request(dev, wf_id, step,
                                                prompt[:decision["prewarm_tokens"]], 1, "prewarm",
                                                charged_uncached_tokens=decision["charged_tokens"],
                                                partial=decision["partial"]),
                                                timeout=self.config.prewarm_timeout_s)
-                        self.home[wf_id] = dev  # commit only after a successful response
+                        prewarm_completed = True
+                        if self.placement:
+                            # Keep the source as home until foreground placement
+                            # chooses the new copy. Partial warming isn't a move.
+                            self.warmed_targets[wf_id] = dev
+                        else:
+                            self.home[wf_id] = dev
                         self.prewarm_blocked_until[dev] = 0.0
                     except asyncio.CancelledError:
                         self.prewarm_blocked_until[dev] = time.monotonic() + self.config.prewarm_failure_cooldown_s
@@ -331,6 +453,9 @@ class Router:
                         self.prewarm_blocked_until[dev] = time.monotonic() + self.config.prewarm_failure_cooldown_s
                         self.event(kind="prewarm_failure", wf_id=wf_id, step=step,
                                    dev=dev, error=f"{type(error).__name__}: {error}"[:500])
+                    finally:
+                        if self.placement and not prewarm_completed:
+                            self.placement.rollback(dev, wf_id, previous_lease)
                 task = asyncio.create_task(prewarm())
                 self.prewarms.add(task)
                 task.add_done_callback(self.prewarms.discard)
@@ -344,10 +469,23 @@ class Router:
                 with contextlib.suppress(asyncio.CancelledError):
                     await task
                 self.prewarms.discard(task)
+                # A task cancelled before its coroutine starts never enters its
+                # inner finally block. Release that provisional lease here too.
+                if self.placement and not prewarm_completed:
+                    self.placement.rollback(dev, wf_id, previous_lease)
             self.gap_history.setdefault(wf_id, GapHistory()).observe(observed)
             self.shared_gaps.observe(observed)
+            if self.placement:
+                # Refresh the admission budget using only completed-step history.
+                home = self.home.get(wf_id)
+                if home is not None:
+                    self.placement.reserve(home, wf_id, self._footprint(home, wf_id, len(prompt),
+                        self.last_output.get(wf_id, self.config.output_tokens)))
 
     def finish_workflow(self, wf_id):
+        if self.placement:
+            self.placement.release(wf_id)
+        self.warmed_targets.pop(wf_id, None)
         for mapping in (self.home, self.previous_lengths, self.growth, self.last_output, self.gap_history):
             mapping.pop(wf_id, None)
         if self.profiles:

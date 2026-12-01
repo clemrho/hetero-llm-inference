@@ -27,6 +27,7 @@ Cache isolation between runs
 """
 import argparse
 import asyncio
+import copy
 import hashlib
 import json
 import math
@@ -40,6 +41,7 @@ import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import router.router as router_mod  # noqa: E402
+from router.placement import cache_parameters  # noqa: E402
 
 TOKEN_LO, TOKEN_HI = 1000, 150000  # ordinary Qwen3 vocab ids, well below the special tokens (151643+)
 
@@ -155,13 +157,25 @@ async def run_one(a, wfs, policy, conc, rep):
     name = f"{policy}_c{conc}_r{rep}"
     log_path = out_dir / f"{name}.jsonl"
     meta_path = out_dir / f"{name}.meta.json"
+    before = await snapshot_backends()
+    profile_data = a.profile_data
+    if policy == 'GAPSHIFT' and a.gap_config.enhanced and profile_data:
+        profile_data = copy.deepcopy(profile_data)
+        for dev, state in before.items():
+            capacity, block = cache_parameters(state.get('/metrics'))
+            if capacity:
+                device = profile_data['backends'][dev]
+                explicit = device.get('cache_capacity_tokens')
+                device['runtime_cache_capacity_tokens'] = min(capacity, explicit) if explicit else capacity
+                device['runtime_cache_block_tokens'] = block
     config = {
         "trace_sha256": hashlib.sha256(Path(a.trace).read_bytes()).hexdigest(),
         "source_sha256": source_digest(), "timeout_s": a.timeout_s,
         "policy": policy, "concurrency": conc, "mode": a.mode, "gap_mode": a.gap_mode,
         "gap_scale": a.gap_scale, "gap_config": asdict(a.gap_config), "limit": a.limit,
-        "profiles": a.profile_data, "backends": router_mod.BACKENDS,
+        "profiles": profile_data, "backends": router_mod.BACKENDS,
         "model": router_mod.MODEL, "ff_threshold": a.ff_threshold,
+        "run_order_seed": getattr(a, 'shuffle_seed', None),
     }
     if log_path.exists():
         if not a.overwrite:
@@ -181,12 +195,11 @@ async def run_one(a, wfs, policy, conc, rep):
 
     salt = f"{name}-{time.time_ns()}"
     router = router_mod.Router(policy, str(log_path), ff_threshold=a.ff_threshold,
-                               profiles=a.profile_data, gap_config=a.gap_config,
+                               profiles=profile_data, gap_config=a.gap_config,
                                timeout_s=a.timeout_s)
     err_path = out_dir / f"{name}.errors.jsonl"
     errors = open(err_path, "w")
     progress = {"done": 0, "failed": 0}
-    before = await snapshot_backends()
     t0 = time.time()
 
     async def ticker():
@@ -267,7 +280,7 @@ async def main():
     ap.add_argument("--gap_estimate_s", type=float, default=1)
     ap.add_argument("--growth_tokens", type=int, default=512)
     ap.add_argument("--max_prewarms", type=int, default=1, help="0 disables pre-warming")
-    ap.add_argument("--prewarm_max_inflight", type=int, default=1)
+    ap.add_argument("--prewarm_max_inflight", type=int, default=1, help="legacy controller's destination in-flight limit")
     ap.add_argument("--prewarm_timeout_s", type=float, default=5)
     ap.add_argument("--cache_ttl_s", type=float, default=30)
     ap.add_argument("--no_arrival_recheck", action="store_true", help="GapShift ablation: keep the selected home between gaps")
@@ -277,7 +290,18 @@ async def main():
     ap.add_argument("--prewarm_failure_cooldown_s", type=float, default=2)
     ap.add_argument("--queue_overdue_s", type=float, default=0.01)
     ap.add_argument("--full_prefix_only", action="store_true", help="ablate partial-prefix pre-warming")
+    ap.add_argument("--legacy_gapshift", action="store_true", help="run the original profile-based GapShift controller")
+    ap.add_argument("--kv_budget_fraction", type=float, default=0.9, help="fraction of measured KV capacity reserved for workflow leases")
+    ap.add_argument("--migration_min_s", type=float, default=0.15, help="minimum predicted gain for an unwarmed move")
+    ap.add_argument("--migration_relative_gain", type=float, default=0.15, help="relative gain required for an unwarmed move")
+    ap.add_argument("--online_alpha", type=float, default=0.2, help="EWMA update weight for observed contention and cache misses")
+    ap.add_argument("--background_max_inflight", type=int, default=4, help="new GapShift destination load ceiling; feasibility/interference checks still apply")
+    ap.add_argument("--background_interference_weight", type=float, default=1, help="weight of estimated prewarm interference on outstanding requests")
+    ap.add_argument("--shuffle_seed", type=int, default=2026, help="reproducibly randomize policy/concurrency order per repetition")
+    ap.add_argument("--ordered", action="store_true", help="disable randomized run order")
     a = ap.parse_args()
+    if a.ordered:
+        a.shuffle_seed = None
     if (min(a.concurrency_list + [a.concurrency, a.reps]) < 1 or
             not math.isfinite(a.gap_scale) or a.gap_scale < 0 or
             (a.limit is not None and a.limit < 1) or not math.isfinite(a.timeout_s) or a.timeout_s <= 0):
@@ -288,7 +312,11 @@ async def main():
         cache_ttl_s=a.cache_ttl_s, arrival_recheck=not a.no_arrival_recheck,
         gap_uncertainty=a.gap_uncertainty, prewarm_work_weight=a.prewarm_work_weight,
         prewarm_token_ratio=a.prewarm_token_ratio, prewarm_failure_cooldown_s=a.prewarm_failure_cooldown_s,
-        queue_overdue_s=a.queue_overdue_s, partial_prewarm=not a.full_prefix_only)
+        queue_overdue_s=a.queue_overdue_s, partial_prewarm=not a.full_prefix_only,
+        enhanced=not a.legacy_gapshift, kv_budget_fraction=a.kv_budget_fraction,
+        migration_min_s=a.migration_min_s, migration_relative_gain=a.migration_relative_gain,
+        online_alpha=a.online_alpha, background_max_inflight=a.background_max_inflight,
+        background_interference_weight=a.background_interference_weight)
     a.profile_data = json.loads(Path(a.profiles).read_text()) if a.profiles else None
 
     wfs = load_trace(a.trace, a.limit)
@@ -314,9 +342,11 @@ async def main():
     if a.sweep:
         # reps outermost, so an interrupted sweep still has one full pass of every config
         for rep in range(a.reps):
-            for conc in a.concurrency_list:
-                for p in policies:
-                    successful = await run_one(a, wfs, p, conc, rep) and successful
+            plan = [(conc, p) for conc in a.concurrency_list for p in policies]
+            if a.shuffle_seed is not None:
+                random.Random(a.shuffle_seed + rep).shuffle(plan)
+            for conc, p in plan:
+                successful = await run_one(a, wfs, p, conc, rep) and successful
     else:
         successful = await run_one(a, wfs, a.policy, a.concurrency, a.rep)
     return successful
