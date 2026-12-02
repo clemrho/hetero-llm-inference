@@ -131,6 +131,25 @@ Mean change relative to CA, makespan / workflow mean; positive means faster.
   were cancelled, and one balance move. Averaged over four traces the difference is
   +0.4%.
 
+## Hardware results (Dec 2)
+
+[`results/2026-12-02_ec2_gapshift_kv`](../results/2026-12-02_ec2_gapshift_kv/):
+EC2 L40S plus TPU v5e, three interleaved repetitions per configuration, no failed
+workflows. Makespan change relative to CA (positive means faster):
+
+| Variant | long16 c=4 | long16 c=8 | short64 c=16 | short64 c=32 |
+|:---|---:|---:|---:|---:|
+| KVA | +0.9% | +4.0% | +4.5% | +12.1% |
+| GapShift-KV, cold moves | −6.9% | +5.2% | +6.6% | +17.5% |
+| **GapShift-KV** | −2.8% | **+9.2%** | **+8.2%** | **+16.4%** |
+
+- **Where the gain comes from.** TPU cache hit rises from 41% to 67% (long16 c=8) and
+  from 7% to 41% (short64 c=32). TPU request latency falls from 3.4 s to 1.7 s and from
+  6.2 s to 2.7 s.
+- **Tail latency.** Workflow p95 falls by 27–28% on short64.
+- **Low load.** At long16 c=4 relieve moves cost more than they save, as the simulator
+  predicted for this trace.
+
 ## Running it on hardware
 
 Use the existing servers, tunnel and profiles. These commands use the comparison
@@ -148,8 +167,8 @@ python scripts/compare_gapshift.py \
   --out logs/ec2_short64_kv
 ```
 
-Each pair of commands needs the server settings that match its profile: 32k
-`MAX_LEN` for long16, 16k for short64. The four variants at two concurrency levels
+The Dec 2 runs used the 32k servers and `logs/profiles_32768.json` for both traces.
+That keeps one serving configuration throughout; short64 prompts reach 10.6k tokens. The four variants at two concurrency levels
 and three repetitions come to 24 runs, roughly 25 minutes for long16 and 30 minutes
 for short64.
 

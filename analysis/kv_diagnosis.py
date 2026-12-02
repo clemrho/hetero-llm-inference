@@ -22,7 +22,12 @@ def runs(patterns):
         for path in sorted(glob.glob(pattern)):
             match = re.match(r"(.+)_c(\d+)_r(\d+)\.jsonl$", Path(path).name)
             if match:
-                yield path, match.group(1), int(match.group(2))
+                policy = match.group(1)
+                # compare_gapshift.py layout: <out>/<variant>/<trace>/<POLICY>_c*_r*.jsonl
+                variant = Path(path).parent.parent.name.upper()
+                if variant.startswith(policy) and variant != policy:
+                    policy = variant
+                yield path, policy, int(match.group(2))
 
 
 def device_rows(path):

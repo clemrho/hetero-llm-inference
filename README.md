@@ -21,9 +21,9 @@ for comparison; v3 needs fresh hardware measurements before claiming a speedup.
 A per-device breakdown of the EC2 runs shows that the TPU's prefix-cache capacity
 (about 51k tokens versus 211k on the L40S) is what limits CA, PROFILE and GapShift
 at high load. [GapShift-KV](docs/gapshift_kv.md) assigns homes within measured KV
-capacity and moves workflows only during tool gaps. In a simulator calibrated to
-the EC2 profiles it is within ±2% of CA at low load and 10–13% faster at the
-highest load; hardware runs are pending.
+capacity and moves workflows only during tool gaps. On EC2 + TPU it cuts makespan by
+9.2% (long16 c=8), 8.2% (short64 c=16) and 16.4% (short64 c=32) relative to CA, and
+is 2.8% slower at long16 c=4 ([results](results/2026-12-02_ec2_gapshift_kv/)).
 
 ## Deployment
 
@@ -81,6 +81,7 @@ and limits. Hardware measurements are required to establish a speedup.
 | `scripts/sim_compare.py` | Same router and replay code against simulated engines in virtual time, with hardware comparison |
 | `analysis/analyze.py` | Workflow latency, TTFT, cache reuse, throughput, failures and pre-warm overhead |
 | `analysis/kv_diagnosis.py` | Per-device cache hit, latency and overlapping load for saved runs |
+| `analysis/plot_kv_comparison.py` | Figures and tables for the CA / KVA / GapShift-KV comparison |
 | `tests/` | Protocol, routing, cancellation and profile-to-analysis integration tests |
 | `baselines/prodstack/` | External official session-routing baseline |
 | `traces/` | Synthetic traces and the common format for measured workflows |
@@ -96,6 +97,5 @@ DRY_RUN=1 bash scripts/ec2/serve.sh
 ```
 
 Tests use an in-process HTTP transport and do not require accelerator access.
-Hardware work still needed: compare GapShift-KV and v3 on the existing short/long
-traces ([commands](docs/gapshift_kv.md#running-it-on-hardware)), and collect/replay
-real QA-derived traces (`traces/collect_hotpotqa.py`).
+Hardware work still needed: collect and replay real QA-derived traces
+(`traces/collect_hotpotqa.py`), and run GapShift-KV and v3 interleaved in one session.
