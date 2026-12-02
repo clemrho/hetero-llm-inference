@@ -74,3 +74,24 @@ python traces/gen_synthetic.py --tool_min 0.05 --tool_max 0.2 --per_combo 2 --ou
 python replay/replay.py --trace /tmp/fast.jsonl --sweep --policies LB FF CA RR --concurrency_list 1 4 --reps 1
 python analysis/analyze.py logs/fast/*.jsonl
 ```
+
+## Calibrated simulator
+
+`sim_vllm.py` models an engine more closely, for comparing policies when no
+accelerators are available. Its constants are fitted to `logs/profiles_*.json`, and
+it reproduces the hardware ordering of the EC2 baselines. It models:
+- block-level prefix caching with LRU eviction at the measured KV capacity;
+- continuous batching with `max_num_seqs` and a per-step token budget;
+- the tunnel delay on the GPU path.
+
+It can run as a server (same interface as vLLM) or in process through
+`scripts/sim_compare.py`, which runs this replay loop and the router in virtual
+time. Its numbers are simulation estimates, not measurements; see
+[docs/gapshift_kv.md](../docs/gapshift_kv.md).
+
+```bash
+python replay/sim_vllm.py --device gpu --port 8001 &
+python replay/sim_vllm.py --device tpu --port 8000 &
+python replay/replay.py --trace logs/ec2_long16/ec2_long16.jsonl --profiles logs/profiles_32768.json \
+    --policy GAPSHIFT_KV --concurrency 8 --limit 8 --log_dir /tmp/sim
+```
