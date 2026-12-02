@@ -1,0 +1,135 @@
+{
+  "trace": "/home/jovyan/hetero-llm-inference/logs/ec2_short64/ec2_short64.jsonl",
+  "trace_sha256": "3110bb526e6937b627708f92455275fbf6efad30e5efbf558de11527133be57e",
+  "profile_sha256": "963e06b1d767cca74a9c831687e2f4229955c803cf251eadce4db68785580a40",
+  "source_sha256": "a72e2e85777fc991e08e0ba29df41075b9de69891f8248a736db2722b7c80b28",
+  "model": "Qwen/Qwen3-4B",
+  "backends": {
+    "gpu": "http://127.0.0.1:8001",
+    "tpu": "http://127.0.0.1:8000"
+  },
+  "seed": 2026,
+  "comparison_script_sha256": "ae629362dbcfa089c888d3f57a38460672a89a211c9c41845c7b39e54e53ce14",
+  "plan": [
+    {
+      "rep": 0,
+      "concurrency": 32,
+      "variant": "GAPSHIFT_KV"
+    },
+    {
+      "rep": 0,
+      "concurrency": 32,
+      "variant": "GAPSHIFT_KV_COLD"
+    },
+    {
+      "rep": 0,
+      "concurrency": 16,
+      "variant": "GAPSHIFT_KV_COLD"
+    },
+    {
+      "rep": 0,
+      "concurrency": 16,
+      "variant": "CA"
+    },
+    {
+      "rep": 0,
+      "concurrency": 32,
+      "variant": "KVA"
+    },
+    {
+      "rep": 0,
+      "concurrency": 32,
+      "variant": "CA"
+    },
+    {
+      "rep": 0,
+      "concurrency": 16,
+      "variant": "GAPSHIFT_KV"
+    },
+    {
+      "rep": 0,
+      "concurrency": 16,
+      "variant": "KVA"
+    },
+    {
+      "rep": 1,
+      "concurrency": 32,
+      "variant": "GAPSHIFT_KV"
+    },
+    {
+      "rep": 1,
+      "concurrency": 32,
+      "variant": "CA"
+    },
+    {
+      "rep": 1,
+      "concurrency": 32,
+      "variant": "GAPSHIFT_KV_COLD"
+    },
+    {
+      "rep": 1,
+      "concurrency": 16,
+      "variant": "GAPSHIFT_KV"
+    },
+    {
+      "rep": 1,
+      "concurrency": 32,
+      "variant": "KVA"
+    },
+    {
+      "rep": 1,
+      "concurrency": 16,
+      "variant": "CA"
+    },
+    {
+      "rep": 1,
+      "concurrency": 16,
+      "variant": "GAPSHIFT_KV_COLD"
+    },
+    {
+      "rep": 1,
+      "concurrency": 16,
+      "variant": "KVA"
+    },
+    {
+      "rep": 2,
+      "concurrency": 32,
+      "variant": "CA"
+    },
+    {
+      "rep": 2,
+      "concurrency": 16,
+      "variant": "GAPSHIFT_KV_COLD"
+    },
+    {
+      "rep": 2,
+      "concurrency": 32,
+      "variant": "GAPSHIFT_KV_COLD"
+    },
+    {
+      "rep": 2,
+      "concurrency": 16,
+      "variant": "GAPSHIFT_KV"
+    },
+    {
+      "rep": 2,
+      "concurrency": 16,
+      "variant": "CA"
+    },
+    {
+      "rep": 2,
+      "concurrency": 16,
+      "variant": "KVA"
+    },
+    {
+      "rep": 2,
+      "concurrency": 32,
+      "variant": "GAPSHIFT_KV"
+    },
+    {
+      "rep": 2,
+      "concurrency": 32,
+      "variant": "KVA"
+    }
+  ]
+}
