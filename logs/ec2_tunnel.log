@@ -1,11 +1,1 @@
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
-channel 1: open failed: connect failed: Connection refused
+Warning: Permanently added 'ec2-18-218-151-96.us-east-2.compute.amazonaws.com' (ED25519) to the list of known hosts.
