@@ -11,10 +11,14 @@ or copy the branch containing these changes, then run from the repository root:
 
 ```bash
 bash scripts/ec2/setup.sh
-bash scripts/ec2/serve.sh 2>&1 | tee logs/ec2_serve.log
+export MAX_LEN="${MAX_LEN:-16384}"
+mkdir -p logs
+EC2_LOG="logs/ec2_serve_${MAX_LEN}_$(date -u +%Y%m%d_%H%M%SZ)_$$.log"
+set -o pipefail
+bash scripts/ec2/serve.sh 2>&1 | tee -a "$EC2_LOG"
 ```
 
-Run the second command inside `tmux` so closing your terminal does not stop vLLM.
+Run the server command inside `tmux` so closing your terminal does not stop vLLM.
 Wait for `/v1/models` to respond, then in a second terminal:
 
 ```bash
@@ -53,9 +57,18 @@ In the tmux session that runs the server, activate the same environment:
 ```bash
 conda activate hetero-llm
 cd ~/hetero-llm-inference
-HAR_ENV_MANAGER=conda MODEL=Qwen/Qwen3-4B MAX_LEN=16384 \
-  bash scripts/ec2/serve.sh 2>&1 | tee logs/ec2_serve.log
+export MAX_LEN=16384  # use 32768 for the long-context comparison
+mkdir -p logs
+EC2_LOG="logs/ec2_serve_${MAX_LEN}_$(date -u +%Y%m%d_%H%M%SZ)_$$.log"
+set -o pipefail
+HAR_ENV_MANAGER=conda MODEL=Qwen/Qwen3-4B \
+  bash scripts/ec2/serve.sh 2>&1 | tee -a "$EC2_LOG"
 ```
+
+Each launch gets a dated server log. After restarting EC2, activate the environment
+and start the server with the same serving settings. Then recreate the SSH tunnel
+on the TPU/router host, updating `EC2_HOST` if the instance DNS/IP changed, and
+repeat the backend checks before running experiments.
 
 Conda mode uses the active `CONDA_PREFIX` for Python and vLLM, including when a
 previously exported `VENV` points elsewhere. It installs packages directly into

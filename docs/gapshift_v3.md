@@ -65,17 +65,28 @@ On the TPU/router host, use the existing healthy 32K servers, tunnel and profile
 
 ```bash
 cd ~/hetero-llm-inference
-python scripts/compare_gapshift.py \
+RUN_DIR="logs/ec2_long16_gapshift_v3_$(date -u +%Y%m%d_%H%M%SZ)_$$"
+mkdir -p "$RUN_DIR"
+set -o pipefail
+python -u scripts/compare_gapshift.py \
   --trace logs/ec2_long16/ec2_long16.jsonl \
   --profiles logs/profiles_32768.json \
   --variants CA GAPSHIFT_V2 GAPSHIFT \
   --concurrency 2 4 8 --reps 5 \
-  --out logs/ec2_long16_gapshift_v3
+  --out "$RUN_DIR" 2>&1 | tee -a "$RUN_DIR/console.log"
 ```
 
-This interleaves 45 configurations. Use a new directory: changed controller,
-source or plan intentionally invalidates old resume markers. Keep the completed
-v2 logs and archived failures unchanged. Notebook sweeps use new `_v3` names.
+This interleaves 45 configurations. The UTC timestamp separates independent
+batches, and `console.log` retains terminal output alongside the JSONL results.
+To resume the same comparison, set `RUN_DIR` to its original directory instead
+of generating a new timestamp; matching completed configurations are skipped.
+An incomplete configuration still requires archiving before retrying.
+Omitting `--out` also selects a timestamped directory automatically.
+
+Changes to the controller, source or comparison plan invalidate old resume
+markers; choose a new directory for those changes. Keep the completed
+v2 logs and archived failures unchanged. Notebook sweeps append a shared UTC
+`RUN_ID` to `_v3` names and their profiles; server/tunnel logs are dated per launch.
 Controller-only changes do not require model-server restarts. Regenerate profiles
 if model, serving parameters or client network path changes.
 
