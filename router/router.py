@@ -2,7 +2,8 @@
 
 LB / FF / CA / RR / PS preserve the baseline rules. PROFILE routes by measured
 queue + cached-prefill + decode cost. GAPSHIFT rebuilds known prefixes during
-tool gaps. The public call(wf_id, step, prompt, max_tokens) interface is unchanged.
+tool gaps. KVA and GAPSHIFT_KV assign homes within measured KV capacity and move
+workflows only during tool gaps (router/kv_affinity.py). The public call(wf_id, step, prompt, max_tokens) interface is unchanged.
 """
 import argparse
 import asyncio
@@ -19,13 +20,15 @@ import httpx
 
 try:
     from .balanced import BalancedPlacement
-    from .placement import Placement
+    from .kv_affinity import KVAffinity
+    from .placement import Placement, capacity_from_profile
     from .prediction import GapHistory
     from .profiles import Profiles
     from .transport import completion
 except ImportError:  # python router/router.py, or replay's historical module import
     from balanced import BalancedPlacement
-    from placement import Placement
+    from kv_affinity import KVAffinity
+    from placement import Placement, capacity_from_profile
     from prediction import GapHistory
     from profiles import Profiles
     from transport import completion
@@ -37,7 +40,10 @@ BACKENDS = {
 PS_URL = os.environ.get("PS_URL", "http://localhost:8080")
 FAST = "gpu"  # fixed baseline preference, not a measured device ranking
 MODEL = os.environ.get("MODEL", "Qwen/Qwen3-4B")
-POLICIES = ("LB", "FF", "CA", "RR", "PS", "GPU_ONLY", "TPU_ONLY", "PROFILE", "GAPSHIFT")
+POLICIES = ("LB", "FF", "CA", "RR", "PS", "GPU_ONLY", "TPU_ONLY", "PROFILE", "GAPSHIFT",
+            "KVA", "GAPSHIFT_KV")
+PROFILE_POLICIES = ("PROFILE", "GAPSHIFT", "KVA", "GAPSHIFT_KV")
+KV_POLICIES = ("KVA", "GAPSHIFT_KV")
 
 
 @dataclass
@@ -68,6 +74,9 @@ class GapConfig:
     placement_interference_weight: float = 1.0
     kv_pressure_weight: float = 1.0
     cold_migration_weight: float = 0.5
+    kv_balance_margin: float = 1.0
+    kv_cold_moves: bool = False
+    kv_max_prewarms: int = 2
 
     def __post_init__(self):
         for key, value in asdict(self).items():
@@ -93,7 +102,12 @@ class Router:
         self.backends = dict(BACKENDS if backends is None else backends)
         self.model = model or MODEL
         self.config = gap_config or GapConfig()
-        self.profiles = Profiles(profiles, self.model, self.backends) if policy in ("PROFILE", "GAPSHIFT") else None
+        self.profiles = Profiles(profiles, self.model, self.backends) if policy in PROFILE_POLICIES else None
+        self.kv = None
+        if policy in KV_POLICIES:
+            capacities = {d: capacity_from_profile(self.profiles.devices[d])[0] for d in self.backends}
+            prefer = sorted(self.backends, key=lambda d: d != FAST)
+            self.kv = KVAffinity(self.backends, capacities, self.config, prefer)
         placement_type = BalancedPlacement if self.config.balanced else Placement
         self.placement = placement_type(self.profiles.devices, self.config) if policy == "GAPSHIFT" and self.config.enhanced else None
         self.inflight = {k: 0 for k in self.backends}
@@ -284,6 +298,12 @@ class Router:
             if wf_id not in self.home:
                 self.home[wf_id] = self._least_loaded()
             return self.home[wf_id]
+        if self.kv:
+            healthy = [d for d in self.backends if time.monotonic() >= self.backend_failed_until[d]]
+            dev = self.kv.pick(wf_id, n, output, healthy or list(self.backends),
+                               lambda d: self.inflight[d])
+            self.route_reason = self.kv.reason
+            return dev
         if self.placement:
             if self.balanced:
                 return self._pick_balanced(wf_id, n, output)
@@ -365,9 +385,13 @@ class Router:
                 "footprint_tokens": {d: self._footprint(d, wf_id, n, max_tokens) for d in self.backends}} if self.placement else {}
             if self.balanced:
                 details['scores_s'] = {d: self._score(d, wf_id, n, max_tokens) for d in self.backends}
+            if self.kv:
+                details = {"reason": self.route_reason, "kv": self.kv.snapshot()}
             self.event(kind="route_decision", wf_id=wf_id, step=step, home=self.home.get(wf_id),
                        selected=dev, costs_s=costs, arrival_recheck=self.config.arrival_recheck, **details)
         rec = await self._request(dev, wf_id, step, prompt, max_tokens, "call")
+        if self.kv:
+            self.kv.observe_call(wf_id, dev, n, max_tokens, self.previous_lengths.get(wf_id))
         if self.profiles:
             count = rec.get("prompt_tokens") or n
             self.foreground_uncached_tokens += max(0, count - (rec.get("cached_tokens") or 0))
@@ -492,6 +516,9 @@ class Router:
         Actual duration finishes the simulated tool; it never predicts a move unless
         oracle is provided. Unfinished pre-warms are cancelled when the tool returns.
         """
+        if self.kv is not None:
+            await self._kv_tool_gap(wf_id, step, prompt, duration_s)
+            return
         started = time.monotonic()
         task = None
         prewarm_completed = False
@@ -558,7 +585,66 @@ class Router:
                     self._lease(home, wf_id, len(prompt),
                         self.last_output.get(wf_id, self.config.output_tokens))
 
+    async def _kv_tool_gap(self, wf_id, step, prompt, duration_s):
+        """GAPSHIFT_KV: decide a move from history only, rebuild the known prefix meanwhile."""
+        started = time.monotonic()
+        task, done = None, {"ok": False}
+        if self.policy == "GAPSHIFT_KV" and duration_s > 0:
+            own = self.gap_history.get(wf_id)
+            history = own if own and own.count >= 2 else self.shared_gaps
+            gap = history.predict(self.config.gap_estimate_s, self.config.gap_uncertainty)
+            healthy = [d for d in self.backends if time.monotonic() >= self.backend_failed_until[d]]
+            target, trigger = self.kv.gap_decision(
+                wf_id, len(prompt), healthy,
+                lambda d, length: self._cost(d, wf_id, length, 1), gap)
+            prewarm = (target is not None and not self.config.kv_cold_moves and
+                       self.cached(target, wf_id, len(prompt)) < len(prompt) and
+                       len(self.prewarms) < self.config.kv_max_prewarms)
+            self.event(kind="gap_decision", wf_id=wf_id, step=step, oracle=False,
+                       reason=trigger if target is None else f"move_{trigger}", home=self.kv.home.get(wf_id),
+                       target=target, gap_estimate_s=gap, prewarm=prewarm,
+                       prewarm_tokens=len(prompt) if prewarm else 0, kv=self.kv.snapshot())
+            if target is not None:
+                self.kv.begin_move(wf_id, target, trigger)
+            if prewarm:
+                uncached = len(prompt) - self.cached(target, wf_id, len(prompt))
+                self.prewarm_charged_tokens += uncached
+
+                async def rebuild():
+                    try:
+                        await self._request(target, wf_id, step, prompt, 1, "prewarm",
+                                            charged_uncached_tokens=uncached, partial=False)
+                        done["ok"] = True
+                    except asyncio.CancelledError:
+                        raise
+                    except Exception as error:
+                        self.event(kind="prewarm_failure", wf_id=wf_id, step=step, dev=target,
+                                   error=f"{type(error).__name__}: {error}"[:500])
+
+                task = asyncio.create_task(rebuild())
+                self.prewarms.add(task)
+                task.add_done_callback(self.prewarms.discard)
+            elif target is not None and self.cached(target, wf_id, len(prompt)) >= len(prompt):
+                done["ok"] = True
+        try:
+            await asyncio.sleep(max(0, duration_s))
+        finally:
+            if task is not None:
+                if not task.done():
+                    # Computed blocks stay in the destination's prefix cache after an abort.
+                    task.cancel()
+                with contextlib.suppress(asyncio.CancelledError):
+                    await task
+                self.prewarms.discard(task)
+            if self.policy == "GAPSHIFT_KV":
+                self.kv.end_move(wf_id, done["ok"])
+            observed = time.monotonic() - started
+            self.gap_history.setdefault(wf_id, GapHistory()).observe(observed)
+            self.shared_gaps.observe(observed)
+
     def finish_workflow(self, wf_id):
+        if self.kv:
+            self.kv.release(wf_id)
         if self.placement:
             self.placement.release(wf_id)
         self.warmed_targets.pop(wf_id, None)
@@ -588,7 +674,7 @@ async def synthetic_workflow(router, wf_id, run_tag, steps=5, ctx=2000, add=500,
 
 
 async def main(policy, n_wf):
-    if policy in ("PROFILE", "GAPSHIFT"):
+    if policy in PROFILE_POLICIES:
         raise ValueError("Use replay/replay.py --profiles for token-exact profile-based experiments")
     router = Router(policy, f"logs/log_{policy}_{n_wf}.jsonl")
     t0 = time.time()

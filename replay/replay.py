@@ -159,7 +159,7 @@ async def run_one(a, wfs, policy, conc, rep):
     meta_path = out_dir / f"{name}.meta.json"
     before = await snapshot_backends()
     profile_data = a.profile_data
-    if policy == 'GAPSHIFT' and a.gap_config.enhanced and profile_data:
+    if profile_data and ((policy == 'GAPSHIFT' and a.gap_config.enhanced) or policy in router_mod.KV_POLICIES):
         profile_data = copy.deepcopy(profile_data)
         for dev, state in before.items():
             capacity, block = cache_parameters(state.get('/metrics'))
@@ -302,6 +302,9 @@ async def main():
     ap.add_argument("--placement_interference_weight", type=float, default=1, help="v3 weight of expected delay to outstanding foreground requests")
     ap.add_argument("--kv_pressure_weight", type=float, default=1, help="v3 soft cost of aggregate known KV overcommit")
     ap.add_argument("--cold_migration_weight", type=float, default=0.5, help="v3 switching margin proportional to destination prefix rebuild work")
+    ap.add_argument("--kv_balance_margin", type=float, default=1, help="KVA/GAPSHIFT_KV: workflow-count imbalance needed for a balancing move")
+    ap.add_argument("--kv_cold_moves", action="store_true", help="GAPSHIFT_KV ablation: keep gap-time decisions, skip the prefix rebuild")
+    ap.add_argument("--kv_max_prewarms", type=int, default=2, help="GAPSHIFT_KV: concurrent prefix rebuilds")
     ap.add_argument("--shuffle_seed", type=int, default=2026, help="reproducibly randomize policy/concurrency order per repetition")
     ap.add_argument("--ordered", action="store_true", help="disable randomized run order")
     a = ap.parse_args()
@@ -323,14 +326,16 @@ async def main():
         online_alpha=a.online_alpha, background_max_inflight=a.background_max_inflight,
         background_interference_weight=a.background_interference_weight,
         balanced=not a.gapshift_v2, placement_interference_weight=a.placement_interference_weight,
-        kv_pressure_weight=a.kv_pressure_weight, cold_migration_weight=a.cold_migration_weight)
+        kv_pressure_weight=a.kv_pressure_weight, cold_migration_weight=a.cold_migration_weight,
+        kv_balance_margin=a.kv_balance_margin, kv_cold_moves=a.kv_cold_moves,
+        kv_max_prewarms=a.kv_max_prewarms)
     a.profile_data = json.loads(Path(a.profiles).read_text()) if a.profiles else None
 
     wfs = load_trace(a.trace, a.limit)
     calls = sum(len(w["steps"]) for w in wfs)
     print(f"trace {a.trace}: {len(wfs)} workflows, {calls} LLM calls; backends {router_mod.BACKENDS}")
     policies = (a.policies or ["LB", "FF", "CA"]) if a.sweep else [a.policy]
-    if any(p in ("PROFILE", "GAPSHIFT") for p in policies):
+    if any(p in router_mod.PROFILE_POLICIES for p in policies):
         profile = router_mod.Profiles(a.profile_data, router_mod.MODEL, router_mod.BACKENDS)
         profile.validate_lengths([s["prompt_tokens"] for w in wfs for s in w["steps"]])
     info = await snapshot_backends()
