@@ -41,6 +41,18 @@ Plan parameters: steps {3, 5, 7, 9} × initial context {1k, 4k}, 4 workflows per
 7 steps (the generator prints a table of what was cut). Running vLLM with `--max-model-len 16384`
 on both devices keeps every workflow at full length.
 
+### Simulation seeds
+
+`traces/sim/` holds three extra seeds with the shapes of the EC2 long16 and short64
+traces, used by `scripts/sim_compare.py` so that a policy is not tuned to one trace:
+
+```bash
+python traces/gen_synthetic.py --steps 3 5 --init_ctx 8192 16384 --per_combo 4 --obs_min 1500 --obs_max 3000 \
+    --out_min 20 --out_max 60 --tool_min 0.5 --tool_max 2.0 --max_model_len 32768 --seed 1 --out traces/sim/long16_s1.jsonl
+python traces/gen_synthetic.py --steps 3 5 --init_ctx 2048 8192 --per_combo 16 --obs_min 400 --obs_max 600 \
+    --out_min 20 --out_max 60 --tool_min 0.2 --tool_max 0.8 --max_model_len 16384 --seed 1 --out traces/sim/short64_s1.jsonl
+```
+
 ## HotpotQA
 
 ```bash

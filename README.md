@@ -18,6 +18,13 @@ EC2 v2 comparison motivates [benefit-aware GapShift v3](docs/gapshift_v3.md), wh
 softens memory admission and prices placement interference. V2 remains available
 for comparison; v3 needs fresh hardware measurements before claiming a speedup.
 
+A per-device breakdown of the EC2 runs shows that the TPU's prefix-cache capacity
+(about 51k tokens versus 211k on the L40S) is what limits CA, PROFILE and GapShift
+at high load. [GapShift-KV](docs/gapshift_kv.md) assigns homes within measured KV
+capacity and moves workflows only during tool gaps. In a simulator calibrated to
+the EC2 profiles it is within ±2% of CA at low load and 10–13% faster at the
+highest load; hardware runs are pending.
+
 ## Deployment
 
 The router runs in Colab next to the TPU server on port 8000. Colab opens an SSH
@@ -50,8 +57,10 @@ instance address, username or private-key path.
 | TPU_ONLY | Run every call on TPU v5e as a single-device control |
 | PROFILE | Choose by measured queue, cached-prefill and decode cost; no pre-warming |
 | GAPSHIFT | Preserve affinity, price soft KV pressure and foreground interference, and selectively pre-warm known prefixes |
+| KVA | CA's first-placement rule restricted to devices whose measured KV capacity holds the projected workflow footprints; strict affinity afterwards |
+| GAPSHIFT_KV | KVA plus moves decided only during tool gaps (relieve an over-budget home, or rebalance), rebuilding the known prefix on the destination before the next call |
 
-`PROFILE` and `GAPSHIFT` require measured JSON profiles. GapShift limits concurrent
+`PROFILE`, `GAPSHIFT`, `KVA` and `GAPSHIFT_KV` require measured JSON profiles. GapShift limits concurrent
 and cumulative background work, learns gap durations from completed workflows,
 and reuses existing cached copies. Unfinished pre-warms are cancelled at tool
 return and receive a cooldown. Predictions use observed history; `--gap_mode
@@ -62,14 +71,16 @@ and limits. Hardware measurements are required to establish a speedup.
 
 | Path | Purpose |
 |---|---|
-| `router/` | Baselines, GapShift, empirical cost model, shared streaming measurements |
+| `router/` | Baselines, GapShift, GapShift-KV (`kv_affinity.py`), empirical cost model, shared streaming measurements |
 | `scripts/ec2/` | Dedicated GPU environment, model server, direct SSH tunnel, run guide |
 | `scripts/colab/tpu_ec2.ipynb` | TPU server, EC2 connection, profiles, repeated sweeps and ablations |
 | `scripts/profile_backends.py` | Cold, partial-cache and warm TTFT/decode profiles on the actual client path |
 | `scripts/run_experiments.sh` | Comparison matrix and optional ablations |
 | `scripts/compare_gapshift.py` | Interleaved comparison of v3, preserved v2/original GapShift and unchanged baselines |
-| `replay/` | Validated token-exact trace replay, metadata, engine metrics, mock backend |
+| `replay/` | Validated token-exact trace replay, metadata, engine metrics, mock backend, calibrated engine simulator (`sim_vllm.py`) |
+| `scripts/sim_compare.py` | Same router and replay code against simulated engines in virtual time, with hardware comparison |
 | `analysis/analyze.py` | Workflow latency, TTFT, cache reuse, throughput, failures and pre-warm overhead |
+| `analysis/kv_diagnosis.py` | Per-device cache hit, latency and overlapping load for saved runs |
 | `tests/` | Protocol, routing, cancellation and profile-to-analysis integration tests |
 | `baselines/prodstack/` | External official session-routing baseline |
 | `traces/` | Synthetic traces and the common format for measured workflows |
@@ -85,5 +96,6 @@ DRY_RUN=1 bash scripts/ec2/serve.sh
 ```
 
 Tests use an in-process HTTP transport and do not require accelerator access.
-Hardware work still needed: compare the new controller on the existing short/long
-traces, calibrate contention estimates, and collect/replay real QA-derived traces.
+Hardware work still needed: compare GapShift-KV and v3 on the existing short/long
+traces ([commands](docs/gapshift_kv.md#running-it-on-hardware)), and collect/replay
+real QA-derived traces (`traces/collect_hotpotqa.py`).
