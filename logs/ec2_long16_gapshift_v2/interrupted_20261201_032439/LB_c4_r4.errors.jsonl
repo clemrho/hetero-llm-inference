@@ -1,0 +1,9 @@
+{"wf_id": "syn-s3-c16384-2", "step": 0, "attempt": 0, "t": 1796094560.3978055, "prompt_tokens": 16384, "error": "RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)"}
+{"wf_id": "syn-s3-c16384-1", "step": 0, "attempt": 0, "t": 1796094560.4526181, "prompt_tokens": 16384, "error": "RemoteProtocolError: peer closed connection without sending complete message body (incomplete chunked read)"}
+{"wf_id": "syn-s3-c16384-2", "step": 0, "attempt": 1, "t": 1796094561.4573162, "prompt_tokens": 16384, "error": "ReadError: "}
+{"wf_id": "syn-s3-c8192-2", "step": 2, "attempt": 0, "t": 1796094561.604369, "prompt_tokens": 13982, "error": "ReadError: "}
+{"wf_id": "syn-s5-c8192-1", "step": 1, "attempt": 0, "t": 1796094562.0610602, "prompt_tokens": 10950, "error": "ReadError: "}
+{"wf_id": "syn-s3-c8192-2", "step": 2, "attempt": 1, "t": 1796094562.6636658, "prompt_tokens": 13982, "error": "ReadError: "}
+{"wf_id": "syn-s5-c8192-1", "step": 1, "attempt": 1, "t": 1796094563.1209266, "prompt_tokens": 10950, "error": "ReadError: "}
+{"wf_id": "syn-s3-c16384-1", "step": 1, "attempt": 0, "t": 1796094565.0174353, "prompt_tokens": 18047, "error": "ReadError: "}
+{"wf_id": "syn-s3-c16384-1", "step": 1, "attempt": 1, "t": 1796094566.0759542, "prompt_tokens": 18047, "error": "ReadError: "}
