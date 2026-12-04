@@ -6824,3 +6824,747 @@ INFO:     127.0.0.1:47932 - "POST /v1/completions HTTP/1.1" 200 OK
 INFO:     127.0.0.1:24374 - "POST /v1/completions HTTP/1.1" 200 OK
 [0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:12[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
 INFO:     127.0.0.1:51465 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:13[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:53647 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23127 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:15[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:48:17[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 1274.5 tokens/s, Avg generation throughput: 41.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 10 reqs, TPU KV cache usage: 0.0%, Prefix cache hit rate: 66.5%
+INFO:     127.0.0.1:49675 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:18[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:31094 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31094 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31094 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16762 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16762 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16762 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30750 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38611 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50865 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61724 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53915 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:23[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:61501 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43715 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26157 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52609 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19351 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:27[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:48:27[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 3394.9 tokens/s, Avg generation throughput: 40.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 11 reqs, TPU KV cache usage: 0.0%, Prefix cache hit rate: 66.4%
+INFO:     127.0.0.1:46531 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28044 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58138 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36492 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17311 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41104 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51426 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59640 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45664 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:33[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:22821 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17269 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50741 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51226 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28217 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22923 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:36[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:45039 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34137 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21156 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:48:37[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 5050.4 tokens/s, Avg generation throughput: 71.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 17 reqs, TPU KV cache usage: 6.3%, Prefix cache hit rate: 66.1%
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:37[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:25090 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44542 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:39[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:64688 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:39[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:17890 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:40[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:55545 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64406 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33144 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63918 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:42[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:44002 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:45[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:23963 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:45[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:56605 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:48:47[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 1411.2 tokens/s, Avg generation throughput: 44.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 11 reqs, TPU KV cache usage: 8.3%, Prefix cache hit rate: 66.1%
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:48[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:40313 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40313 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40313 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47252 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44364 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44364 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44364 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60769 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60769 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60769 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42380 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47720 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64551 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59131 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:51[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:39600 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28274 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39016 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64149 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:48:52[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:38420 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20327 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58489 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19295 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37969 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36636 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17116 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59256 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32178 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61698 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16949 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22190 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40093 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62369 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17512 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52231 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:48:57[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 5459.0 tokens/s, Avg generation throughput: 82.7 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 22 reqs, TPU KV cache usage: 45.7%, Prefix cache hit rate: 65.8%
+INFO:     127.0.0.1:36566 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18531 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27726 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64722 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25662 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41023 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43628 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:00[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:52879 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16473 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42500 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35124 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:01[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:63070 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:02[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:35810 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:03[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:39091 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39091 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39091 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38268 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38268 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38268 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16722 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50696 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43894 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54015 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:49:07[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 2399.1 tokens/s, Avg generation throughput: 74.3 tokens/s, Running: 2 reqs, Waiting: 0 reqs, Finished: 19 reqs, TPU KV cache usage: 8.3%, Prefix cache hit rate: 66.2%
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:07[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:45721 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40191 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56630 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46343 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:08[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:58220 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43338 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17923 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38457 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59122 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23610 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:10[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:42056 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20167 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18766 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45216 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43064 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59784 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25439 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25198 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42924 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35317 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:13[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:20143 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60083 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53654 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60781 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50184 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:15[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:16573 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62260 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24631 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:16[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:41809 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48366 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64111 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:49:17[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 4442.2 tokens/s, Avg generation throughput: 109.7 tokens/s, Running: 2 reqs, Waiting: 0 reqs, Finished: 31 reqs, TPU KV cache usage: 26.3%, Prefix cache hit rate: 66.5%
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:18[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:60500 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:18[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:48366 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:19[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:23324 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23324 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23324 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19330 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19330 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19330 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28203 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26595 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18681 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18417 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:22[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:57838 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51020 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42203 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53999 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:23[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:35235 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39637 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58343 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60452 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39461 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50758 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:25[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:17703 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49416 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44293 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49157 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53185 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23586 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24992 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51048 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24723 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58886 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57093 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:49:27[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 4116.9 tokens/s, Avg generation throughput: 96.6 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 25 reqs, TPU KV cache usage: 17.4%, Prefix cache hit rate: 66.4%
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:28[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:42089 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24170 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58672 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61125 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32350 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32679 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29901 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:30[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:37266 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57850 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34889 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:31[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:16298 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:32[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:51680 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:33[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:64996 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:34[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:32640 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32640 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32640 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37863 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25023 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25023 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25023 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43839 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43839 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43839 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25793 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48083 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59889 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54019 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:49:37[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 3124.4 tokens/s, Avg generation throughput: 66.0 tokens/s, Running: 3 reqs, Waiting: 0 reqs, Finished: 18 reqs, TPU KV cache usage: 12.5%, Prefix cache hit rate: 66.4%
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:38[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:35065 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25343 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55249 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32314 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59352 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33035 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53958 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56638 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33862 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49836 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:40[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:16781 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40696 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46654 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52743 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27706 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42569 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46929 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36296 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43598 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52479 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52729 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23089 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25770 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44516 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41644 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25932 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42931 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59617 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61884 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50816 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:47[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:49:47[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 4555.6 tokens/s, Avg generation throughput: 117.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 33 reqs, TPU KV cache usage: 0.0%, Prefix cache hit rate: 66.3%
+INFO:     127.0.0.1:62266 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:48[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:16479 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:49[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:52647 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52647 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52647 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45419 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45419 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45419 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62858 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43374 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21284 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42230 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:53[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:60329 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56448 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33600 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61171 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30977 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63058 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18920 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59401 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62780 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49027 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:49:55[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:24120 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20591 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56356 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28843 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61059 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19995 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53459 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24520 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:49:57[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 3619.8 tokens/s, Avg generation throughput: 73.7 tokens/s, Running: 2 reqs, Waiting: 0 reqs, Finished: 21 reqs, TPU KV cache usage: 12.6%, Prefix cache hit rate: 66.2%
+INFO:     127.0.0.1:65419 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27307 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36544 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17385 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38664 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62493 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45069 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34401 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44726 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50622 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41576 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41160 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25771 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64778 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29100 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:04[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:31779 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21091 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:05[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:26835 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26835 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26835 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23189 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23189 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23189 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58063 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29633 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27893 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56594 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:50:07[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 4300.2 tokens/s, Avg generation throughput: 86.1 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 20 reqs, TPU KV cache usage: 28.7%, Prefix cache hit rate: 66.3%
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:08[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:29933 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41181 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57190 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25903 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54890 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20922 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31382 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62548 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37405 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56575 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:10[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:22040 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35344 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63500 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42869 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62173 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57542 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20642 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26779 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35602 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44552 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34878 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63718 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26695 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38323 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65396 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:15[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:16[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:26682 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22768 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45003 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30322 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:17[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:50:17[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 5597.2 tokens/s, Avg generation throughput: 110.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 33 reqs, TPU KV cache usage: 0.0%, Prefix cache hit rate: 66.2%
+INFO:     127.0.0.1:53241 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:18[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:34431 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:18[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:58103 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:19[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:42597 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:20[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:25385 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25385 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25385 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17575 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44294 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44294 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44294 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32689 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32689 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32689 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37706 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36918 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29514 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16426 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:24[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:54354 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34394 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56557 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62713 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:25[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:52381 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47132 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32678 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18799 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61791 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34154 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60059 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40438 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35697 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57522 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:50:27[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 3772.6 tokens/s, Avg generation throughput: 67.3 tokens/s, Running: 2 reqs, Waiting: 0 reqs, Finished: 20 reqs, TPU KV cache usage: 8.2%, Prefix cache hit rate: 66.1%
+INFO:     127.0.0.1:63233 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60072 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65428 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25447 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33742 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44070 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20067 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25714 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21670 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52933 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29987 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33162 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65098 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48483 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:32[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:20815 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25679 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:33[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:51709 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:34[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:43554 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43068 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:35[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:45249 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49265 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:36[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:24318 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24318 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24318 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41374 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41374 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41374 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59869 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26225 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41616 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43465 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:50:37[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 2493.5 tokens/s, Avg generation throughput: 97.4 tokens/s, Running: 1 reqs, Waiting: 3 reqs, Finished: 24 reqs, TPU KV cache usage: 16.1%, Prefix cache hit rate: 66.1%
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:38[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:33162 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50354 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62874 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37022 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:39[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:40533 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54192 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57615 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58064 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37885 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:41[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:41597 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55338 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40938 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27607 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:42[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:20446 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29844 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24148 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21150 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31073 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50828 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:44[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:54370 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52680 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45490 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48182 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48524 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61876 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58950 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19710 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39174 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42489 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:50:47[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 4555.1 tokens/s, Avg generation throughput: 125.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 32 reqs, TPU KV cache usage: 8.2%, Prefix cache hit rate: 66.0%
+INFO:     127.0.0.1:33459 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:48[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:51125 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:49[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:35555 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35555 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35555 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38585 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38585 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38585 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23145 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16286 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37183 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56142 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:53[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:36399 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60346 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31392 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37283 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:55[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:23407 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32654 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35953 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24675 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43672 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46621 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:56[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:27310 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43291 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40165 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18322 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42507 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:50:57[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 3576.2 tokens/s, Avg generation throughput: 70.5 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 18 reqs, TPU KV cache usage: 39.7%, Prefix cache hit rate: 65.9%
+INFO:     127.0.0.1:18535 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36081 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63910 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25318 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23285 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:50:59[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:38450 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57247 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50550 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34018 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36985 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46278 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54697 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20012 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45297 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56187 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37684 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:02[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:54572 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24882 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56098 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:04[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:23891 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44681 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:05[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:25091 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16874 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:06[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:52458 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52458 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52458 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51189 - "GET /v1/models HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:51:07[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 3247.6 tokens/s, Avg generation throughput: 85.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 27 reqs, TPU KV cache usage: 0.0%, Prefix cache hit rate: 66.4%
+INFO:     127.0.0.1:40373 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40373 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40373 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63640 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63640 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63640 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17709 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21579 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22539 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35692 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:09[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:47753 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61956 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55661 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50738 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32743 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:10[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:28176 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48636 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64939 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63066 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22171 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19476 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17653 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24161 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24788 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34122 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50179 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43985 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26725 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45696 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59643 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56246 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39001 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19310 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29047 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34043 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40025 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:17[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:51031 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54761 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55253 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61119 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:51:17[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 5654.0 tokens/s, Avg generation throughput: 101.3 tokens/s, Running: 3 reqs, Waiting: 0 reqs, Finished: 31 reqs, TPU KV cache usage: 38.8%, Prefix cache hit rate: 66.1%
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:18[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:47111 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34012 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:20[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:25604 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:21[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:36863 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:22[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:33746 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33746 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33746 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28976 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28976 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28976 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65522 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54976 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40793 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57497 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:25[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:34445 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25572 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26412 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25625 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55081 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20354 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29655 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54894 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32245 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52292 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42224 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17771 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:51:27[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 3956.4 tokens/s, Avg generation throughput: 61.9 tokens/s, Running: 2 reqs, Waiting: 0 reqs, Finished: 21 reqs, TPU KV cache usage: 12.5%, Prefix cache hit rate: 66.0%
+INFO:     127.0.0.1:62535 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52062 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42008 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61899 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27068 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57960 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22440 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:30[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:38690 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24484 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18040 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28152 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:31[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:16130 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60033 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35301 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60384 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64442 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53869 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57732 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36376 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38699 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57633 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37549 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:36[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:28478 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:36[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:16357 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55220 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:37[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:51:37[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 4611.5 tokens/s, Avg generation throughput: 95.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 27 reqs, TPU KV cache usage: 0.0%, Prefix cache hit rate: 66.7%
+INFO:     127.0.0.1:38689 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38689 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38689 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42765 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42765 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42765 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50724 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19908 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64062 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64631 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:39[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:33310 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61859 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28952 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51255 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54378 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36312 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33903 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60641 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57279 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32693 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55219 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48526 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44116 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33377 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64759 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30290 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47468 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25223 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34589 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36649 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60062 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62784 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55209 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33298 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29076 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37719 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16763 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16024 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49773 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:47[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:51:47[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 5435.7 tokens/s, Avg generation throughput: 111.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 33 reqs, TPU KV cache usage: 0.0%, Prefix cache hit rate: 66.5%
+INFO:     127.0.0.1:27345 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62134 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54962 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60770 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:49[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:36947 - "POST /v1/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51328 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:50[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:46574 - "POST /v1/completions HTTP/1.1" 200 OK
+[0;36m(EngineCore pid=540)[0;0m [33mWARNING[0m [90m12-02 08:51:51[0m [90m[tpu_runner.py:1791][0m Should not schedule a request that does nothing!
+INFO:     127.0.0.1:54777 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54777 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54777 - "GET /metrics HTTP/1.1" 200 OK
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:51:57[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 353.1 tokens/s, Avg generation throughput: 23.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 6 reqs, TPU KV cache usage: 0.0%, Prefix cache hit rate: 66.6%
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 08:52:07[0m [90m[loggers.py:339][0m Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 0 reqs, TPU KV cache usage: 0.0%, Prefix cache hit rate: 66.6%
+[0;36m(EngineCore pid=540)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[core.py:1705][0m [shutdown] EngineCore: trigger received signal=SIGINT
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[launcher.py:263][0m [shutdown] API server: shutdown triggered
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[launcher.py:276][0m [shutdown] API server: stopping engine client mode=abort timeout=0s
+[0;36m(EngineCore pid=540)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[core.py:1896][0m [shutdown] EngineCore: start mode=abort timeout=0s
+[0;36m(EngineCore pid=540)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[core.py:1927][0m [shutdown] EngineCore: request processing complete; starting resource teardown
+[0;36m(EngineCore pid=540)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[core.py:1753][0m [shutdown] EngineCore: exiting busy loop
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[core_client.py:825][0m [shutdown] MPClient: start timeout=0s
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[core_client.py:827][0m [shutdown] MPClient: stopping engine manager
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[utils.py:649][0m [shutdown] Process manager: send sigterm to process EngineCore
+[0;36m(APIServer pid=474)[0;0m [33mWARNING[0m [90m12-02 12:20:13[0m [90m[utils.py:669][0m [shutdown] Process manager: force killing remaining processes count=1
+[0;36m(APIServer pid=474)[0;0m [33mWARNING[0m [90m12-02 12:20:13[0m [90m[utils.py:674][0m [shutdown] Process manager: force killing remaining process EngineCore pid 540
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[core_client.py:829][0m [shutdown] MPClient: engine manager stopped
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[core_client.py:830][0m [shutdown] MPClient: cleaning up background resources
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[core_client.py:832][0m [shutdown] MPClient: complete
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[async_llm.py:958][0m Engine core gone during shutdown; output handler exiting
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[launcher.py:285][0m [shutdown] API server: engine client stopped
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[launcher.py:288][0m [shutdown] API server: signalling HTTP server shutdown
+[0;36m(APIServer pid=474)[0;0m [32mINFO[0m [90m12-02 12:20:13[0m [90m[launcher.py:311][0m [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/opt/conda/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
