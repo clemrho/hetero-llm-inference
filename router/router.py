@@ -20,7 +20,7 @@ from pathlib import Path
 
 import httpx
 
-try:
+if __package__:
     from .balanced import BalancedPlacement
     from .hybrid import HybridAffinity, tool_gap as hybrid_tool_gap
     from .kv_affinity import KVAffinity
@@ -28,7 +28,7 @@ try:
     from .prediction import GapHistory
     from .profiles import Profiles
     from .transport import completion
-except ImportError:  # python router/router.py, or replay's historical module import
+else:  # python router/router.py, or replay's historical module import
     from balanced import BalancedPlacement
     from hybrid import HybridAffinity, tool_gap as hybrid_tool_gap
     from kv_affinity import KVAffinity
