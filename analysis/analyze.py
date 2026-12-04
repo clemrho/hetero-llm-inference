@@ -102,6 +102,8 @@ def summarize(path):
         if result['policy'] == 'GAPSHIFT':
             cfg = meta.get('config', {}).get('gap_config', {})
             result['gapshift_variant'] = ('balanced' if cfg.get('balanced', False) else 'capacity') if cfg.get('enhanced', False) else 'legacy'
+        elif result['policy'] == 'GAPSHIFT_HYBRID':
+            result['gapshift_variant'] = 'hybrid'
     return result
 
 

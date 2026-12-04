@@ -1,0 +1,4909 @@
+{
+  "runs": [
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/ca/CA_c4_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 44.77705144882202,
+      "ttft_p50_s": 0.5592552755699991,
+      "ttft_p99_s": 2.207027981779998,
+      "wf_mean_s": 10.09998694062233,
+      "wf_p50_s": 10.243451356887817,
+      "wf_p95_s": 14.910510301589966,
+      "cache_hit": 0.6574455289818198,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 30,
+        "tpu": 34
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 30,
+          "ttft_p50_s": 0.6470548640199993
+        },
+        "tpu": {
+          "calls": 34,
+          "ttft_p50_s": 0.3685674316199794
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.4293035813925548,
+      "output_tokens_per_s": 58.80244265322808,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 355440,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.5864342360817196,
+      "request_p95_s": 2.9747435511999996,
+      "variant": "CA",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 2264
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/ca/CA_c4_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 42.844669580459595,
+      "ttft_p50_s": 0.50781359616,
+      "ttft_p99_s": 1.7444838071999997,
+      "wf_mean_s": 9.305380448698997,
+      "wf_p50_s": 10.330800533294678,
+      "wf_p95_s": 12.770432472229004,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 32,
+        "gpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6018045689299996
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.38916775936000647
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.493768084261031,
+      "output_tokens_per_s": 61.01109019153648,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.3660482369299989,
+      "request_p95_s": 2.40593559425,
+      "variant": "CA",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1491
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_hybrid/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 32.337440729141235,
+      "ttft_p50_s": 0.6820079993099988,
+      "ttft_p99_s": 3.1164220154399995,
+      "wf_mean_s": 12.834170669317245,
+      "wf_p50_s": 11.540976524353027,
+      "wf_p95_s": 19.112358808517456,
+      "cache_hit": 0.662071517786927,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 40,
+        "tpu": 24
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.7553466167299998
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.32942659479999836
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.9791300287510294,
+      "output_tokens_per_s": 81.42264633908532,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 350640,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_destination_room": 26,
+        "balanced_enough": 17,
+        "no_feasible_copy": 4,
+        "no_predicted_saving": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 3,
+      "request_mean_s": 2.2699801690879684,
+      "request_p95_s": 4.4649155176200015,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1626
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 32.337440729141235,
+      "ttft_p50_s": 0.6820079993099988,
+      "ttft_p99_s": 3.1164220154399995,
+      "wf_mean_s": 12.834170669317245,
+      "wf_p50_s": 11.540976524353027,
+      "wf_p95_s": 19.112358808517456,
+      "cache_hit": 0.662071517786927,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 40,
+        "tpu": 24
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.7553466167299998
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.32942659479999836
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.9791300287510294,
+      "output_tokens_per_s": 81.42264633908532,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 350640,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_destination_room": 26,
+        "balanced_enough": 17,
+        "no_feasible_copy": 4,
+        "no_predicted_saving": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 3,
+      "request_mean_s": 2.2699801690879684,
+      "request_p95_s": 4.4649155176200015,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1626
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/ca/CA_c2_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 72.51310420036316,
+      "ttft_p50_s": 0.6283359266000019,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.661958560347557,
+      "wf_p50_s": 9.135149002075195,
+      "wf_p95_s": 11.841257572174072,
+      "cache_hit": 0.6983392700189666,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 19,
+        "gpu": 45
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 45,
+          "ttft_p50_s": 0.6555635740200003
+        },
+        "tpu": {
+          "calls": 19,
+          "ttft_p50_s": 0.27939122833999974
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8825990930295806,
+      "output_tokens_per_s": 36.310678311670095,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 313008,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.2269271416993766,
+      "request_p95_s": 2.1454420046399996,
+      "variant": "CA",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 735
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift/GAPSHIFT_c4_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 43.249101400375366,
+      "ttft_p50_s": 0.5914608544099949,
+      "ttft_p99_s": 1.7444838071999997,
+      "wf_mean_s": 9.585448607802391,
+      "wf_p50_s": 9.866236686706543,
+      "wf_p95_s": 13.361032009124756,
+      "cache_hit": 0.6635374865731565,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 32,
+        "gpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.65857104384
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.33648648578000007
+        }
+      },
+      "wf_switched": "4/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.4797995317295665,
+      "output_tokens_per_s": 58.75266578320044,
+      "prewarm_attempts": 5,
+      "prewarm_completed": 3,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 51121,
+      "prewarm_unmeasured": 2,
+      "prewarm_prompt_tokens": 26286,
+      "prewarm_uncached_tokens": 18094,
+      "prewarm_request_s": 1.40143593172,
+      "prewarm_followed_by_hit": 3,
+      "all_uncached_tokens_lower_bound": 362028,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "no_predicted_saving": 29,
+        "prewarm": 5,
+        "prewarm_budget": 1,
+        "prewarm_cooldown": 2,
+        "destination_kv_pressure": 11
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 42,
+        "balanced_warmed_move": 3,
+        "balanced_cost_move": 3
+      },
+      "cache_prediction_checks": 46,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.4141590264593729,
+      "request_p95_s": 2.3805644874899965,
+      "variant": "GAPSHIFT",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 2603
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift/GAPSHIFT_c8_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 34.96138334274292,
+      "ttft_p50_s": 0.8650361112099993,
+      "ttft_p99_s": 3.609616248140002,
+      "wf_mean_s": 14.850685268640518,
+      "wf_p50_s": 14.328835487365723,
+      "wf_p95_s": 20.37207818031311,
+      "cache_hit": 0.48899785662518697,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 42,
+        "tpu": 22
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 42,
+          "ttft_p50_s": 0.7297074758400015
+        },
+        "tpu": {
+          "calls": 22,
+          "ttft_p50_s": 1.627632029379999
+        }
+      },
+      "wf_switched": "5/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.8305911803482668,
+      "output_tokens_per_s": 75.31166527901541,
+      "prewarm_attempts": 1,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 8192,
+      "prewarm_unmeasured": 1,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 530224,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "destination_kv_pressure": 30,
+        "no_predicted_saving": 14,
+        "prewarm": 1,
+        "destination_busy": 1,
+        "gap_too_short": 2
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 43,
+        "balanced_cost_move": 5
+      },
+      "cache_prediction_checks": 43,
+      "cache_prediction_misses": 10,
+      "request_mean_s": 2.7741088175584374,
+      "request_p95_s": 5.0174477381399925,
+      "variant": "GAPSHIFT",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 290,
+        "http://127.0.0.1:8000": 3830
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_kv/GAPSHIFT_KV_c4_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 42.844669580459595,
+      "ttft_p50_s": 0.50781359616,
+      "ttft_p99_s": 1.7444838071999997,
+      "wf_mean_s": 9.305380448698997,
+      "wf_p50_s": 10.330800533294678,
+      "wf_p95_s": 12.770432472229004,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 32,
+        "gpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6018045689299996
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.38916775936000647
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.493768084261031,
+      "output_tokens_per_s": 61.01109019153648,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 36,
+        "gap_too_short": 1,
+        "no_destination_room": 11
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.3660482369299989,
+      "request_p95_s": 2.40593559425,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1491
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift/GAPSHIFT_c2_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 72.36276435852051,
+      "ttft_p50_s": 0.49138366928000465,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.606235951185226,
+      "wf_p50_s": 9.25894570350647,
+      "wf_p95_s": 11.841257572174072,
+      "cache_hit": 0.679896994649273,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 44,
+        "gpu": 20
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 20,
+          "ttft_p50_s": 0.5678884351999969
+        },
+        "tpu": {
+          "calls": 44,
+          "ttft_p50_s": 0.33911874535996134
+        }
+      },
+      "wf_switched": "1/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8844327682523668,
+      "output_tokens_per_s": 36.38611685638253,
+      "prewarm_attempts": 5,
+      "prewarm_completed": 5,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 38198,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 46390,
+      "prewarm_uncached_tokens": 38198,
+      "prewarm_request_s": 2.965181246490003,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 370342,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_predicted_saving": 42,
+        "prewarm": 5,
+        "destination_kv_pressure": 1
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 47,
+        "balanced_warmed_move": 1
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.2129964886235947,
+      "request_p95_s": 2.4757952357799837,
+      "variant": "GAPSHIFT",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 3224
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_kv/GAPSHIFT_KV_c8_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 32.35491919517517,
+      "ttft_p50_s": 0.692625930980002,
+      "ttft_p99_s": 3.6562898916000006,
+      "wf_mean_s": 13.503873035311699,
+      "wf_p50_s": 12.344684362411499,
+      "wf_p95_s": 18.767949104309082,
+      "cache_hit": 0.6525175315296478,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 24,
+        "gpu": 40
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.692625930980002
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.7400093962499987
+        }
+      },
+      "wf_switched": "4/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.9780608819923682,
+      "output_tokens_per_s": 75.72264313877034,
+      "prewarm_attempts": 5,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 53646,
+      "prewarm_unmeasured": 3,
+      "prewarm_prompt_tokens": 16384,
+      "prewarm_uncached_tokens": 16384,
+      "prewarm_request_s": 1.5379423449000083,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 375332,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "balanced_enough": 14,
+        "gap_too_short": 5,
+        "no_destination_room": 24,
+        "move_relieve": 4,
+        "move_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 44,
+        "gap_move_relieve": 4
+      },
+      "cache_prediction_checks": 46,
+      "cache_prediction_misses": 4,
+      "request_mean_s": 2.4045307562331257,
+      "request_p95_s": 4.464963729920001,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 178,
+        "http://127.0.0.1:8000": 2225
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 42.77505111694336,
+      "ttft_p50_s": 0.5437004041999991,
+      "ttft_p99_s": 1.7963521308000001,
+      "wf_mean_s": 9.38742744922638,
+      "wf_p50_s": 9.700851678848267,
+      "wf_p95_s": 12.906143426895142,
+      "cache_hit": 0.6766229116244671,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 37,
+        "tpu": 27
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 37,
+          "ttft_p50_s": 0.5737093732900007
+        },
+        "tpu": {
+          "calls": 27,
+          "ttft_p50_s": 0.3507795040200019
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.4961992640296193,
+      "output_tokens_per_s": 59.40378640467598,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 330558,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 32,
+        "no_destination_room": 10,
+        "no_feasible_copy": 6
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 47,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.3646537371946867,
+      "request_p95_s": 2.411470405619996,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1718
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift/GAPSHIFT_c8_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 35.29897689819336,
+      "ttft_p50_s": 0.785564103429996,
+      "ttft_p99_s": 2.862993983120001,
+      "wf_mean_s": 13.785826534032822,
+      "wf_p50_s": 12.001328229904175,
+      "wf_p95_s": 20.059596300125122,
+      "cache_hit": 0.582123974332826,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 26,
+        "gpu": 38
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 38,
+          "ttft_p50_s": 0.7448980758400001
+        },
+        "tpu": {
+          "calls": 26,
+          "ttft_p50_s": 0.8676837091000014
+        }
+      },
+      "wf_switched": "4/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.813083710176189,
+      "output_tokens_per_s": 74.05313778750872,
+      "prewarm_attempts": 5,
+      "prewarm_completed": 5,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 34231,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 76777,
+      "prewarm_uncached_tokens": 34345,
+      "prewarm_request_s": 3.080677732209999,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 460505,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_predicted_saving": 18,
+        "destination_kv_pressure": 23,
+        "gap_too_short": 2,
+        "prewarm": 5
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 44,
+        "balanced_cost_move": 3,
+        "balanced_warmed_move": 1
+      },
+      "cache_prediction_checks": 45,
+      "cache_prediction_misses": 7,
+      "request_mean_s": 2.486159758933437,
+      "request_p95_s": 4.778681406459992,
+      "variant": "GAPSHIFT",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 34,
+        "http://127.0.0.1:8000": 2992
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift/GAPSHIFT_c2_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 69.7714467048645,
+      "ttft_p50_s": 0.4777462995200068,
+      "ttft_p99_s": 1.4510859765500186,
+      "wf_mean_s": 8.41006675362587,
+      "wf_p50_s": 8.984813213348389,
+      "wf_p95_s": 11.592173337936401,
+      "cache_hit": 0.6919833184252407,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 40,
+        "gpu": 24
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.6156676766800047
+        },
+        "tpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.3235434825599981
+        }
+      },
+      "wf_switched": "1/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9172806788817507,
+      "output_tokens_per_s": 35.11465098844202,
+      "prewarm_attempts": 3,
+      "prewarm_completed": 3,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 19142,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 27334,
+      "prewarm_uncached_tokens": 19142,
+      "prewarm_request_s": 1.4094968938400143,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 337322,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_predicted_saving": 45,
+        "prewarm": 3
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 47,
+        "balanced_warmed_move": 1
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.1310791888534393,
+      "request_p95_s": 2.1345426288799985,
+      "variant": "GAPSHIFT",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 2415
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 76.8355929851532,
+      "ttft_p50_s": 0.5721726518899999,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.893307492136955,
+      "wf_p50_s": 8.427395343780518,
+      "wf_p95_s": 12.604000091552734,
+      "cache_hit": 0.6998511063327744,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 49,
+        "tpu": 15
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 49,
+          "ttft_p50_s": 0.6345820951399972
+        },
+        "tpu": {
+          "calls": 15,
+          "ttft_p50_s": 0.2981351230599998
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8329473036326616,
+      "output_tokens_per_s": 33.07061091454052,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 306814,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 27,
+        "no_feasible_copy": 21
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.2411237491793758,
+      "request_p95_s": 2.1270782019600105,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 356,
+        "http://127.0.0.1:8000": 274
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 41.469032526016235,
+      "ttft_p50_s": 0.5487030922899976,
+      "ttft_p99_s": 2.5503083590000024,
+      "wf_mean_s": 9.630777135491371,
+      "wf_p50_s": 9.157927989959717,
+      "wf_p95_s": 12.58605670928955,
+      "cache_hit": 0.6787247966110227,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 36,
+        "tpu": 28
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 36,
+          "ttft_p50_s": 0.65857104384
+        },
+        "tpu": {
+          "calls": 28,
+          "ttft_p50_s": 0.29787222120000934
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.5433203067819008,
+      "output_tokens_per_s": 59.08023049399464,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 331876,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_destination_room": 14,
+        "balanced_enough": 27,
+        "no_predicted_saving": 6,
+        "no_feasible_copy": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.4362567846168772,
+      "request_p95_s": 2.9910853890000038,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1372
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_kv/GAPSHIFT_KV_c8_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 31.502800226211548,
+      "ttft_p50_s": 0.5884732642899984,
+      "ttft_p99_s": 3.3104087624,
+      "wf_mean_s": 12.945162549614906,
+      "wf_p50_s": 12.13145399093628,
+      "wf_p95_s": 21.165701150894165,
+      "cache_hit": 0.6680544633081988,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 33,
+        "tpu": 31
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 33,
+          "ttft_p50_s": 0.7080162886599979
+        },
+        "tpu": {
+          "calls": 31,
+          "ttft_p50_s": 0.50781359616
+        }
+      },
+      "wf_switched": "3/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 2.031565433562618,
+      "output_tokens_per_s": 83.57987166516207,
+      "prewarm_attempts": 3,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 38167,
+      "prewarm_unmeasured": 1,
+      "prewarm_prompt_tokens": 21783,
+      "prewarm_uncached_tokens": 21783,
+      "prewarm_request_s": 1.9562356389999955,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 366215,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "balanced_enough": 23,
+        "gap_too_short": 9,
+        "move_relieve": 3,
+        "no_destination_room": 13
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 45,
+        "gap_move_relieve": 3
+      },
+      "cache_prediction_checks": 46,
+      "cache_prediction_misses": 2,
+      "request_mean_s": 2.297728138028437,
+      "request_p95_s": 4.453694474329996,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 2012
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift/GAPSHIFT_c4_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 39.426328897476196,
+      "ttft_p50_s": 0.5221174632299999,
+      "ttft_p99_s": 2.306749667360009,
+      "wf_mean_s": 9.364689230918884,
+      "wf_p50_s": 9.157927989959717,
+      "wf_p95_s": 12.592960119247437,
+      "cache_hit": 0.6919833184252407,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 32,
+        "gpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6161060164500007
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.34428033505999167
+        }
+      },
+      "wf_switched": "1/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.6232807311688824,
+      "output_tokens_per_s": 62.141215490058784,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 2,
+      "prewarm_charged_tokens": 20480,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 20480,
+      "prewarm_uncached_tokens": 20480,
+      "prewarm_request_s": 1.362177387520005,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 338660,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_predicted_saving": 36,
+        "prewarm": 2,
+        "destination_kv_pressure": 10
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 47,
+        "balanced_cost_move": 1
+      },
+      "cache_prediction_checks": 47,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.3697348126967195,
+      "request_p95_s": 2.7588202667199995,
+      "variant": "GAPSHIFT",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1739
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 41.469032526016235,
+      "ttft_p50_s": 0.5487030922899976,
+      "ttft_p99_s": 2.5503083590000024,
+      "wf_mean_s": 9.630777135491371,
+      "wf_p50_s": 9.157927989959717,
+      "wf_p95_s": 12.58605670928955,
+      "cache_hit": 0.6787247966110227,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 36,
+        "tpu": 28
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 36,
+          "ttft_p50_s": 0.65857104384
+        },
+        "tpu": {
+          "calls": 28,
+          "ttft_p50_s": 0.29787222120000934
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.5433203067819008,
+      "output_tokens_per_s": 59.08023049399464,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 331876,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_destination_room": 14,
+        "balanced_enough": 27,
+        "no_feasible_copy": 7
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.4362567846168772,
+      "request_p95_s": 2.9910853890000038,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1372
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_hybrid/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 29.741007328033447,
+      "ttft_p50_s": 0.6569346570399972,
+      "ttft_p99_s": 3.3757574986899996,
+      "wf_mean_s": 13.072202041745186,
+      "wf_p50_s": 13.121650695800781,
+      "wf_p95_s": 19.88684892654419,
+      "cache_hit": 0.6623065336167807,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 24,
+        "gpu": 40
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.722808204229997
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.383993407680002
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 2.1519109724193677,
+      "output_tokens_per_s": 82.37784191292893,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 348836,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 10,
+        "no_destination_room": 25,
+        "no_feasible_copy": 8,
+        "no_predicted_saving": 5
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 2,
+      "request_mean_s": 2.296613014293125,
+      "request_p95_s": 4.96190961776,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1599
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 32.337440729141235,
+      "ttft_p50_s": 0.6820079993099988,
+      "ttft_p99_s": 3.1164220154399995,
+      "wf_mean_s": 12.834170669317245,
+      "wf_p50_s": 11.540976524353027,
+      "wf_p95_s": 19.112358808517456,
+      "cache_hit": 0.662071517786927,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 40,
+        "tpu": 24
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.7553466167299998
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.32942659479999836
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.9791300287510294,
+      "output_tokens_per_s": 81.42264633908532,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 350640,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_destination_room": 26,
+        "balanced_enough": 17,
+        "no_feasible_copy": 5
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 3,
+      "request_mean_s": 2.2699801690879684,
+      "request_p95_s": 4.4649155176200015,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1626
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_hybrid/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 42.37643122673035,
+      "ttft_p50_s": 0.5494190061599973,
+      "ttft_p99_s": 1.7913521308000036,
+      "wf_mean_s": 9.475848749279976,
+      "wf_p50_s": 10.07174301147461,
+      "wf_p95_s": 13.298633575439453,
+      "cache_hit": 0.6983392700189666,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 32,
+        "tpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6205503752000006
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.3866668788200087
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.5102734738934285,
+      "output_tokens_per_s": 62.13359463689683,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 313008,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 30,
+        "no_destination_room": 17,
+        "no_predicted_saving": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.4303996871159388,
+      "request_p95_s": 2.520742781860008,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1643
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/ca/CA_c2_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 76.8355929851532,
+      "ttft_p50_s": 0.5721726518899999,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.893307492136955,
+      "wf_p50_s": 8.427395343780518,
+      "wf_p95_s": 12.604000091552734,
+      "cache_hit": 0.6998511063327744,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 49,
+        "tpu": 15
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 49,
+          "ttft_p50_s": 0.6345820951399972
+        },
+        "tpu": {
+          "calls": 15,
+          "ttft_p50_s": 0.2981351230599998
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8329473036326616,
+      "output_tokens_per_s": 33.07061091454052,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 306814,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.2411237491793758,
+      "request_p95_s": 2.1270782019600105,
+      "variant": "CA",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 356,
+        "http://127.0.0.1:8000": 274
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/ca/CA_c4_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 42.77505111694336,
+      "ttft_p50_s": 0.5437004041999991,
+      "ttft_p99_s": 1.7963521308000001,
+      "wf_mean_s": 9.38742744922638,
+      "wf_p50_s": 9.700851678848267,
+      "wf_p95_s": 12.906143426895142,
+      "cache_hit": 0.6766229116244671,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 37,
+        "tpu": 27
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 37,
+          "ttft_p50_s": 0.5737093732900007
+        },
+        "tpu": {
+          "calls": 27,
+          "ttft_p50_s": 0.3507795040200019
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.4961992640296193,
+      "output_tokens_per_s": 59.40378640467598,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 330558,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.3646537371946867,
+      "request_p95_s": 2.411470405619996,
+      "variant": "CA",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1718
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 42.77505111694336,
+      "ttft_p50_s": 0.5503716861600019,
+      "ttft_p99_s": 1.7963521308000001,
+      "wf_mean_s": 9.41847139596939,
+      "wf_p50_s": 10.040286540985107,
+      "wf_p95_s": 12.906143426895142,
+      "cache_hit": 0.6766229116244671,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 37,
+        "tpu": 27
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 37,
+          "ttft_p50_s": 0.5737093732900007
+        },
+        "tpu": {
+          "calls": 27,
+          "ttft_p50_s": 0.3586081316999996
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.4961992640296193,
+      "output_tokens_per_s": 59.40378640467598,
+      "prewarm_attempts": 1,
+      "prewarm_completed": 1,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 8192,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 8192,
+      "prewarm_uncached_tokens": 8192,
+      "prewarm_request_s": 0.5078135961599983,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 338750,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 32,
+        "no_destination_room": 12,
+        "no_predicted_saving": 3,
+        "hybrid_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 47,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.3724147251107806,
+      "request_p95_s": 2.411470405619996,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1846
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/ca/CA_c8_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 34.984957695007324,
+      "ttft_p50_s": 0.9529687895600016,
+      "ttft_p99_s": 4.1870137278,
+      "wf_mean_s": 15.152327954769135,
+      "wf_p50_s": 15.383625745773315,
+      "wf_p95_s": 25.94495964050293,
+      "cache_hit": 0.5103911341379831,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 24,
+        "gpu": 40
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.6780558748900027
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 2.263185754939993
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.8293576501632698,
+      "output_tokens_per_s": 70.03009754531267,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 505764,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 2.816644489438123,
+      "request_p95_s": 5.038036277799996,
+      "variant": "CA",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 3927
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 70.17573475837708,
+      "ttft_p50_s": 0.50781359616,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.253732696175575,
+      "wf_p50_s": 9.121338367462158,
+      "wf_p95_s": 11.55867862701416,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 30,
+        "gpu": 34
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 34,
+          "ttft_p50_s": 0.5741600840000061
+        },
+        "tpu": {
+          "calls": 30,
+          "ttft_p50_s": 0.2721201040199972
+        }
+      },
+      "wf_switched": "1/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9119961510963751,
+      "output_tokens_per_s": 37.24934279634257,
+      "prewarm_attempts": 1,
+      "prewarm_completed": 1,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 15680,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 15680,
+      "prewarm_uncached_tokens": 15680,
+      "prewarm_request_s": 1.194269056000003,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 321456,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 46,
+        "no_destination_room": 1,
+        "hybrid_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 47,
+        "gap_move_balance": 1
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.103136301659219,
+      "request_p95_s": 1.835954291360018,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1552
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_kv/GAPSHIFT_KV_c2_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 70.2073769569397,
+      "ttft_p50_s": 0.5087250232500011,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.168781131505966,
+      "wf_p50_s": 8.899011135101318,
+      "wf_p95_s": 11.206048965454102,
+      "cache_hit": 0.6999136492300067,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 36,
+        "tpu": 28
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 36,
+          "ttft_p50_s": 0.6145958048500013
+        },
+        "tpu": {
+          "calls": 28,
+          "ttft_p50_s": 0.2987154647200043
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9115851178894367,
+      "output_tokens_per_s": 34.896617794205,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 16384,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 16384,
+      "prewarm_uncached_tokens": 16384,
+      "prewarm_request_s": 1.0156271923200038,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 326372,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 45,
+        "gap_too_short": 1,
+        "move_balance": 2
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 46,
+        "gap_move_balance": 2
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.0707577833828135,
+      "request_p95_s": 1.7856014846400186,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1561
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/ca/CA_c2_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 69.8735499382019,
+      "ttft_p50_s": 0.5178358856399967,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.398360162973404,
+      "wf_p50_s": 8.899011135101318,
+      "wf_p95_s": 11.514521360397339,
+      "cache_hit": 0.6999136492300067,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 43,
+        "tpu": 21
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 43,
+          "ttft_p50_s": 0.5702625537999921
+        },
+        "tpu": {
+          "calls": 21,
+          "ttft_p50_s": 0.3447683901599987
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9159402958144157,
+      "output_tokens_per_s": 35.0633394491456,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 309988,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1281525400946897,
+      "request_p95_s": 1.8170536433599942,
+      "variant": "CA",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 967
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 29.741007328033447,
+      "ttft_p50_s": 0.6569346570399972,
+      "ttft_p99_s": 3.3757574986899996,
+      "wf_mean_s": 13.072202041745186,
+      "wf_p50_s": 13.121650695800781,
+      "wf_p95_s": 19.88684892654419,
+      "cache_hit": 0.6623065336167807,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 24,
+        "gpu": 40
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.722808204229997
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.383993407680002
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 2.1519109724193677,
+      "output_tokens_per_s": 82.37784191292893,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 348836,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 10,
+        "no_destination_room": 25,
+        "no_feasible_copy": 8,
+        "no_predicted_saving": 5
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 2,
+      "request_mean_s": 2.296613014293125,
+      "request_p95_s": 4.96190961776,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1599
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 42.844669580459595,
+      "ttft_p50_s": 0.50781359616,
+      "ttft_p99_s": 1.7444838071999997,
+      "wf_mean_s": 9.305380448698997,
+      "wf_p50_s": 10.330800533294678,
+      "wf_p95_s": 12.770432472229004,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 32,
+        "gpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6018045689299996
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.38916775936000647
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.493768084261031,
+      "output_tokens_per_s": 61.01109019153648,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 30,
+        "no_destination_room": 17,
+        "no_predicted_saving": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.3660482369299989,
+      "request_p95_s": 2.40593559425,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1491
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift/GAPSHIFT_c4_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 47.02252960205078,
+      "ttft_p50_s": 0.5529472050000024,
+      "ttft_p99_s": 2.314794479729997,
+      "wf_mean_s": 9.831300422549248,
+      "wf_p50_s": 11.869853258132935,
+      "wf_p95_s": 13.140426397323608,
+      "cache_hit": 0.6921351135097821,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 35,
+        "tpu": 29
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 35,
+          "ttft_p50_s": 0.6161493230499993
+        },
+        "tpu": {
+          "calls": 29,
+          "ttft_p50_s": 0.3514712054600011
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.36104970408076,
+      "output_tokens_per_s": 55.59037385104855,
+      "prewarm_attempts": 4,
+      "prewarm_completed": 4,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 20862,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 45438,
+      "prewarm_uncached_tokens": 20862,
+      "prewarm_request_s": 2.160493255349987,
+      "prewarm_followed_by_hit": 3,
+      "all_uncached_tokens_lower_bound": 334830,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_predicted_saving": 35,
+        "destination_kv_pressure": 9,
+        "prewarm": 4
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 45,
+        "balanced_warmed_move": 3
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.4975282280507811,
+      "request_p95_s": 2.7011917407999997,
+      "variant": "GAPSHIFT",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1572
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_hybrid/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 70.2073769569397,
+      "ttft_p50_s": 0.5087250232500011,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.168781131505966,
+      "wf_p50_s": 8.899011135101318,
+      "wf_p95_s": 11.206048965454102,
+      "cache_hit": 0.6999136492300067,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 36,
+        "tpu": 28
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 36,
+          "ttft_p50_s": 0.6145958048500013
+        },
+        "tpu": {
+          "calls": 28,
+          "ttft_p50_s": 0.2987154647200043
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9115851178894367,
+      "output_tokens_per_s": 34.896617794205,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 16384,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 16384,
+      "prewarm_uncached_tokens": 16384,
+      "prewarm_request_s": 1.0156271923200038,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 326372,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 45,
+        "no_predicted_saving": 1,
+        "hybrid_balance": 2
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 46,
+        "gap_move_balance": 2
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.0707577833828135,
+      "request_p95_s": 1.7856014846400186,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1561
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_kv/GAPSHIFT_KV_c8_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 34.3988938331604,
+      "ttft_p50_s": 0.7580487174999959,
+      "ttft_p99_s": 2.6311711828800006,
+      "wf_mean_s": 14.133263766765594,
+      "wf_p50_s": 15.081681728363037,
+      "wf_p95_s": 18.303006887435913,
+      "cache_hit": 0.645944163896514,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 36,
+        "tpu": 28
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 36,
+          "ttft_p50_s": 1.077596896859994
+        },
+        "tpu": {
+          "calls": 28,
+          "ttft_p50_s": 0.38485073483998633
+        }
+      },
+      "wf_switched": "5/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.8605249433429236,
+      "output_tokens_per_s": 73.86865439116201,
+      "prewarm_attempts": 5,
+      "prewarm_completed": 1,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 78614,
+      "prewarm_unmeasured": 4,
+      "prewarm_prompt_tokens": 11082,
+      "prewarm_uncached_tokens": 11082,
+      "prewarm_request_s": 0.7518082045599996,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 373000,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "balanced_enough": 19,
+        "gap_too_short": 10,
+        "move_relieve": 4,
+        "no_destination_room": 14,
+        "move_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 43,
+        "gap_move_relieve": 4,
+        "gap_move_balance": 1
+      },
+      "cache_prediction_checks": 44,
+      "cache_prediction_misses": 3,
+      "request_mean_s": 2.551112821277498,
+      "request_p95_s": 4.825127934820002,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 2247
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 42.844669580459595,
+      "ttft_p50_s": 0.50781359616,
+      "ttft_p99_s": 1.7444838071999997,
+      "wf_mean_s": 9.305380448698997,
+      "wf_p50_s": 10.330800533294678,
+      "wf_p95_s": 12.770432472229004,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 32,
+        "gpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6018045689299996
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.38916775936000647
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.493768084261031,
+      "output_tokens_per_s": 61.01109019153648,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 30,
+        "no_destination_room": 17,
+        "no_feasible_copy": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.3660482369299989,
+      "request_p95_s": 2.40593559425,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1491
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 73.147536277771,
+      "ttft_p50_s": 0.5570372661299956,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.558470517396927,
+      "wf_p50_s": 8.427395343780518,
+      "wf_p95_s": 11.848241329193115,
+      "cache_hit": 0.6998511063327744,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 43,
+        "tpu": 21
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 43,
+          "ttft_p50_s": 0.6149129996000013
+        },
+        "tpu": {
+          "calls": 21,
+          "ttft_p50_s": 0.2921722288799984
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8749440276015029,
+      "output_tokens_per_s": 34.73801209586592,
+      "prewarm_attempts": 3,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 27008,
+      "prewarm_unmeasured": 1,
+      "prewarm_prompt_tokens": 16384,
+      "prewarm_uncached_tokens": 16384,
+      "prewarm_request_s": 1.0156271923200109,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 323198,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "balanced_enough": 34,
+        "no_predicted_saving": 10,
+        "hybrid_balance": 3,
+        "no_feasible_copy": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 46,
+        "gap_move_balance": 2
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1574145060343746,
+      "request_p95_s": 1.9812637149200185,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 116,
+        "http://127.0.0.1:8000": 930
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 72.68855094909668,
+      "ttft_p50_s": 0.5979719099199983,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.771043330430984,
+      "wf_p50_s": 9.135149002075195,
+      "wf_p95_s": 12.841744422912598,
+      "cache_hit": 0.6983392700189666,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 21,
+        "gpu": 43
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 43,
+          "ttft_p50_s": 0.6585710438399985
+        },
+        "tpu": {
+          "calls": 21,
+          "ttft_p50_s": 0.26510119936000187
+        }
+      },
+      "wf_switched": "1/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8804687831075183,
+      "output_tokens_per_s": 36.223036030032745,
+      "prewarm_attempts": 1,
+      "prewarm_completed": 1,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 8192,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 8192,
+      "prewarm_uncached_tokens": 8192,
+      "prewarm_request_s": 0.5078135961600054,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 321200,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 28,
+        "no_predicted_saving": 18,
+        "no_destination_room": 1,
+        "hybrid_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 47,
+        "gap_move_balance": 1
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.2541983304073467,
+      "request_p95_s": 2.294675700210014,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 21,
+        "http://127.0.0.1:8000": 831
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_kv/GAPSHIFT_KV_c2_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 70.39225816726685,
+      "ttft_p50_s": 0.5078135961600054,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.299711614847183,
+      "wf_p50_s": 9.121338367462158,
+      "wf_p95_s": 11.55867862701416,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 29,
+        "gpu": 35
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 35,
+          "ttft_p50_s": 0.5829829247999996
+        },
+        "tpu": {
+          "calls": 29,
+          "ttft_p50_s": 0.2721201040199972
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9091908920995617,
+      "output_tokens_per_s": 37.134765499191474,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 45,
+        "no_destination_room": 1,
+        "gap_too_short": 2
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1146310300948439,
+      "request_p95_s": 1.835954291360018,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1271
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_hybrid/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 42.844669580459595,
+      "ttft_p50_s": 0.50781359616,
+      "ttft_p99_s": 1.7444838071999997,
+      "wf_mean_s": 9.305380448698997,
+      "wf_p50_s": 10.330800533294678,
+      "wf_p95_s": 12.770432472229004,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 32,
+        "gpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6018045689299996
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.38916775936000647
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.493768084261031,
+      "output_tokens_per_s": 61.01109019153648,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 30,
+        "no_destination_room": 17,
+        "no_predicted_saving": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.3660482369299989,
+      "request_p95_s": 2.40593559425,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1491
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/ca/CA_c8_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 34.37764382362366,
+      "ttft_p50_s": 0.7971449657599994,
+      "ttft_p99_s": 3.6613105115999995,
+      "wf_mean_s": 14.160759955644608,
+      "wf_p50_s": 13.908677577972412,
+      "wf_p95_s": 18.824105978012085,
+      "cache_hit": 0.5571540916870981,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 37,
+        "tpu": 27
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 37,
+          "ttft_p50_s": 0.6849111444799973
+        },
+        "tpu": {
+          "calls": 27,
+          "ttft_p50_s": 1.3768035545799977
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.861674998099213,
+      "output_tokens_per_s": 76.59047296867544,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 459504,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 2.6016274890228126,
+      "request_p95_s": 5.0413000964000005,
+      "variant": "CA",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 3558
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_kv/GAPSHIFT_KV_c4_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 42.28124141693115,
+      "ttft_p50_s": 0.5259240302599952,
+      "ttft_p99_s": 1.7963521308000001,
+      "wf_mean_s": 9.444898903369904,
+      "wf_p50_s": 10.040286540985107,
+      "wf_p95_s": 12.906143426895142,
+      "cache_hit": 0.6657914353858224,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 31,
+        "tpu": 33
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 31,
+          "ttft_p50_s": 0.5721726518899999
+        },
+        "tpu": {
+          "calls": 33,
+          "ttft_p50_s": 0.3507795040200019
+        }
+      },
+      "wf_switched": "1/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.5136736258262218,
+      "output_tokens_per_s": 60.09757317538172,
+      "prewarm_attempts": 1,
+      "prewarm_completed": 1,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 8192,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 8192,
+      "prewarm_uncached_tokens": 8192,
+      "prewarm_request_s": 0.5078135961599983,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 349822,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 34,
+        "gap_too_short": 3,
+        "no_destination_room": 10,
+        "move_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 47,
+        "gap_move_balance": 1
+      },
+      "cache_prediction_checks": 47,
+      "cache_prediction_misses": 2,
+      "request_mean_s": 1.3790215988600005,
+      "request_p95_s": 2.5161652336400024,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 2243
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 33.22377943992615,
+      "ttft_p50_s": 0.5783428869800034,
+      "ttft_p99_s": 2.696810041890001,
+      "wf_mean_s": 12.66821999847889,
+      "wf_p50_s": 12.184511661529541,
+      "wf_p95_s": 18.435317516326904,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 21,
+        "gpu": 43
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 43,
+          "ttft_p50_s": 0.7041700881799979
+        },
+        "tpu": {
+          "calls": 21,
+          "ttft_p50_s": 0.3234004630599969
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.926331112199987,
+      "output_tokens_per_s": 78.67858636391823,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 14,
+        "no_destination_room": 24,
+        "no_feasible_copy": 2,
+        "no_predicted_saving": 8
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 2.206758131218124,
+      "request_p95_s": 4.559279814240002,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 772
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/ca/CA_c8_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 39.1269690990448,
+      "ttft_p50_s": 0.769115245590001,
+      "ttft_p99_s": 4.365598173480002,
+      "wf_mean_s": 14.889451816678047,
+      "wf_p50_s": 14.943304300308228,
+      "wf_p95_s": 24.89927363395691,
+      "cache_hit": 0.5367514394640643,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 38,
+        "tpu": 26
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 38,
+          "ttft_p50_s": 0.691471109330001
+        },
+        "tpu": {
+          "calls": 26,
+          "ttft_p50_s": 1.7881086044999996
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.6357004254020386,
+      "output_tokens_per_s": 66.80813925001452,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 472432,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 2.7620660846487515,
+      "request_p95_s": 5.629834648959994,
+      "variant": "CA",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 3739
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_hybrid/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 70.17573475837708,
+      "ttft_p50_s": 0.50781359616,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.253732696175575,
+      "wf_p50_s": 9.121338367462158,
+      "wf_p95_s": 11.55867862701416,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 30,
+        "gpu": 34
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 34,
+          "ttft_p50_s": 0.5741600840000061
+        },
+        "tpu": {
+          "calls": 30,
+          "ttft_p50_s": 0.2721201040199972
+        }
+      },
+      "wf_switched": "1/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9119961510963751,
+      "output_tokens_per_s": 37.24934279634257,
+      "prewarm_attempts": 1,
+      "prewarm_completed": 1,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 15680,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 15680,
+      "prewarm_uncached_tokens": 15680,
+      "prewarm_request_s": 1.194269056000003,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 321456,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 46,
+        "no_destination_room": 1,
+        "hybrid_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 47,
+        "gap_move_balance": 1
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.103136301659219,
+      "request_p95_s": 1.835954291360018,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1552
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 69.8735499382019,
+      "ttft_p50_s": 0.5178358856399967,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.398360162973404,
+      "wf_p50_s": 8.899011135101318,
+      "wf_p95_s": 11.514521360397339,
+      "cache_hit": 0.6999136492300067,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 43,
+        "tpu": 21
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 43,
+          "ttft_p50_s": 0.5702625537999921
+        },
+        "tpu": {
+          "calls": 21,
+          "ttft_p50_s": 0.3447683901599987
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9159402958144157,
+      "output_tokens_per_s": 35.0633394491456,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 309988,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 34,
+        "no_feasible_copy": 14
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1281525400946897,
+      "request_p95_s": 1.8170536433599942,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 967
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 31.735957860946655,
+      "ttft_p50_s": 0.7022088547800056,
+      "ttft_p99_s": 2.7015606177000056,
+      "wf_mean_s": 13.046585872769356,
+      "wf_p50_s": 13.125988006591797,
+      "wf_p95_s": 17.179362773895264,
+      "cache_hit": 0.6619722443421385,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 22,
+        "gpu": 42
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 42,
+          "ttft_p50_s": 0.7096641061000017
+        },
+        "tpu": {
+          "calls": 22,
+          "ttft_p50_s": 0.31230472769999906
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 2.016639935067362,
+      "output_tokens_per_s": 80.06690742197135,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 345534,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 17,
+        "no_destination_room": 27,
+        "no_feasible_copy": 4
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 2,
+      "request_mean_s": 2.27944334231422,
+      "request_p95_s": 4.13324760224,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1621
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift/GAPSHIFT_c2_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 68.59909152984619,
+      "ttft_p50_s": 0.48111797013000057,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.327871918678284,
+      "wf_p50_s": 9.736592292785645,
+      "wf_p95_s": 11.66408920288086,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 24,
+        "tpu": 40
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.5741600840000061
+        },
+        "tpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.308624604820011
+        }
+      },
+      "wf_switched": "1/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.932956961567848,
+      "output_tokens_per_s": 38.10546089903679,
+      "prewarm_attempts": 7,
+      "prewarm_completed": 7,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 46783,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 80714,
+      "prewarm_uncached_tokens": 46858,
+      "prewarm_request_s": 3.6812297426000136,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 352634,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_predicted_saving": 41,
+        "prewarm": 7
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 47,
+        "balanced_warmed_move": 1
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1216711017028138,
+      "request_p95_s": 1.8155844546400175,
+      "variant": "GAPSHIFT",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 2862
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_hybrid/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 41.469032526016235,
+      "ttft_p50_s": 0.5487030922899976,
+      "ttft_p99_s": 2.5503083590000024,
+      "wf_mean_s": 9.630777135491371,
+      "wf_p50_s": 9.157927989959717,
+      "wf_p95_s": 12.58605670928955,
+      "cache_hit": 0.6787247966110227,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 36,
+        "tpu": 28
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 36,
+          "ttft_p50_s": 0.65857104384
+        },
+        "tpu": {
+          "calls": 28,
+          "ttft_p50_s": 0.29787222120000934
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.5433203067819008,
+      "output_tokens_per_s": 59.08023049399464,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 331876,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_destination_room": 14,
+        "balanced_enough": 27,
+        "no_predicted_saving": 6,
+        "no_feasible_copy": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.4362567846168772,
+      "request_p95_s": 2.9910853890000038,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1372
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 42.37643122673035,
+      "ttft_p50_s": 0.5494190061599973,
+      "ttft_p99_s": 1.7913521308000036,
+      "wf_mean_s": 9.475848749279976,
+      "wf_p50_s": 10.07174301147461,
+      "wf_p95_s": 13.298633575439453,
+      "cache_hit": 0.6983392700189666,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 32,
+        "tpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6205503752000006
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.3866668788200087
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.5102734738934285,
+      "output_tokens_per_s": 62.13359463689683,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 313008,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 30,
+        "no_destination_room": 17,
+        "no_feasible_copy": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.4303996871159388,
+      "request_p95_s": 2.520742781860008,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1643
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_hybrid/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 42.77505111694336,
+      "ttft_p50_s": 0.5503716861600019,
+      "ttft_p99_s": 1.7963521308000001,
+      "wf_mean_s": 9.41847139596939,
+      "wf_p50_s": 10.040286540985107,
+      "wf_p95_s": 12.906143426895142,
+      "cache_hit": 0.6766229116244671,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 37,
+        "tpu": 27
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 37,
+          "ttft_p50_s": 0.5737093732900007
+        },
+        "tpu": {
+          "calls": 27,
+          "ttft_p50_s": 0.3586081316999996
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.4961992640296193,
+      "output_tokens_per_s": 59.40378640467598,
+      "prewarm_attempts": 1,
+      "prewarm_completed": 1,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 8192,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 8192,
+      "prewarm_uncached_tokens": 8192,
+      "prewarm_request_s": 0.5078135961599983,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 338750,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 32,
+        "no_destination_room": 12,
+        "no_predicted_saving": 3,
+        "hybrid_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 47,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.3724147251107806,
+      "request_p95_s": 2.411470405619996,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1846
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 33.22377943992615,
+      "ttft_p50_s": 0.5783428869800034,
+      "ttft_p99_s": 2.696810041890001,
+      "wf_mean_s": 12.66821999847889,
+      "wf_p50_s": 12.184511661529541,
+      "wf_p95_s": 18.435317516326904,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 21,
+        "gpu": 43
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 43,
+          "ttft_p50_s": 0.7041700881799979
+        },
+        "tpu": {
+          "calls": 21,
+          "ttft_p50_s": 0.3234004630599969
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.926331112199987,
+      "output_tokens_per_s": 78.67858636391823,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 14,
+        "no_destination_room": 24,
+        "no_feasible_copy": 10
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 2.206758131218124,
+      "request_p95_s": 4.559279814240002,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 772
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 29.741007328033447,
+      "ttft_p50_s": 0.6569346570399972,
+      "ttft_p99_s": 3.3757574986899996,
+      "wf_mean_s": 13.072202041745186,
+      "wf_p50_s": 13.121650695800781,
+      "wf_p95_s": 19.88684892654419,
+      "cache_hit": 0.6623065336167807,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 24,
+        "gpu": 40
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.722808204229997
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.383993407680002
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 2.1519109724193677,
+      "output_tokens_per_s": 82.37784191292893,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 348836,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 10,
+        "no_destination_room": 25,
+        "no_feasible_copy": 12,
+        "no_predicted_saving": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 2,
+      "request_mean_s": 2.296613014293125,
+      "request_p95_s": 4.96190961776,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1599
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_hybrid/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 72.09920525550842,
+      "ttft_p50_s": 0.5396664345599973,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.40346483886242,
+      "wf_p50_s": 8.76479721069336,
+      "wf_p95_s": 11.67290186882019,
+      "cache_hit": 0.6998511063327744,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 37,
+        "tpu": 27
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 37,
+          "ttft_p50_s": 0.6384789409999989
+        },
+        "tpu": {
+          "calls": 27,
+          "ttft_p50_s": 0.2832614381000056
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8876658178574078,
+      "output_tokens_per_s": 35.243106924619894,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 16384,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 16384,
+      "prewarm_uncached_tokens": 16384,
+      "prewarm_request_s": 1.0156271923200002,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 323198,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 43,
+        "no_predicted_saving": 3,
+        "hybrid_balance": 2
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 46,
+        "gap_move_balance": 2
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1186630849709378,
+      "request_p95_s": 2.0041102296999966,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1078
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/ca/CA_c4_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 41.469032526016235,
+      "ttft_p50_s": 0.5487030922899976,
+      "ttft_p99_s": 2.5503083590000024,
+      "wf_mean_s": 9.630777135491371,
+      "wf_p50_s": 9.157927989959717,
+      "wf_p95_s": 12.58605670928955,
+      "cache_hit": 0.6787247966110227,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 36,
+        "tpu": 28
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 36,
+          "ttft_p50_s": 0.65857104384
+        },
+        "tpu": {
+          "calls": 28,
+          "ttft_p50_s": 0.29787222120000934
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.5433203067819008,
+      "output_tokens_per_s": 59.08023049399464,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 331876,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.4362567846168772,
+      "request_p95_s": 2.9910853890000038,
+      "variant": "CA",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1372
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/ca/CA_c8_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 44.71085286140442,
+      "ttft_p50_s": 1.1537998543699999,
+      "ttft_p99_s": 4.805186752699999,
+      "wf_mean_s": 16.030840039253235,
+      "wf_p50_s": 14.994434833526611,
+      "wf_p95_s": 27.749362230300903,
+      "cache_hit": 0.43526255960148935,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 37,
+        "tpu": 27
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 37,
+          "ttft_p50_s": 0.6298600963299981
+        },
+        "tpu": {
+          "calls": 27,
+          "ttft_p50_s": 2.36772141306
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.4314197986423667,
+      "output_tokens_per_s": 56.831839192972716,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 577278,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 3.0255068854829705,
+      "request_p95_s": 5.946863009059996,
+      "variant": "CA",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 5570
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_kv/GAPSHIFT_KV_c2_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 70.7299656867981,
+      "ttft_p50_s": 0.560900495330003,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.530206471681595,
+      "wf_p50_s": 8.861591100692749,
+      "wf_p95_s": 12.841744422912598,
+      "cache_hit": 0.6983392700189666,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 25,
+        "gpu": 39
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 39,
+          "ttft_p50_s": 0.6544381763199425
+        },
+        "tpu": {
+          "calls": 25,
+          "ttft_p50_s": 0.2643621909000018
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9048498663692374,
+      "output_tokens_per_s": 37.22608903359691,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 16384,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 16384,
+      "prewarm_uncached_tokens": 16384,
+      "prewarm_request_s": 1.0156271923200109,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 329392,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 37,
+        "gap_too_short": 9,
+        "move_balance": 2
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 46,
+        "gap_move_balance": 2
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1939891199170318,
+      "request_p95_s": 2.057718098929996,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1116
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/ca/CA_c2_r0.jsonl",
+      "policy": "CA",
+      "calls": 64,
+      "makespan_s": 70.39225816726685,
+      "ttft_p50_s": 0.5078135961600054,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.299711614847183,
+      "wf_p50_s": 9.121338367462158,
+      "wf_p95_s": 11.55867862701416,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 29,
+        "gpu": 35
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 35,
+          "ttft_p50_s": 0.5829829247999996
+        },
+        "tpu": {
+          "calls": 29,
+          "ttft_p50_s": 0.2721201040199972
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9091908920995617,
+      "output_tokens_per_s": 37.134765499191474,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {},
+      "route_reasons": {},
+      "cache_prediction_checks": 0,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1146310300948439,
+      "request_p95_s": 1.835954291360018,
+      "variant": "CA",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1271
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_kv/GAPSHIFT_KV_c4_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 43.54182052612305,
+      "ttft_p50_s": 0.5078135961599983,
+      "ttft_p99_s": 2.4069002823799988,
+      "wf_mean_s": 9.74606503546238,
+      "wf_p50_s": 9.811628103256226,
+      "wf_p95_s": 14.75961709022522,
+      "cache_hit": 0.6746357197898153,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 32,
+        "tpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6680061717699983
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.3124723484999983
+        }
+      },
+      "wf_switched": "3/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.4698512654426796,
+      "output_tokens_per_s": 56.26774375522758,
+      "prewarm_attempts": 3,
+      "prewarm_completed": 1,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 51176,
+      "prewarm_unmeasured": 2,
+      "prewarm_prompt_tokens": 10772,
+      "prewarm_uncached_tokens": 10772,
+      "prewarm_request_s": 0.7553377569799871,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 346872,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "balanced_enough": 34,
+        "gap_too_short": 3,
+        "no_destination_room": 8,
+        "move_relieve": 2,
+        "move_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 45,
+        "gap_move_relieve": 2,
+        "gap_move_balance": 1
+      },
+      "cache_prediction_checks": 46,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.4650787574703124,
+      "request_p95_s": 3.014107794380001,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1883
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_kv/GAPSHIFT_KV_c8_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 33.84333801269531,
+      "ttft_p50_s": 0.65857104384,
+      "ttft_p99_s": 2.6311711828800006,
+      "wf_mean_s": 13.531708464026451,
+      "wf_p50_s": 12.902381658554077,
+      "wf_p95_s": 21.194188594818115,
+      "cache_hit": 0.6375374574436373,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 35,
+        "tpu": 29
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 35,
+          "ttft_p50_s": 0.8128650891599989
+        },
+        "tpu": {
+          "calls": 29,
+          "ttft_p50_s": 0.42307811246000426
+        }
+      },
+      "wf_switched": "3/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.8910664183300216,
+      "output_tokens_per_s": 77.23824402366682,
+      "prewarm_attempts": 4,
+      "prewarm_completed": 3,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 44763,
+      "prewarm_unmeasured": 1,
+      "prewarm_prompt_tokens": 42678,
+      "prewarm_uncached_tokens": 26294,
+      "prewarm_request_s": 2.298437667449992,
+      "prewarm_followed_by_hit": 3,
+      "all_uncached_tokens_lower_bound": 395942,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "balanced_enough": 22,
+        "gap_too_short": 8,
+        "move_relieve": 3,
+        "no_destination_room": 14,
+        "move_balance": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 44,
+        "gap_move_relieve": 3,
+        "gap_move_balance": 1
+      },
+      "cache_prediction_checks": 47,
+      "cache_prediction_misses": 4,
+      "request_mean_s": 2.4226302376843742,
+      "request_p95_s": 4.624538182959995,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 2401
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift/GAPSHIFT_c8_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 34.59613609313965,
+      "ttft_p50_s": 1.08419055252,
+      "ttft_p99_s": 4.069736942979997,
+      "wf_mean_s": 15.01004971563816,
+      "wf_p50_s": 14.742257118225098,
+      "wf_p95_s": 23.096781492233276,
+      "cache_hit": 0.5209855604474751,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 23,
+        "gpu": 41
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 41,
+          "ttft_p50_s": 0.8765213334899968
+        },
+        "tpu": {
+          "calls": 23,
+          "ttft_p50_s": 1.8903784815399995
+        }
+      },
+      "wf_switched": "3/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.8499175696297219,
+      "output_tokens_per_s": 70.81715696238778,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 1,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 19840,
+      "prewarm_unmeasured": 1,
+      "prewarm_prompt_tokens": 8192,
+      "prewarm_uncached_tokens": 8192,
+      "prewarm_request_s": 0.8820679904999995,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 503012,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "no_predicted_saving": 15,
+        "destination_kv_pressure": 27,
+        "prewarm": 2,
+        "destination_busy": 3,
+        "gap_too_short": 1
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 42,
+        "balanced_cost_move": 6
+      },
+      "cache_prediction_checks": 44,
+      "cache_prediction_misses": 8,
+      "request_mean_s": 2.781074929471091,
+      "request_p95_s": 5.382880971549991,
+      "variant": "GAPSHIFT",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 323,
+        "http://127.0.0.1:8000": 3532
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 72.51310420036316,
+      "ttft_p50_s": 0.6283359266000019,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.661958560347557,
+      "wf_p50_s": 9.135149002075195,
+      "wf_p95_s": 11.841257572174072,
+      "cache_hit": 0.6983392700189666,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 19,
+        "gpu": 45
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 45,
+          "ttft_p50_s": 0.6555635740200003
+        },
+        "tpu": {
+          "calls": 19,
+          "ttft_p50_s": 0.27939122833999974
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8825990930295806,
+      "output_tokens_per_s": 36.310678311670095,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 313008,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 29,
+        "no_feasible_copy": 17,
+        "no_destination_room": 2
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.2269271416993766,
+      "request_p95_s": 2.1454420046399996,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 735
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_hybrid/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 71.41798758506775,
+      "ttft_p50_s": 0.5634987852799966,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.614216074347496,
+      "wf_p50_s": 9.135149002075195,
+      "wf_p95_s": 12.841744422912598,
+      "cache_hit": 0.6983392700189666,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 24,
+        "gpu": 40
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 0.6544610572600007
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 0.26510119936000187
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8961327834079335,
+      "output_tokens_per_s": 36.86746279239201,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 19392,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 19392,
+      "prewarm_uncached_tokens": 19392,
+      "prewarm_request_s": 1.2694071961600102,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 332400,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 32,
+        "no_predicted_saving": 13,
+        "no_destination_room": 1,
+        "hybrid_balance": 2
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 46,
+        "gap_move_balance": 2
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.2149915182079705,
+      "request_p95_s": 2.1454420046399996,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1116
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift/GAPSHIFT_c2_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 73.95821857452393,
+      "ttft_p50_s": 0.4911080505300003,
+      "ttft_p99_s": 1.3700761753600001,
+      "wf_mean_s": 8.744375437498093,
+      "wf_p50_s": 7.842715263366699,
+      "wf_p95_s": 13.063515663146973,
+      "cache_hit": 0.6595304664617504,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 46,
+        "gpu": 18
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 18,
+          "ttft_p50_s": 0.6343653804499993
+        },
+        "tpu": {
+          "calls": 46,
+          "ttft_p50_s": 0.3026985463199878
+        }
+      },
+      "wf_switched": "3/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8653534554176756,
+      "output_tokens_per_s": 34.357236409629905,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 17175,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 17175,
+      "prewarm_uncached_tokens": 17175,
+      "prewarm_request_s": 1.2312412592499982,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 365205,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "no_predicted_saving": 46,
+        "prewarm": 2
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 44,
+        "balanced_warmed_move": 1,
+        "balanced_cost_move": 3
+      },
+      "cache_prediction_checks": 46,
+      "cache_prediction_misses": 1,
+      "request_mean_s": 1.2038907356773407,
+      "request_p95_s": 2.0482341353599978,
+      "variant": "GAPSHIFT",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 3234
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_hybrid_no_prewarm/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 70.39225816726685,
+      "ttft_p50_s": 0.5078135961600054,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.299711614847183,
+      "wf_p50_s": 9.121338367462158,
+      "wf_p95_s": 11.55867862701416,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 29,
+        "gpu": 35
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 35,
+          "ttft_p50_s": 0.5829829247999996
+        },
+        "tpu": {
+          "calls": 29,
+          "ttft_p50_s": 0.2721201040199972
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9091908920995617,
+      "output_tokens_per_s": 37.134765499191474,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 44,
+        "no_destination_room": 1,
+        "no_feasible_copy": 3
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1146310300948439,
+      "request_p95_s": 1.835954291360018,
+      "variant": "GAPSHIFT_HYBRID_NO_PREWARM",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1271
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift/GAPSHIFT_c4_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 41.658666133880615,
+      "ttft_p50_s": 0.5609004953299959,
+      "ttft_p99_s": 1.7444838071999997,
+      "wf_mean_s": 9.570187479257584,
+      "wf_p50_s": 10.722087383270264,
+      "wf_p95_s": 13.325860261917114,
+      "cache_hit": 0.6904442491249171,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 33,
+        "gpu": 31
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 31,
+          "ttft_p50_s": 0.6585710438399985
+        },
+        "tpu": {
+          "calls": 33,
+          "ttft_p50_s": 0.33757849411999885
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.536294988282147,
+      "output_tokens_per_s": 63.20413600229521,
+      "prewarm_attempts": 4,
+      "prewarm_completed": 3,
+      "prewarm_partial_completed": 1,
+      "prewarm_charged_tokens": 24353,
+      "prewarm_unmeasured": 1,
+      "prewarm_prompt_tokens": 30125,
+      "prewarm_uncached_tokens": 19245,
+      "prewarm_request_s": 1.7377916327200085,
+      "prewarm_followed_by_hit": 1,
+      "all_uncached_tokens_lower_bound": 340445,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "no_predicted_saving": 30,
+        "prewarm": 4,
+        "destination_kv_pressure": 12,
+        "prewarm_cooldown": 2
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_affinity": 46,
+        "balanced_cost_move": 1,
+        "balanced_warmed_move": 1
+      },
+      "cache_prediction_checks": 47,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.4539843693435952,
+      "request_p95_s": 2.772859152380004,
+      "variant": "GAPSHIFT",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1992
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_kv/GAPSHIFT_KV_c2_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 72.09920525550842,
+      "ttft_p50_s": 0.5396664345599973,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.40346483886242,
+      "wf_p50_s": 8.76479721069336,
+      "wf_p95_s": 11.67290186882019,
+      "cache_hit": 0.6998511063327744,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 37,
+        "tpu": 27
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 37,
+          "ttft_p50_s": 0.6384789409999989
+        },
+        "tpu": {
+          "calls": 27,
+          "ttft_p50_s": 0.2832614381000056
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.8876658178574078,
+      "output_tokens_per_s": 35.243106924619894,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 16384,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 16384,
+      "prewarm_uncached_tokens": 16384,
+      "prewarm_request_s": 1.0156271923200002,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 323198,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 44,
+        "move_balance": 2,
+        "gap_too_short": 2
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 46,
+        "gap_move_balance": 2
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.1186630849709378,
+      "request_p95_s": 2.0041102296999966,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1078
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_hybrid/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 31.735957860946655,
+      "ttft_p50_s": 0.7022088547800056,
+      "ttft_p99_s": 2.7015606177000056,
+      "wf_mean_s": 13.046585872769356,
+      "wf_p50_s": 13.125988006591797,
+      "wf_p95_s": 17.179362773895264,
+      "cache_hit": 0.6619722443421385,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 22,
+        "gpu": 42
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 42,
+          "ttft_p50_s": 0.7096641061000017
+        },
+        "tpu": {
+          "calls": 22,
+          "ttft_p50_s": 0.31230472769999906
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 2.016639935067362,
+      "output_tokens_per_s": 80.06690742197135,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 345534,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 17,
+        "no_destination_room": 27,
+        "no_feasible_copy": 1,
+        "no_predicted_saving": 3
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 2,
+      "request_mean_s": 2.27944334231422,
+      "request_p95_s": 4.13324760224,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1621
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_kv/GAPSHIFT_KV_c4_r0.jsonl",
+      "policy": "GAPSHIFT_KV",
+      "calls": 64,
+      "makespan_s": 42.37643122673035,
+      "ttft_p50_s": 0.5494190061599973,
+      "ttft_p99_s": 1.7913521308000036,
+      "wf_mean_s": 9.475848749279976,
+      "wf_p50_s": 10.07174301147461,
+      "wf_p95_s": 13.298633575439453,
+      "cache_hit": 0.6983392700189666,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 32,
+        "tpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6205503752000006
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.3866668788200087
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.5102734738934285,
+      "output_tokens_per_s": 62.13359463689683,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 313008,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 39,
+        "gap_too_short": 3,
+        "no_destination_room": 6
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.4303996871159388,
+      "request_p95_s": 2.520742781860008,
+      "variant": "GAPSHIFT_KV",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1643
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s3/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c4_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 42.37643122673035,
+      "ttft_p50_s": 0.5494190061599973,
+      "ttft_p99_s": 1.7913521308000036,
+      "wf_mean_s": 9.475848749279976,
+      "wf_p50_s": 10.07174301147461,
+      "wf_p95_s": 13.298633575439453,
+      "cache_hit": 0.6983392700189666,
+      "cache_hit_max": 0.6993434950887419,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 32,
+        "tpu": 32
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.6205503752000006
+        },
+        "tpu": {
+          "calls": 32,
+          "ttft_p50_s": 0.3866668788200087
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.5102734738934285,
+      "output_tokens_per_s": 62.13359463689683,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 313008,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 30,
+        "no_destination_room": 17,
+        "no_predicted_saving": 1
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.4303996871159388,
+      "request_p95_s": 2.520742781860008,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 4,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1643
+      },
+      "trace": "traces/sim/long16_s3.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s1/gapshift_hybrid/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 33.22377943992615,
+      "ttft_p50_s": 0.5783428869800034,
+      "ttft_p99_s": 2.696810041890001,
+      "wf_mean_s": 12.66821999847889,
+      "wf_p50_s": 12.184511661529541,
+      "wf_p95_s": 18.435317516326904,
+      "cache_hit": 0.7001678721034218,
+      "cache_hit_max": 0.7012102088203455,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 21,
+        "gpu": 43
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 43,
+          "ttft_p50_s": 0.7041700881799979
+        },
+        "tpu": {
+          "calls": 21,
+          "ttft_p50_s": 0.3234004630599969
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.926331112199987,
+      "output_tokens_per_s": 78.67858636391823,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 305776,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 14,
+        "no_destination_room": 24,
+        "no_feasible_copy": 2,
+        "no_predicted_saving": 8
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 2.206758131218124,
+      "request_p95_s": 4.559279814240002,
+      "variant": "GAPSHIFT_HYBRID",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 772
+      },
+      "trace": "traces/sim/long16_s1.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/ec2_long16/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c2_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 70.2073769569397,
+      "ttft_p50_s": 0.5087250232500011,
+      "ttft_p99_s": 1.370076175360012,
+      "wf_mean_s": 8.168781131505966,
+      "wf_p50_s": 8.899011135101318,
+      "wf_p95_s": 11.206048965454102,
+      "cache_hit": 0.6999136492300067,
+      "cache_hit_max": 0.7007839333356567,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "gpu": 36,
+        "tpu": 28
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 36,
+          "ttft_p50_s": 0.6145958048500013
+        },
+        "tpu": {
+          "calls": 28,
+          "ttft_p50_s": 0.2987154647200043
+        }
+      },
+      "wf_switched": "2/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 0.9115851178894367,
+      "output_tokens_per_s": 34.896617794205,
+      "prewarm_attempts": 2,
+      "prewarm_completed": 2,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 16384,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 16384,
+      "prewarm_uncached_tokens": 16384,
+      "prewarm_request_s": 1.0156271923200038,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 326372,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 45,
+        "no_predicted_saving": 1,
+        "hybrid_balance": 2
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 46,
+        "gap_move_balance": 2
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 0,
+      "request_mean_s": 1.0707577833828135,
+      "request_p95_s": 1.7856014846400186,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 2,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1561
+      },
+      "trace": "logs/ec2_long16/ec2_long16.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift_hybrid_no_returns/GAPSHIFT_HYBRID_c8_r0.jsonl",
+      "policy": "GAPSHIFT_HYBRID",
+      "calls": 64,
+      "makespan_s": 31.735957860946655,
+      "ttft_p50_s": 0.7022088547800056,
+      "ttft_p99_s": 2.7015606177000056,
+      "wf_mean_s": 13.046585872769356,
+      "wf_p50_s": 13.125988006591797,
+      "wf_p95_s": 17.179362773895264,
+      "cache_hit": 0.6619722443421385,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 22,
+        "gpu": 42
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 42,
+          "ttft_p50_s": 0.7096641061000017
+        },
+        "tpu": {
+          "calls": 22,
+          "ttft_p50_s": 0.31230472769999906
+        }
+      },
+      "wf_switched": "0/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 2.016639935067362,
+      "output_tokens_per_s": 80.06690742197135,
+      "prewarm_attempts": 0,
+      "prewarm_completed": 0,
+      "prewarm_partial_completed": 0,
+      "prewarm_charged_tokens": 0,
+      "prewarm_unmeasured": 0,
+      "prewarm_prompt_tokens": 0,
+      "prewarm_uncached_tokens": 0,
+      "prewarm_request_s": 0,
+      "prewarm_followed_by_hit": 0,
+      "all_uncached_tokens_lower_bound": 345534,
+      "compute_accounting_complete": true,
+      "gap_decisions": {
+        "balanced_enough": 17,
+        "no_destination_room": 27,
+        "no_feasible_copy": 1,
+        "no_predicted_saving": 3
+      },
+      "route_reasons": {
+        "kv_first_placement": 16,
+        "kv_affinity": 48
+      },
+      "cache_prediction_checks": 48,
+      "cache_prediction_misses": 2,
+      "request_mean_s": 2.27944334231422,
+      "request_p95_s": 4.13324760224,
+      "variant": "GAPSHIFT_HYBRID_NO_RETURNS",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 0,
+        "http://127.0.0.1:8000": 1621
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    },
+    {
+      "file": "/tmp/hetero-hybrid-final-long/long16_s2/gapshift/GAPSHIFT_c8_r0.jsonl",
+      "policy": "GAPSHIFT",
+      "calls": 64,
+      "makespan_s": 35.60378170013428,
+      "ttft_p50_s": 1.0286299680799935,
+      "ttft_p99_s": 3.4460470706299997,
+      "wf_mean_s": 14.895259395241737,
+      "wf_p50_s": 14.471107482910156,
+      "wf_p95_s": 21.13839626312256,
+      "cache_hit": 0.5542835788480991,
+      "cache_hit_max": 0.7007520988920042,
+      "cache_usage_coverage": 1.0,
+      "devices": {
+        "tpu": 24,
+        "gpu": 40
+      },
+      "per_device": {
+        "gpu": {
+          "calls": 40,
+          "ttft_p50_s": 1.0286299680799935
+        },
+        "tpu": {
+          "calls": 24,
+          "ttft_p50_s": 1.1203973093799997
+        }
+      },
+      "wf_switched": "7/16",
+      "wf_completed": 16,
+      "wf_failed": 0,
+      "failed_call_attempts": 0,
+      "calls_per_s": 1.7975618584291744,
+      "output_tokens_per_s": 71.36882316044581,
+      "prewarm_attempts": 4,
+      "prewarm_completed": 3,
+      "prewarm_partial_completed": 2,
+      "prewarm_charged_tokens": 44133,
+      "prewarm_unmeasured": 1,
+      "prewarm_prompt_tokens": 35941,
+      "prewarm_uncached_tokens": 35941,
+      "prewarm_request_s": 2.7708178414899933,
+      "prewarm_followed_by_hit": 2,
+      "all_uncached_tokens_lower_bound": 491555,
+      "compute_accounting_complete": false,
+      "gap_decisions": {
+        "no_predicted_saving": 14,
+        "destination_kv_pressure": 25,
+        "destination_busy": 3,
+        "prewarm": 4,
+        "prewarm_cooldown": 2
+      },
+      "route_reasons": {
+        "balanced_initial": 16,
+        "balanced_cost_move": 7,
+        "balanced_affinity": 39,
+        "balanced_warmed_move": 2
+      },
+      "cache_prediction_checks": 44,
+      "cache_prediction_misses": 7,
+      "request_mean_s": 2.741611723313438,
+      "request_p95_s": 4.647517463280002,
+      "variant": "GAPSHIFT",
+      "concurrency": 8,
+      "rep": 0,
+      "failed": 0,
+      "evicted_blocks": {
+        "http://127.0.0.1:8001": 438,
+        "http://127.0.0.1:8000": 3161
+      },
+      "trace": "traces/sim/long16_s2.jsonl"
+    }
+  ],
+  "trace": [
+    "logs/ec2_long16/ec2_long16.jsonl",
+    "traces/sim/long16_s1.jsonl",
+    "traces/sim/long16_s2.jsonl",
+    "traces/sim/long16_s3.jsonl"
+  ],
+  "sim_overrides": {
+    "gpu": {
+      "capacity_tokens": 214528
+    },
+    "tpu": {
+      "capacity_tokens": 50880
+    }
+  },
+  "variants": [
+    "CA",
+    "GAPSHIFT",
+    "GAPSHIFT_KV",
+    "GAPSHIFT_HYBRID",
+    "GAPSHIFT_HYBRID_NO_PREWARM",
+    "GAPSHIFT_HYBRID_NO_RETURNS"
+  ],
+  "metadata": {
+    "kind": "simulation",
+    "source_sha256": "98f4a45318fce92e894ae470dd259ce995553e6800eaceaaa6bcca1d0a108aa6",
+    "simulator_sha256": "24e1d456d44575caff1f4c2770c35233ff468f64e5c44d8743150b56a6c64f3c",
+    "comparison_sha256": "5413bc05bb1c9035f6f0c89679734286df8a3207887b10b5482416fa107859e0",
+    "trace_sha256": {
+      "logs/ec2_long16/ec2_long16.jsonl": "f60b693f859d0d7f5550ac6d859b24f1b0a2e8f4233722f7589ab716eb3d4918",
+      "traces/sim/long16_s1.jsonl": "872f5356dfa08bd80e17188091b80820373184afe9abff5771177efe03b1c404",
+      "traces/sim/long16_s2.jsonl": "42661ed08004d6736de7ae14ef21ed34be45a03f53b8607818eb7e54b0aa34c1",
+      "traces/sim/long16_s3.jsonl": "f82a46be774d32469fd313e76decb40520b803135f30fa16bbc90fe9c90837fe"
+    },
+    "profile_sha256": "963e06b1d767cca74a9c831687e2f4229955c803cf251eadce4db68785580a40",
+    "max_model_len": 32768,
+    "seed": 0,
+    "gap_config": {
+      "margin_s": 0.05,
+      "gap_estimate_s": 1.0,
+      "growth_tokens": 512,
+      "output_tokens": 32,
+      "max_prewarms": 1,
+      "prewarm_max_inflight": 1,
+      "prewarm_timeout_s": 5.0,
+      "cache_ttl_s": 30.0,
+      "arrival_recheck": true,
+      "gap_uncertainty": 1.0,
+      "prewarm_work_weight": 0.1,
+      "prewarm_token_ratio": 1.0,
+      "prewarm_failure_cooldown_s": 2.0,
+      "queue_overdue_s": 0.01,
+      "partial_prewarm": true,
+      "enhanced": true,
+      "kv_budget_fraction": 0.9,
+      "migration_min_s": 0.15,
+      "migration_relative_gain": 0.15,
+      "online_alpha": 0.2,
+      "background_max_inflight": 4,
+      "background_interference_weight": 1.0,
+      "balanced": true,
+      "placement_interference_weight": 1.0,
+      "kv_pressure_weight": 1.0,
+      "cold_migration_weight": 0.5,
+      "kv_balance_margin": 1.0,
+      "kv_cold_moves": false,
+      "kv_max_prewarms": 2,
+      "hybrid_return_weight": 1.0
+    },
+    "engine_defaults": {
+      "gpu": {
+        "rtt_s": 0.19,
+        "upload_s_per_token": 8e-06,
+        "step_s": 0.011,
+        "prefill_s_per_token": 2.9e-05,
+        "attention_s": 0.00181,
+        "decode_s_per_seq": 0.0016,
+        "decode_s_per_ctx": 1.56e-07,
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 2048,
+        "capacity_tokens": 210944,
+        "block": 64
+      },
+      "tpu": {
+        "rtt_s": 0.01,
+        "upload_s_per_token": 0.0,
+        "step_s": 0.0106,
+        "prefill_s_per_token": 3.97e-05,
+        "attention_s": 0.00194,
+        "decode_s_per_seq": 0.0016,
+        "decode_s_per_ctx": 1.7e-07,
+        "max_num_seqs": 128,
+        "max_num_batched_tokens": 2048,
+        "capacity_tokens": 50880,
+        "block": 64
+      }
+    }
+  }
+}
