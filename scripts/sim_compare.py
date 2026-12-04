@@ -106,11 +106,16 @@ if "KVA" in router_mod.POLICIES:
         "GAPSHIFT_HYBRID": ("GAPSHIFT_HYBRID", {}),
         "GAPSHIFT_HYBRID_NO_PREWARM": ("GAPSHIFT_HYBRID", {"max_prewarms": 0}),
         "GAPSHIFT_HYBRID_NO_RETURNS": ("GAPSHIFT_HYBRID", {"hybrid_return_weight": 0}),
+        "GAPSHIFT_HYBRID_CA_PLACEMENT": ("GAPSHIFT_HYBRID", {"hybrid_cost_placement": False}),
     })
 
 
-def engine_args(dev, overrides):
+def engine_args(dev, overrides, device=None):
     a = sim_vllm.parse(["--device", dev])
+    if device:
+        capacity, block = router_mod.capacity_from_profile(device)
+        if capacity is not None:
+            a.capacity_tokens, a.block = capacity, block
     for key, value in overrides.items():
         setattr(a, key, value)
     return a
@@ -123,7 +128,8 @@ async def one_run(wfs, variant, conc, rep, a, out_dir):
             for dev in ("gpu", "tpu")}
     engines = {}
     for dev in ("gpu", "tpu"):
-        sim_args = engine_args(dev, {**a.sim_overrides.get(dev, {}), "max_model_len": a.max_model_len})
+        sim_args = engine_args(dev, {**a.sim_overrides.get(dev, {}), "max_model_len": a.max_model_len},
+                               profile['backends'][dev] if profile else None)
         engines[urls[dev]] = sim_vllm.Engine(sim_args)
         if profile:
             device = profile["backends"][dev]
@@ -155,6 +161,7 @@ async def one_run(wfs, variant, conc, rep, a, out_dir):
         await asyncio.gather(*loops, return_exceptions=True)
     result = summarize(log_path)
     result.update(variant=variant, concurrency=conc, rep=rep, failed=progress["failed"],
+                  engine_config={dev: vars(engines[url].a) for dev, url in urls.items()},
                   evicted_blocks={u: e.stats["evicted_blocks"] for u, e in engines.items()})
     return result
 

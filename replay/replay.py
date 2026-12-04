@@ -306,6 +306,7 @@ async def main():
     ap.add_argument("--kv_cold_moves", action="store_true", help="GAPSHIFT_KV ablation: keep gap-time decisions, skip the prefix rebuild")
     ap.add_argument("--kv_max_prewarms", type=int, default=2, help="GAPSHIFT_KV: concurrent prefix rebuilds")
     ap.add_argument("--hybrid_return_weight", type=float, default=1, help="GAPSHIFT_HYBRID: expected returning-tool load; zero disables forecasting")
+    ap.add_argument("--hybrid_ca_placement", action="store_true", help="GAPSHIFT_HYBRID ablation: use least-in-flight first placement after KV admission")
     ap.add_argument("--shuffle_seed", type=int, default=2026, help="reproducibly randomize policy/concurrency order per repetition")
     ap.add_argument("--ordered", action="store_true", help="disable randomized run order")
     a = ap.parse_args()
@@ -329,7 +330,8 @@ async def main():
         balanced=not a.gapshift_v2, placement_interference_weight=a.placement_interference_weight,
         kv_pressure_weight=a.kv_pressure_weight, cold_migration_weight=a.cold_migration_weight,
         kv_balance_margin=a.kv_balance_margin, kv_cold_moves=a.kv_cold_moves,
-        kv_max_prewarms=a.kv_max_prewarms, hybrid_return_weight=a.hybrid_return_weight)
+        kv_max_prewarms=a.kv_max_prewarms, hybrid_return_weight=a.hybrid_return_weight,
+        hybrid_cost_placement=not a.hybrid_ca_placement)
     a.profile_data = json.loads(Path(a.profiles).read_text()) if a.profiles else None
 
     wfs = load_trace(a.trace, a.limit)

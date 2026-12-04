@@ -18,10 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 VARIANTS = ('GPU_ONLY', 'TPU_ONLY', 'LB', 'FF', 'CA', 'RR', 'PROFILE',
             'GAPSHIFT_LEGACY', 'GAPSHIFT_V2', 'GAPSHIFT', 'GAPSHIFT_NO_PREWARM', 'GAPSHIFT_FIXED_HOME',
             'KVA', 'GAPSHIFT_KV', 'GAPSHIFT_KV_COLD', 'GAPSHIFT_HYBRID', 'GAPSHIFT_HYBRID_NO_PREWARM',
-            'GAPSHIFT_HYBRID_NO_RETURNS')
+            'GAPSHIFT_HYBRID_NO_RETURNS', 'GAPSHIFT_HYBRID_CA_PLACEMENT')
 KV_VARIANTS = {'KVA': 'KVA', 'GAPSHIFT_KV': 'GAPSHIFT_KV', 'GAPSHIFT_KV_COLD': 'GAPSHIFT_KV',
     'GAPSHIFT_HYBRID': 'GAPSHIFT_HYBRID', 'GAPSHIFT_HYBRID_NO_PREWARM': 'GAPSHIFT_HYBRID',
-    'GAPSHIFT_HYBRID_NO_RETURNS': 'GAPSHIFT_HYBRID'}
+    'GAPSHIFT_HYBRID_NO_RETURNS': 'GAPSHIFT_HYBRID',
+    'GAPSHIFT_HYBRID_CA_PLACEMENT': 'GAPSHIFT_HYBRID'}
 
 
 def router_policy(variant):
@@ -59,6 +60,8 @@ def command(a, rep, conc, variant):
         cmd += ['--max_prewarms', '0']
     elif variant == 'GAPSHIFT_HYBRID_NO_RETURNS':
         cmd += ['--hybrid_return_weight', '0']
+    elif variant == 'GAPSHIFT_HYBRID_CA_PLACEMENT':
+        cmd.append('--hybrid_ca_placement')
     return cmd
 
 
@@ -78,11 +81,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--trace', type=Path, required=True)
     ap.add_argument('--profiles', type=Path, required=True)
-    ap.add_argument('--out', type=Path, default=Path('logs') / ('gapshift_v3_' + datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')))
+    ap.add_argument('--out', type=Path, default=Path('logs') / ('gapshift_hybrid_' + datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S_%fZ')))
     ap.add_argument('--concurrency', type=int, nargs='+', default=[2, 4, 8])
     ap.add_argument('--reps', type=int, default=5)
     ap.add_argument('--seed', type=int, default=2026)
-    ap.add_argument('--variants', nargs='+', choices=VARIANTS, default=['CA', 'LB', 'PROFILE', 'GAPSHIFT_V2', 'GAPSHIFT'])
+    ap.add_argument('--variants', nargs='+', choices=VARIANTS, default=['CA', 'GAPSHIFT', 'GAPSHIFT_KV', 'GAPSHIFT_HYBRID'])
     ap.add_argument('--dry_run', action='store_true', help='print the full plan without sending requests or writing results')
     a = ap.parse_args()
     if a.reps < 1 or min(a.concurrency) < 1:

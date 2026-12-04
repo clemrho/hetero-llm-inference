@@ -122,7 +122,10 @@ class Engine:
             r.pinned.append(h)
 
     def release(self, r):
-        for h in r.pinned:
+        # vLLM puts freed blocks on its eviction queue in reverse request order.
+        # Evicting a suffix preserves a reusable leading prefix; evicting block
+        # zero first incorrectly turns a small eviction into a complete miss.
+        for h in reversed(r.pinned):
             self.ref[h] -= 1
             if self.ref[h] == 0:
                 del self.ref[h]
@@ -173,7 +176,7 @@ class Engine:
                 if r.finished:
                     continue
                 r.generated += 1
-                r.tokens.put_nowait(1)
+                r.tokens.put_nowait((1, time.monotonic()))
             for r, n in chunks:
                 if r.finished:
                     continue
@@ -181,12 +184,12 @@ class Engine:
                 r.done_prefill += n
                 if r.done_prefill >= len(r.ids):
                     r.generated += 1
-                    r.tokens.put_nowait(1)
+                    r.tokens.put_nowait((1, time.monotonic()))
             for r in [r for r in self.running if r.generated >= r.max_tokens]:
                 self.running.remove(r)
                 self.release(r)
                 r.finished = True
-                r.tokens.put_nowait(None)
+                r.tokens.put_nowait((None, time.monotonic()))
 
 
 def chunk(model, text, fin=None):
@@ -204,14 +207,14 @@ async def sse(eng, body):
     try:
         await asyncio.sleep(eng.a.rtt_s / 2 + eng.a.upload_s_per_token * len(ids))
         eng.submit(r)
-        first = True
         while True:
-            item = await r.tokens.get()
+            item, produced_at = await r.tokens.get()
+            # Every token traverses the response path. Charging only the first
+            # token lets later tokens arrive instantly after engine generation,
+            # underestimating multi-token request latency by up to half an RTT.
+            await asyncio.sleep(max(0.0, produced_at + eng.a.rtt_s / 2 - time.monotonic()))
             if item is None:
                 break
-            if first:
-                await asyncio.sleep(eng.a.rtt_s / 2)
-                first = False
             yield f"data: {json.dumps(chunk(model, 'x'))}\n\n".encode()
         if (body.get("stream_options") or {}).get("include_usage"):
             u = chunk(model, "")

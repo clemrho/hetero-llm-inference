@@ -11,7 +11,10 @@ Implementation: `router/hybrid.py`, called by the shared router/replay path.
 ## Admission and history
 
 - Use Hannah's measured KV budgets and least-in-flight first placement among
-  devices with room. Learn prompt growth per workflow and share completed growth
+  devices with room during bootstrap and under higher workflow occupancy.
+  After service observations exist, low-occupancy placement uses measured
+  path/congestion cost among feasible homes. `--hybrid_ca_placement` preserves
+  the original placement rule. Learn prompt growth per workflow and share completed growth
   observations with new workflows.
 - Reserve the block-rounded projected footprint **before sending a request**.
   KVA's original accounting updates when a call completes, so simultaneous first
@@ -124,6 +127,12 @@ uses near-zero local tool timings; retain that limitation when interpreting its
 gap results.
 
 ## Validation
+
+The [audit](gapshift_audit.md) corrects simulator eviction order and streaming
+return delay, and adds observed copy-use feedback and timing-error margins.
+Use fresh simulation results for this revision. The original figures below
+used the earlier model. Raw results of the separate cloud evaluation were not
+transferred to this Mac checkout.
 
 The existing tests plus hybrid transaction, cancellation, capacity, forecasting
 and replay cases pass. The calibrated simulator was evaluated on the existing

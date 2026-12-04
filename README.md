@@ -27,8 +27,11 @@ is 2.8% slower at long16 c=4 ([results](results/2026-12-02_ec2_gapshift_kv/)).
 
 [GapShift hybrid](docs/gapshift_hybrid.md) combines KV-aware admission with v3's
 cost/interference checks, transactional reservations and bounded partial copies.
-It is an optional policy, with [simulation validation](results/gapshift_hybrid/);
-its hardware comparison against CA, v3 and GapShift-KV is still pending.
+The comparison defaults and notebook now include it explicitly. Its hardware
+comparison against CA, v3 and GapShift-KV is still pending. The
+[audit and local recovery note](docs/gapshift_audit.md) describes controller
+feedback improvements and simulator corrections. The
+[earlier simulation figures](results/gapshift_hybrid/) used the old simulator.
 
 ## Deployment
 

@@ -21,7 +21,28 @@ class HybridAffinity(KVAffinity):
         super().__init__(devices, capacities, config, prefer)
         self.placement, self.router = placement, router
         self.returns = {}
-        self.error_s = {dev: 0.0 for dev in self.devices}
+        self.error_s = router.prediction_error_s
+
+    def first_home(self, wf, n, output, healthy, load):
+        # Unloaded profiles alone do not describe a busy continuous-batching
+        # engine. Keep the proven capacity-aware load rule for a busy first wave;
+        # use calibrated costs when only a small number of workflows is active.
+        calibrated = sum(self.placement.samples.values()) >= len(self.devices)
+        busy = sum(self.workflows(dev) for dev in self.devices) >= len(self.devices)
+        if not self.config.hybrid_cost_placement or not calibrated or busy:
+            return super().first_home(wf, n, output, healthy, load)
+        size = self.project(wf, n, output)
+        fit = [dev for dev in healthy if self.fits(dev, size, wf)]
+        if not fit:
+            return super().first_home(wf, n, output, healthy, load)
+        # KV admission comes first. Among feasible homes use the measured path
+        # and outstanding work, rather than treating unequal replicas equally.
+        def cost(dev):
+            service = self.router.profiles.service(dev, n, self.router.cached(dev, wf, n), output)
+            untracked = max(0, load(dev) - len(self.router.pending[dev]))
+            return self.score(dev, wf, n, output) + self.placement.slope[dev] * service * untracked
+        self.reason = 'hybrid_cost_placement'
+        return min(fit, key=lambda dev: (cost(dev), load(dev), self.prefer.index(dev)))
 
     def resident(self, dev, exclude=None):
         # A move reserves the destination immediately. Its source allocation is
@@ -56,11 +77,6 @@ class HybridAffinity(KVAffinity):
             # A soft window avoids a discontinuity at an uncertain tool return.
             load += min(1.0, max(0.0, (now + after_s + window - eta + spread) / (2 * spread)))
         return self.config.hybrid_return_weight * load
-
-    def observe_timing(self, result):
-        dev = result['dev']
-        error = abs(result['latency_s'] - result['estimated_cost_s'])
-        self.error_s[dev] += self.config.online_alpha * (error - self.error_s[dev])
 
     def relief_credit(self, wf, home):
         """Estimate avoided prefix-rebuild work on other resident workflows.
@@ -144,6 +160,9 @@ class HybridAffinity(KVAffinity):
                 if rebuild > min(gap, self.config.prewarm_timeout_s):
                     continue
                 penalty = self.config.prewarm_work_weight * router.profiles.service(dev, length, min(cached, length), 1)
+                penalty += (1 - router.prewarm_usefulness[dev]) * max(0.0,
+                    router.profiles.service(dev, length, min(cached, length), 1) -
+                    router.profiles.service(dev, length, length, 1))
                 penalty += self.config.background_interference_weight * self.placement.interference(
                     dev, router.pending_service[dev], router.pending[dev], rebuild)
                 score = self.score(dev, wf, n, output, gap, cached=max(cached, length)) + penalty

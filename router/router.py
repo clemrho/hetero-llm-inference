@@ -82,6 +82,7 @@ class GapConfig:
     kv_cold_moves: bool = False
     kv_max_prewarms: int = 2
     hybrid_return_weight: float = 1.0
+    hybrid_cost_placement: bool = True
 
     def __post_init__(self):
         for key, value in asdict(self).items():
@@ -107,6 +108,9 @@ class Router:
         self.backends = dict(BACKENDS if backends is None else backends)
         self.model = model or MODEL
         self.config = gap_config or GapConfig()
+        self.prediction_error_s = {dev: 0.0 for dev in self.backends}
+        self.prewarm_usefulness = {dev: 1.0 for dev in self.backends}
+        self.prewarm_pending = {}
         self.profiles = Profiles(profiles, self.model, self.backends) if policy in PROFILE_POLICIES else None
         placement_type = BalancedPlacement if self.config.balanced or policy == 'GAPSHIFT_HYBRID' else Placement
         self.placement = placement_type(self.profiles.devices, self.config) if (
@@ -122,6 +126,7 @@ class Router:
         self.pending_service = {k: {} for k in self.backends}
         self.residency = {k: OrderedDict() for k in self.backends}
         self.home, self.previous_lengths, self.growth = {}, {}, {}
+        self.shared_growth = float(self.config.growth_tokens)
         self.last_output, self.gap_history = {}, {}
         self.shared_gaps = GapHistory()
         self.foreground_uncached_tokens = 0
@@ -194,7 +199,8 @@ class Router:
         if self.policy == 'GAPSHIFT_HYBRID':
             growth = self.kv.growth.get(wf_id, self.kv.shared_growth) + output
             return self.placement.footprint(dev, n, output, round(growth))
-        return self.placement.footprint(dev, n, output, round(self.growth.get(wf_id, self.config.growth_tokens)))
+        prior = self.shared_growth if self.balanced else self.config.growth_tokens
+        return self.placement.footprint(dev, n, output, round(self.growth.get(wf_id, prior)))
 
     @property
     def balanced(self):
@@ -364,6 +370,13 @@ class Router:
                     self._lease(dev, wf_id, n, max_tokens, commit=True)
                 self._remember(dev, wf_id, result["prompt_tokens"] or n)
                 self.backend_failed_until[dev] = 0.0
+            if self.balanced:
+                # Measure the complete client path, including prewarm requests.
+                error = abs(result['latency_s'] - estimate)
+                self.prediction_error_s[dev] += self.config.online_alpha * (
+                    error - self.prediction_error_s[dev])
+                if kind == 'prewarm':
+                    self.prewarm_pending[wf_id] = (dev, step + 1, n, estimated_cache or 0)
             self.event(**rec)
             return rec
         except BaseException as error:
@@ -404,9 +417,20 @@ class Router:
                        selected=dev, costs_s=costs, arrival_recheck=self.config.arrival_recheck, **details)
         rec = await self._request(dev, wf_id, step, prompt, max_tokens, "call")
         if self.kv:
-            if self.policy == 'GAPSHIFT_HYBRID':
-                self.kv.observe_timing(rec)
             self.kv.observe_call(wf_id, dev, n, max_tokens, self.previous_lengths.get(wf_id))
+        copy = self.prewarm_pending.pop(wf_id, None)
+        if copy is not None:
+            target, next_step, copied, before = copy
+            actual = rec.get('cached_tokens')
+            same_call = step == next_step and dev == target
+            reuse = (min(1.0, max(0, actual - before) / max(1, copied - before))
+                     if same_call and actual is not None else None if same_call else 0.0)
+            if reuse is not None:
+                self.prewarm_usefulness[target] += self.config.online_alpha * (
+                    reuse - self.prewarm_usefulness[target])
+            self.event(kind='prewarm_reuse', wf_id=wf_id, step=step, dev=target,
+                       used=reuse is not None and reuse > 0, reused_fraction=reuse, copied_tokens=copied,
+                       usefulness=self.prewarm_usefulness[target])
         if self.profiles:
             count = rec.get("prompt_tokens") or n
             self.foreground_uncached_tokens += max(0, count - (rec.get("cached_tokens") or 0))
@@ -414,6 +438,7 @@ class Router:
         if wf_id in self.previous_lengths:
             growth = max(0, n - self.previous_lengths[wf_id])
             self.growth[wf_id] = 0.5 * growth + 0.5 * self.growth.get(wf_id, growth)
+            self.shared_growth += self.config.online_alpha * (growth - self.shared_growth)
         self.previous_lengths[wf_id], self.last_output[wf_id] = n, max_tokens
         if self.placement:
             self._lease(dev, wf_id, n, max_tokens, commit=True)
@@ -425,7 +450,8 @@ class Router:
         own_history = self.gap_history.get(wf_id)
         history = own_history if own_history and own_history.count >= 2 else self.shared_gaps
         gap = history.predict(self.config.gap_estimate_s, self.config.gap_uncertainty)
-        n = len(prompt) + round(self.growth.get(wf_id, self.config.growth_tokens))
+        prior = self.shared_growth if self.balanced else self.config.growth_tokens
+        n = len(prompt) + round(self.growth.get(wf_id, prior))
         out = self.last_output.get(wf_id, self.config.output_tokens)
         if oracle is not None:
             gap, n, out = oracle["gap_s"], oracle["prompt_tokens"], oracle["output_tokens"]
@@ -488,6 +514,8 @@ class Router:
                     rejected.append("prewarm_token_budget")
                     continue
                 rebuild = self._cost(dev, wf_id, length, 1)
+                if self.balanced:
+                    rebuild += self.prediction_error_s[dev]
                 if gap <= 0 or rebuild > min(gap, self.config.prewarm_timeout_s):
                     rejected.append("gap_too_short")
                     continue
@@ -495,6 +523,8 @@ class Router:
                 extra_work = max(0.0, self.profiles.service(dev, length, min(cached, length), 1) -
                                  self.profiles.service(dev, length, length, 1))
                 penalty = self.config.prewarm_work_weight * extra_work
+                if self.balanced:
+                    penalty += (1 - self.prewarm_usefulness[dev]) * extra_work
                 if self.placement:
                     # A copy occupying a near-full destination can evict another
                     # workflow's useful prefix. Charge that externality as well.
@@ -514,13 +544,15 @@ class Router:
                           "gap_estimate_s": gap, "next_prompt_estimate": n,
                           **({'rejections': dict(Counter(rejected))} if self.placement else {})}
         move, dev, rebuild, uncached, penalty, length = min(candidates)
-        useful = move + self.config.margin_s < direct
+        uncertainty = max(self.prediction_error_s[h], self.prediction_error_s[dev]) if self.balanced else 0.0
+        useful = move + self.config.margin_s + uncertainty < direct
         return dev if useful else None, {
             "reason": "prewarm" if useful else "no_predicted_saving", "home": h,
             "target": dev, "stay_s": stay, "move_s": move, "prewarm_estimate_s": rebuild,
             "gap_estimate_s": gap, "next_prompt_estimate": n, "next_output_estimate": out,
             "direct_s": direct, "baseline_dev": baseline_dev, "work_penalty_s": penalty,
             "predicted_saving_s": direct - move, "charged_tokens": uncached,
+            "prediction_error_s": uncertainty, "prewarm_usefulness": self.prewarm_usefulness[dev],
             "prewarm_tokens": length, "partial": length < len(prompt),
             **({"destination_lease_tokens": self.placement.footprint(dev, n, out)} if self.placement else {}),
         }
@@ -668,6 +700,7 @@ class Router:
         if self.placement:
             self.placement.release(wf_id)
         self.warmed_targets.pop(wf_id, None)
+        self.prewarm_pending.pop(wf_id, None)
         for mapping in (self.home, self.previous_lengths, self.growth, self.last_output, self.gap_history):
             mapping.pop(wf_id, None)
         if self.profiles:
