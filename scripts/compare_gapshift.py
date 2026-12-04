@@ -16,7 +16,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANTS = ('GPU_ONLY', 'TPU_ONLY', 'LB', 'FF', 'CA', 'RR', 'PROFILE',
-            'GAPSHIFT_LEGACY', 'GAPSHIFT_V2', 'GAPSHIFT', 'GAPSHIFT_NO_PREWARM', 'GAPSHIFT_FIXED_HOME')
+            'GAPSHIFT_LEGACY', 'GAPSHIFT_V2', 'GAPSHIFT', 'GAPSHIFT_NO_PREWARM', 'GAPSHIFT_FIXED_HOME',
+            'KVA', 'GAPSHIFT_KV', 'GAPSHIFT_KV_COLD', 'GAPSHIFT_HYBRID', 'GAPSHIFT_HYBRID_NO_PREWARM',
+            'GAPSHIFT_HYBRID_NO_RETURNS')
+KV_VARIANTS = {'KVA': 'KVA', 'GAPSHIFT_KV': 'GAPSHIFT_KV', 'GAPSHIFT_KV_COLD': 'GAPSHIFT_KV',
+    'GAPSHIFT_HYBRID': 'GAPSHIFT_HYBRID', 'GAPSHIFT_HYBRID_NO_PREWARM': 'GAPSHIFT_HYBRID',
+    'GAPSHIFT_HYBRID_NO_RETURNS': 'GAPSHIFT_HYBRID'}
+
+
+def router_policy(variant):
+    if variant in KV_VARIANTS:
+        return KV_VARIANTS[variant]
+    return 'GAPSHIFT' if variant.startswith('GAPSHIFT') else variant
 
 
 def experiment_plan(variants, concurrency, reps, seed):
@@ -29,7 +40,7 @@ def experiment_plan(variants, concurrency, reps, seed):
 
 
 def command(a, rep, conc, variant):
-    policy = 'GAPSHIFT' if variant.startswith('GAPSHIFT') else variant
+    policy = router_policy(variant)
     cmd = [sys.executable, str(ROOT / 'replay/replay.py'), '--trace', str(a.trace),
            '--profiles', str(a.profiles), '--policy', policy, '--concurrency', str(conc),
            '--rep', str(rep), '--log_dir', str(a.out / variant.lower()),
@@ -42,6 +53,12 @@ def command(a, rep, conc, variant):
         cmd += ['--max_prewarms', '0']
     elif variant == 'GAPSHIFT_FIXED_HOME':
         cmd.append('--no_arrival_recheck')
+    elif variant == 'GAPSHIFT_KV_COLD':
+        cmd.append('--kv_cold_moves')
+    elif variant == 'GAPSHIFT_HYBRID_NO_PREWARM':
+        cmd += ['--max_prewarms', '0']
+    elif variant == 'GAPSHIFT_HYBRID_NO_RETURNS':
+        cmd += ['--hybrid_return_weight', '0']
     return cmd
 
 
@@ -106,7 +123,7 @@ def main():
     for i, (rep, conc, variant) in enumerate(plan, 1):
         print(f'[{i}/{len(plan)}] {variant} c={conc} rep={rep}', flush=True)
         subprocess.run(command(a, rep, conc, variant), cwd=ROOT, env=env, check=True)
-        policy = 'GAPSHIFT' if variant.startswith('GAPSHIFT') else variant
+        policy = router_policy(variant)
         path = a.out / variant.lower() / a.trace.stem / f'{policy}_c{conc}_r{rep}.jsonl'
         result = summarize(path)
         if result is None or result.get('run_failed'):

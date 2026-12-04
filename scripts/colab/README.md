@@ -23,18 +23,15 @@ new limit, restart the TPU, then repeat the backend-check and profiling cells.
 The default GAPSHIFT now uses soft capacity pressure, affinity and online latency/cache
 feedback. Capacity is read from engine metrics; hardware constants are not needed.
 The profiling grid includes 16K for 32K servers and filters lengths that do not fit.
-New notebook runs use `_v3_<RUN_ID>` directories. See [the comparison guide](../../docs/gapshift_v3.md)
+New notebook runs use `_v3` directories. See [the comparison guide](../../docs/gapshift_v3.md)
 for an interleaved test of v2/v3 GapShift against CA, LB and PROFILE.
 On the course JupyterHub server, keep `SAVE_TO_DRIVE=False`; logs stay in `REPO/logs`.
 
-The model-settings cell prints one UTC `RUN_ID` for each experiment batch. Re-running
-cells keeps that ID, and existing batch profiles are preserved. For a fresh batch
-in the same kernel, set `RUN_ID = None` and re-run the model-settings cell, profiling
-and experiment cells. After a kernel restart, restore the printed ID explicitly
-to resume its batch. Use a new batch ID when collecting replacement profiles.
-Each TPU server or SSH tunnel launch writes a separate timestamped log and prints
-its path. After an EC2 restart, update `EC2_HOST` if its DNS/IP changed and re-run
-the connection and backend-check cells.
+The notebook defaults to `hannah/hotpotqa-traces` for the combined implementation
+and includes an optional interleaved CA / v3 / GapShift-KV / hybrid comparison
+before the tunnel-cleanup cell. See [the hybrid guide](../../docs/gapshift_hybrid.md)
+for terminal commands and collection/replay of HotpotQA traces. Sync the code
+before running that cell; controller-only changes can use the existing servers.
 
 The previous [tpu_psc_smoke.ipynb](tpu_psc_smoke.ipynb) and its copy under
 `colab-tpu-psc/` are historical PSC notebooks. They are retained to reproduce the

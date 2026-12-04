@@ -83,7 +83,9 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
 
             def replay(cmd, **kwargs):
                 get = lambda key: cmd[cmd.index(key) + 1]
-                config = GapConfig(enhanced='--legacy_gapshift' not in cmd, balanced='--gapshift_v2' not in cmd)
+                config = GapConfig(enhanced='--legacy_gapshift' not in cmd, balanced='--gapshift_v2' not in cmd,
+                    max_prewarms=int(get('--max_prewarms')) if '--max_prewarms' in cmd else 1,
+                    hybrid_return_weight=float(get('--hybrid_return_weight')) if '--hybrid_return_weight' in cmd else 1)
                 settings = SimpleNamespace(trace=get('--trace'), profiles=get('--profiles'),
                     log_dir=get('--log_dir'), mode='closed', gap_mode='estimated', gap_scale=1,
                     gap_config=config, profile_data=json.loads(prof.read_text()),
@@ -96,14 +98,15 @@ class PipelineTests(unittest.IsolatedAsyncioTestCase):
 
             args = ['compare_gapshift.py', '--trace', str(trace), '--profiles', str(prof),
                     '--out', str(tmp / 'compare'), '--concurrency', '1', '--reps', '1',
-                    '--variants', 'CA', 'GAPSHIFT_LEGACY', 'GAPSHIFT_V2', 'GAPSHIFT']
+                    '--variants', 'CA', 'GAPSHIFT_LEGACY', 'GAPSHIFT_V2', 'GAPSHIFT', 'KVA',
+                    'GAPSHIFT_KV', 'GAPSHIFT_HYBRID', 'GAPSHIFT_HYBRID_NO_PREWARM', 'GAPSHIFT_HYBRID_NO_RETURNS']
             with patch.object(sys, 'argv', args), patch('httpx.AsyncClient', client), \
                     patch('replay.replay.router_mod.MODEL', MODEL), \
                     patch('replay.replay.router_mod.BACKENDS', BACKENDS), \
                     patch('scripts.compare_gapshift.subprocess.run', replay):
                 await asyncio.to_thread(comparison.main)
                 summary = json.loads((tmp / 'compare/summary.json').read_text())
-                self.assertEqual(len(summary['aggregate']), 4)
+                self.assertEqual(len(summary['aggregate']), 9)
                 self.assertEqual({r.get('gapshift_variant') for r in summary['runs'] if r['policy']=='GAPSHIFT'}, {'balanced', 'capacity', 'legacy'})
                 first_logs = sorted((tmp / 'compare').glob('*/*/*_r*.jsonl'))
                 hashes = [p.read_bytes() for p in first_logs]

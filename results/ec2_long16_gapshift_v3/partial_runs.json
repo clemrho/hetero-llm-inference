@@ -1,0 +1,10 @@
+[
+  {
+    "file": "logs/ec2_gap_32768_4_v3/ec2_gap_32768_4_v3/CA_c8_r2.jsonl",
+    "event_counts": {
+      "call": 54,
+      "workflow": 10
+    },
+    "reason": "No completion metadata; excluded from timings and completed-run totals."
+  }
+]
