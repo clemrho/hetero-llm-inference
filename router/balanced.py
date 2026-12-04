@@ -6,9 +6,9 @@ require admission headroom. These are client estimates, not cache pins.
 """
 import time
 
-try:
+if __package__:
     from .placement import Placement
-except ImportError:  # python router/router.py
+else:  # python router/router.py
     from placement import Placement
 
 

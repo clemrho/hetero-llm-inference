@@ -10,9 +10,9 @@ import contextlib
 import math
 import time
 
-try:
+if __package__:
     from .kv_affinity import KVAffinity
-except ImportError:
+else:
     from kv_affinity import KVAffinity
 
 
@@ -258,9 +258,9 @@ async def tool_gap(router, wf, step, prompt, duration_s):
                 committed=keep, completed=completed, urgent=force)
         observed = time.monotonic() - started
         # Importing here avoids a router-module dependency in the policy class.
-        try:
+        if __package__:
             from .prediction import GapHistory
-        except ImportError:
+        else:
             from prediction import GapHistory
         router.gap_history.setdefault(wf, GapHistory()).observe(observed)
         router.shared_gaps.observe(observed)
