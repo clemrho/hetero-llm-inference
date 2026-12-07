@@ -1,0 +1,2723 @@
+{
+ "trace_files": [
+  "logs/ec2_long16/ec2_long16.jsonl",
+  "traces/sim/long16_s1.jsonl",
+  "traces/sim/long16_s2.jsonl",
+  "traces/sim/long16_s3.jsonl"
+ ],
+ "sim_overrides": {
+  "gpu": {},
+  "tpu": {}
+ },
+ "runs": [
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "LB",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 76.19181156158447,
+   "wf_mean_s": 8.93522523343563,
+   "wf_p95_s": 11.97754454612732,
+   "request_mean_s": 1.2623688066206267,
+   "ttft_p50_s": 0.5858868385599934,
+   "ttft_p99_s": 1.9136668408399942,
+   "cache_hit": 0.5245789915933847,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 35,
+    "tpu": 29
+   },
+   "wf_switched": "12/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 523,
+    "http://127.0.0.1:8000": 3040
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "CA",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 44.71085286140442,
+   "wf_mean_s": 16.030840039253235,
+   "wf_p95_s": 27.749362230300903,
+   "request_mean_s": 3.0255068854829705,
+   "ttft_p50_s": 1.1537998543699999,
+   "ttft_p99_s": 4.805186752699999,
+   "cache_hit": 0.43526255960148935,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 37,
+    "tpu": 27
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 5570
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 33.84333801269531,
+   "wf_mean_s": 13.531708464026451,
+   "wf_p95_s": 21.194188594818115,
+   "request_mean_s": 2.4226302376843742,
+   "ttft_p50_s": 0.65857104384,
+   "ttft_p99_s": 2.6311711828800006,
+   "cache_hit": 0.6375374574436373,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 35,
+    "tpu": 29
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 4,
+   "prewarm_completed": 3,
+   "prewarm_uncached_tokens": 26294,
+   "gap_decisions": {
+    "balanced_enough": 22,
+    "gap_too_short": 8,
+    "move_relieve": 3,
+    "no_destination_room": 14,
+    "move_balance": 1
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 44,
+    "gap_move_relieve": 3,
+    "gap_move_balance": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2401
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 68.59909152984619,
+   "wf_mean_s": 8.327871918678284,
+   "wf_p95_s": 11.66408920288086,
+   "request_mean_s": 1.1216711017028138,
+   "ttft_p50_s": 0.48111797013000057,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.7001678721034218,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 24,
+    "tpu": 40
+   },
+   "wf_switched": "1/16",
+   "prewarm_attempts": 7,
+   "prewarm_completed": 7,
+   "prewarm_uncached_tokens": 46858,
+   "gap_decisions": {
+    "no_predicted_saving": 41,
+    "prewarm": 7
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 47,
+    "balanced_warmed_move": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2862
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "KVA",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 76.8355929851532,
+   "wf_mean_s": 8.893307492136955,
+   "wf_p95_s": 12.604000091552734,
+   "request_mean_s": 1.2411237491793758,
+   "ttft_p50_s": 0.5721726518899999,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6998511063327744,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 49,
+    "tpu": 15
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 412,
+    "http://127.0.0.1:8000": 274
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 45.66453766822815,
+   "wf_mean_s": 19.01149432361126,
+   "wf_p95_s": 38.09903526306152,
+   "request_mean_s": 3.792576708120624,
+   "ttft_p50_s": 0.9173223142500078,
+   "ttft_p99_s": 9.047340508979985,
+   "cache_hit": 0.41669935204505876,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 39,
+    "tpu": 25
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 5717
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 43.249101400375366,
+   "wf_mean_s": 9.585448607802391,
+   "wf_p95_s": 13.361032009124756,
+   "request_mean_s": 1.4141590264593729,
+   "ttft_p50_s": 0.5914608544099949,
+   "ttft_p99_s": 1.7444838071999997,
+   "cache_hit": 0.6635374865731565,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "tpu": 32,
+    "gpu": 32
+   },
+   "wf_switched": "4/16",
+   "prewarm_attempts": 5,
+   "prewarm_completed": 3,
+   "prewarm_uncached_tokens": 18094,
+   "gap_decisions": {
+    "no_predicted_saving": 30,
+    "prewarm": 5,
+    "prewarm_cooldown": 2,
+    "destination_kv_pressure": 11
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 42,
+    "balanced_warmed_move": 3,
+    "balanced_cost_move": 3
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2603
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "CA",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 41.469032526016235,
+   "wf_mean_s": 9.630777135491371,
+   "wf_p95_s": 12.58605670928955,
+   "request_mean_s": 1.4362567846168772,
+   "ttft_p50_s": 0.5487030922899976,
+   "ttft_p99_s": 2.5503083590000024,
+   "cache_hit": 0.6787247966110227,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 36,
+    "tpu": 28
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1372
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "LB",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 50.418734073638916,
+   "wf_mean_s": 10.724799275398254,
+   "wf_p95_s": 15.195613622665405,
+   "request_mean_s": 1.7209029419582822,
+   "ttft_p50_s": 0.7387421432200014,
+   "ttft_p99_s": 2.287276628550007,
+   "cache_hit": 0.47123425218469067,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 29,
+    "gpu": 35
+   },
+   "wf_switched": "12/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 778,
+    "http://127.0.0.1:8000": 3538
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "KVA",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 41.469032526016235,
+   "wf_mean_s": 9.630777135491371,
+   "wf_p95_s": 12.58605670928955,
+   "request_mean_s": 1.4362567846168772,
+   "ttft_p50_s": 0.5487030922899976,
+   "ttft_p99_s": 2.5503083590000024,
+   "cache_hit": 0.6787247966110227,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 36,
+    "tpu": 28
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1372
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.39225816726685,
+   "wf_mean_s": 8.299711614847183,
+   "wf_p95_s": 11.55867862701416,
+   "request_mean_s": 1.1146310300948439,
+   "ttft_p50_s": 0.5078135961600054,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.7001678721034218,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 29,
+    "gpu": 35
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 45,
+    "no_destination_room": 1,
+    "gap_too_short": 2
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1271
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 72.52147507667542,
+   "wf_mean_s": 8.62607479095459,
+   "wf_p95_s": 11.841257572174072,
+   "request_mean_s": 1.2179561957435945,
+   "ttft_p50_s": 0.49138366928000465,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6772447610676782,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "tpu": 44,
+    "gpu": 20
+   },
+   "wf_switched": "1/16",
+   "prewarm_attempts": 5,
+   "prewarm_completed": 5,
+   "prewarm_uncached_tokens": 35459,
+   "gap_decisions": {
+    "no_predicted_saving": 42,
+    "prewarm": 5,
+    "destination_kv_pressure": 1
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 47,
+    "balanced_warmed_move": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 3224
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.28124141693115,
+   "wf_mean_s": 9.444898903369904,
+   "wf_p95_s": 12.906143426895142,
+   "request_mean_s": 1.3790215988600005,
+   "ttft_p50_s": 0.5259240302599952,
+   "ttft_p99_s": 1.7963521308000001,
+   "cache_hit": 0.6657914353858224,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 31,
+    "tpu": 33
+   },
+   "wf_switched": "1/16",
+   "prewarm_attempts": 1,
+   "prewarm_completed": 1,
+   "prewarm_uncached_tokens": 8192,
+   "gap_decisions": {
+    "balanced_enough": 34,
+    "gap_too_short": 3,
+    "no_destination_room": 10,
+    "move_balance": 1
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 47,
+    "gap_move_balance": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2243
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "LB",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 48.89199090003967,
+   "wf_mean_s": 11.09825910627842,
+   "wf_p95_s": 18.103009939193726,
+   "request_mean_s": 1.8031272739592168,
+   "ttft_p50_s": 0.7410237069299939,
+   "ttft_p99_s": 2.57641192074,
+   "cache_hit": 0.4585342053599433,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 39,
+    "tpu": 25
+   },
+   "wf_switched": "10/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 720,
+    "http://127.0.0.1:8000": 3909
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "LB",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 49.67240834236145,
+   "wf_mean_s": 10.999416440725327,
+   "wf_p95_s": 14.501835107803345,
+   "request_mean_s": 1.7676509844174986,
+   "ttft_p50_s": 0.7883883000999994,
+   "ttft_p99_s": 2.362078739300003,
+   "cache_hit": 0.4728283731459217,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 37,
+    "tpu": 27
+   },
+   "wf_switched": "12/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 1065,
+    "http://127.0.0.1:8000": 3247
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.3447539806366,
+   "wf_mean_s": 8.418489143252373,
+   "wf_p95_s": 11.712895393371582,
+   "request_mean_s": 1.1443254091512503,
+   "ttft_p50_s": 0.432601355400001,
+   "ttft_p99_s": 1.3700761753599942,
+   "cache_hit": 0.6893110968167057,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 20,
+    "tpu": 44
+   },
+   "wf_switched": "1/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2559
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "KVA",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 31.575239896774292,
+   "wf_mean_s": 13.719989284873009,
+   "wf_p95_s": 18.04928421974182,
+   "request_mean_s": 2.447794194821249,
+   "ttft_p50_s": 0.7955162631799979,
+   "ttft_p99_s": 3.6626943116000006,
+   "cache_hit": 0.601366065157121,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 40,
+    "tpu": 24
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2590
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 34.368572473526,
+   "wf_mean_s": 14.073659524321556,
+   "wf_p95_s": 21.087178945541382,
+   "request_mean_s": 2.546977374253905,
+   "ttft_p50_s": 0.8358161252900018,
+   "ttft_p99_s": 3.6562898916000006,
+   "cache_hit": 0.5670806082501771,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 28,
+    "gpu": 36
+   },
+   "wf_switched": "7/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 14,
+    "gap_too_short": 8,
+    "no_destination_room": 18,
+    "move_relieve": 5,
+    "move_balance": 3
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 40,
+    "gap_move_relieve": 5,
+    "gap_move_balance": 3
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 410,
+    "http://127.0.0.1:8000": 2470
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.37643122673035,
+   "wf_mean_s": 9.475848749279976,
+   "wf_p95_s": 13.298633575439453,
+   "request_mean_s": 1.4303996871159388,
+   "ttft_p50_s": 0.5494190061599973,
+   "ttft_p99_s": 1.7913521308000036,
+   "cache_hit": 0.6983392700189666,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 32,
+    "tpu": 32
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 39,
+    "gap_too_short": 3,
+    "no_destination_room": 6
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1643
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "CA",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 72.51310420036316,
+   "wf_mean_s": 8.661958560347557,
+   "wf_p95_s": 11.841257572174072,
+   "request_mean_s": 1.2269271416993766,
+   "ttft_p50_s": 0.6283359266000019,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6983392700189666,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "tpu": 19,
+    "gpu": 45
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 46,
+    "http://127.0.0.1:8000": 735
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.36742448806763,
+   "wf_mean_s": 8.339140087366104,
+   "wf_p95_s": 11.217353820800781,
+   "request_mean_s": 1.1025818957420328,
+   "ttft_p50_s": 0.48528636660000046,
+   "ttft_p99_s": 1.3700761753600001,
+   "cache_hit": 0.6918370661099622,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "tpu": 38,
+    "gpu": 26
+   },
+   "wf_switched": "1/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2184
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.37643122673035,
+   "wf_mean_s": 9.475848749279976,
+   "wf_p95_s": 13.298633575439453,
+   "request_mean_s": 1.4303996871159388,
+   "ttft_p50_s": 0.5494190061599973,
+   "ttft_p99_s": 1.7913521308000036,
+   "cache_hit": 0.6983392700189666,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 32,
+    "tpu": 32
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 39,
+    "gap_too_short": 3,
+    "no_destination_room": 6
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1643
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "KVA",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.37643122673035,
+   "wf_mean_s": 9.475848749279976,
+   "wf_p95_s": 13.298633575439453,
+   "request_mean_s": 1.4303996871159388,
+   "ttft_p50_s": 0.5494190061599973,
+   "ttft_p99_s": 1.7913521308000036,
+   "cache_hit": 0.6983392700189666,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 32,
+    "tpu": 32
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1643
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 39.426328897476196,
+   "wf_mean_s": 9.364689230918884,
+   "wf_p95_s": 12.592960119247437,
+   "request_mean_s": 1.3697348126967195,
+   "ttft_p50_s": 0.5221174632299999,
+   "ttft_p99_s": 2.306749667360009,
+   "cache_hit": 0.6919833184252407,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 32,
+    "gpu": 32
+   },
+   "wf_switched": "1/16",
+   "prewarm_attempts": 2,
+   "prewarm_completed": 2,
+   "prewarm_uncached_tokens": 20480,
+   "gap_decisions": {
+    "no_predicted_saving": 36,
+    "prewarm": 2,
+    "destination_kv_pressure": 10
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 47,
+    "balanced_cost_move": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1739
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 74.43732738494873,
+   "wf_mean_s": 8.582725241780281,
+   "wf_p95_s": 11.773805379867554,
+   "request_mean_s": 1.163478183358752,
+   "ttft_p50_s": 0.5710561507700014,
+   "ttft_p99_s": 1.370076175360019,
+   "cache_hit": 0.6600313439756761,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 39,
+    "tpu": 25
+   },
+   "wf_switched": "4/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 43,
+    "move_balance": 4,
+    "gap_too_short": 1
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 44,
+    "gap_move_balance": 4
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1401
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 69.76869106292725,
+   "wf_mean_s": 8.405831709504128,
+   "wf_p95_s": 11.699321746826172,
+   "request_mean_s": 1.130020428345315,
+   "ttft_p50_s": 0.5029525561599968,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.665032584830919,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 40,
+    "gpu": 24
+   },
+   "wf_switched": "2/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2383
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "KVA",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 72.51310420036316,
+   "wf_mean_s": 8.661958560347557,
+   "wf_p95_s": 11.841257572174072,
+   "request_mean_s": 1.2269271416993766,
+   "ttft_p50_s": 0.6283359266000019,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6983392700189666,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "tpu": 19,
+    "gpu": 45
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 46,
+    "http://127.0.0.1:8000": 735
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.7299656867981,
+   "wf_mean_s": 8.530206471681595,
+   "wf_p95_s": 12.841744422912598,
+   "request_mean_s": 1.1939891199170318,
+   "ttft_p50_s": 0.560900495330003,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6983392700189666,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "tpu": 25,
+    "gpu": 39
+   },
+   "wf_switched": "2/16",
+   "prewarm_attempts": 2,
+   "prewarm_completed": 2,
+   "prewarm_uncached_tokens": 16384,
+   "gap_decisions": {
+    "balanced_enough": 37,
+    "gap_too_short": 9,
+    "move_balance": 2
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 46,
+    "gap_move_balance": 2
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1116
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 72.09920525550842,
+   "wf_mean_s": 8.40346483886242,
+   "wf_p95_s": 11.67290186882019,
+   "request_mean_s": 1.1186630849709378,
+   "ttft_p50_s": 0.5396664345599973,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6998511063327744,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 37,
+    "tpu": 27
+   },
+   "wf_switched": "2/16",
+   "prewarm_attempts": 2,
+   "prewarm_completed": 2,
+   "prewarm_uncached_tokens": 16384,
+   "gap_decisions": {
+    "balanced_enough": 44,
+    "move_balance": 2,
+    "gap_too_short": 2
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 46,
+    "gap_move_balance": 2
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1078
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.844669580459595,
+   "wf_mean_s": 9.305380448698997,
+   "wf_p95_s": 12.770432472229004,
+   "request_mean_s": 1.3660482369299989,
+   "ttft_p50_s": 0.50781359616,
+   "ttft_p99_s": 1.7444838071999997,
+   "cache_hit": 0.7001678721034218,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 32,
+    "gpu": 32
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 36,
+    "gap_too_short": 1,
+    "no_destination_room": 11
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1491
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "CA",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 34.37764382362366,
+   "wf_mean_s": 14.160759955644608,
+   "wf_p95_s": 18.824105978012085,
+   "request_mean_s": 2.6016274890228126,
+   "ttft_p50_s": 0.7971449657599994,
+   "ttft_p99_s": 3.6613105115999995,
+   "cache_hit": 0.5571540916870981,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 37,
+    "tpu": 27
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 3558
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "CA",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 44.77705144882202,
+   "wf_mean_s": 10.09998694062233,
+   "wf_p95_s": 14.910510301589966,
+   "request_mean_s": 1.5864342360817196,
+   "ttft_p50_s": 0.5592552755699991,
+   "ttft_p99_s": 2.207027981779998,
+   "cache_hit": 0.6574455289818198,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 30,
+    "tpu": 34
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2264
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "CA",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 34.984957695007324,
+   "wf_mean_s": 15.152327954769135,
+   "wf_p95_s": 25.94495964050293,
+   "request_mean_s": 2.816644489438123,
+   "ttft_p50_s": 0.9529687895600016,
+   "ttft_p99_s": 4.1870137278,
+   "cache_hit": 0.5103911341379831,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 24,
+    "gpu": 40
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 3927
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 48.489917039871216,
+   "wf_mean_s": 11.254040017724037,
+   "wf_p95_s": 19.58814787864685,
+   "request_mean_s": 1.8749475048696858,
+   "ttft_p50_s": 0.6661808660799977,
+   "ttft_p99_s": 3.158828530000001,
+   "cache_hit": 0.511202602889701,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "tpu": 32,
+    "gpu": 32
+   },
+   "wf_switched": "6/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 4102
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "KVA",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 69.8735499382019,
+   "wf_mean_s": 8.398360162973404,
+   "wf_p95_s": 11.514521360397339,
+   "request_mean_s": 1.1281525400946897,
+   "ttft_p50_s": 0.5178358856399967,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6999136492300067,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 43,
+    "tpu": 21
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 967
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 36.10597515106201,
+   "wf_mean_s": 13.467587113380432,
+   "wf_p95_s": 20.64261794090271,
+   "request_mean_s": 2.42833427613281,
+   "ttft_p50_s": 0.7971449657599994,
+   "ttft_p99_s": 3.3104087624,
+   "cache_hit": 0.596444156605141,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 33,
+    "tpu": 31
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 20,
+    "gap_too_short": 10,
+    "move_relieve": 3,
+    "no_destination_room": 15
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 45,
+    "gap_move_relieve": 3
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2763
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "LB",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 42.40422821044922,
+   "wf_mean_s": 17.457978069782257,
+   "wf_p95_s": 24.554729461669922,
+   "request_mean_s": 3.3930570185215654,
+   "ttft_p50_s": 1.480642876370002,
+   "ttft_p99_s": 5.536407389359999,
+   "cache_hit": 0.35847573465918553,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 22,
+    "gpu": 42
+   },
+   "wf_switched": "13/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 1510,
+    "http://127.0.0.1:8000": 4736
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 35.98935914039612,
+   "wf_mean_s": 15.088351145386696,
+   "wf_p95_s": 23.1664617061615,
+   "request_mean_s": 2.789884661132968,
+   "ttft_p50_s": 0.8171597484100026,
+   "ttft_p99_s": 4.322180077189991,
+   "cache_hit": 0.5137751099093529,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "tpu": 23,
+    "gpu": 41
+   },
+   "wf_switched": "5/16",
+   "prewarm_attempts": 3,
+   "prewarm_completed": 2,
+   "prewarm_uncached_tokens": 26260,
+   "gap_decisions": {
+    "no_predicted_saving": 16,
+    "destination_kv_pressure": 26,
+    "destination_busy": 1,
+    "prewarm": 3,
+    "prewarm_cooldown": 2
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_cost_move": 6,
+    "balanced_affinity": 41,
+    "balanced_warmed_move": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 449,
+    "http://127.0.0.1:8000": 3702
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 47.02252960205078,
+   "wf_mean_s": 9.831300422549248,
+   "wf_p95_s": 13.140426397323608,
+   "request_mean_s": 1.4975282280507811,
+   "ttft_p50_s": 0.5529472050000024,
+   "ttft_p99_s": 2.314794479729997,
+   "cache_hit": 0.6921351135097821,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 35,
+    "tpu": 29
+   },
+   "wf_switched": "2/16",
+   "prewarm_attempts": 4,
+   "prewarm_completed": 4,
+   "prewarm_uncached_tokens": 20862,
+   "gap_decisions": {
+    "no_predicted_saving": 35,
+    "destination_kv_pressure": 9,
+    "prewarm": 4
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 45,
+    "balanced_warmed_move": 3
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1572
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "CA",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 76.8355929851532,
+   "wf_mean_s": 8.893307492136955,
+   "wf_p95_s": 12.604000091552734,
+   "request_mean_s": 1.2411237491793758,
+   "ttft_p50_s": 0.5721726518899999,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6998511063327744,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 49,
+    "tpu": 15
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 412,
+    "http://127.0.0.1:8000": 274
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "KVA",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.39225816726685,
+   "wf_mean_s": 8.299711614847183,
+   "wf_p95_s": 11.55867862701416,
+   "request_mean_s": 1.1146310300948439,
+   "ttft_p50_s": 0.5078135961600054,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.7001678721034218,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 29,
+    "gpu": 35
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1271
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "KVA",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 34.45285081863403,
+   "wf_mean_s": 14.085010051727295,
+   "wf_p95_s": 19.283780336380005,
+   "request_mean_s": 2.5826900122982823,
+   "ttft_p50_s": 0.7940246547399994,
+   "ttft_p99_s": 3.6613105115999995,
+   "cache_hit": 0.5492590707930487,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 40,
+    "tpu": 24
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 3588
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "CA",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 69.8735499382019,
+   "wf_mean_s": 8.398360162973404,
+   "wf_p95_s": 11.514521360397339,
+   "request_mean_s": 1.1281525400946897,
+   "ttft_p50_s": 0.5178358856399967,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6999136492300067,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 43,
+    "tpu": 21
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 967
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 31.502800226211548,
+   "wf_mean_s": 12.945162549614906,
+   "wf_p95_s": 21.165701150894165,
+   "request_mean_s": 2.297728138028437,
+   "ttft_p50_s": 0.5884732642899984,
+   "ttft_p99_s": 3.3104087624,
+   "cache_hit": 0.6680544633081988,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 33,
+    "tpu": 31
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 3,
+   "prewarm_completed": 2,
+   "prewarm_uncached_tokens": 21783,
+   "gap_decisions": {
+    "balanced_enough": 23,
+    "gap_too_short": 9,
+    "move_relieve": 3,
+    "no_destination_room": 13
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 45,
+    "gap_move_relieve": 3
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2012
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 69.7714467048645,
+   "wf_mean_s": 8.41006675362587,
+   "wf_p95_s": 11.592173337936401,
+   "request_mean_s": 1.1310791888534393,
+   "ttft_p50_s": 0.4777462995200068,
+   "ttft_p99_s": 1.4510859765500186,
+   "cache_hit": 0.6919833184252407,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 40,
+    "gpu": 24
+   },
+   "wf_switched": "1/16",
+   "prewarm_attempts": 3,
+   "prewarm_completed": 3,
+   "prewarm_uncached_tokens": 19142,
+   "gap_decisions": {
+    "no_predicted_saving": 45,
+    "prewarm": 3
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 47,
+    "balanced_warmed_move": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2415
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 47.10144376754761,
+   "wf_mean_s": 20.395705461502075,
+   "wf_p95_s": 37.80764579772949,
+   "request_mean_s": 4.12748886905578,
+   "ttft_p50_s": 1.5382841449400004,
+   "ttft_p99_s": 8.103310839419983,
+   "cache_hit": 0.36795495819925733,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 30,
+    "gpu": 34
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 6555
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 36.48758578300476,
+   "wf_mean_s": 14.418095156550407,
+   "wf_p95_s": 18.079176425933838,
+   "request_mean_s": 2.665961289038904,
+   "ttft_p50_s": 0.8439945512299971,
+   "ttft_p99_s": 3.609616248140002,
+   "cache_hit": 0.5393902946754869,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 42,
+    "tpu": 22
+   },
+   "wf_switched": "4/16",
+   "prewarm_attempts": 2,
+   "prewarm_completed": 1,
+   "prewarm_uncached_tokens": 2498,
+   "gap_decisions": {
+    "destination_kv_pressure": 30,
+    "no_predicted_saving": 13,
+    "prewarm": 2,
+    "prewarm_cooldown": 1,
+    "destination_busy": 1,
+    "gap_too_short": 1
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 44,
+    "balanced_cost_move": 4
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 318,
+    "http://127.0.0.1:8000": 3258
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "CA",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.844669580459595,
+   "wf_mean_s": 9.305380448698997,
+   "wf_p95_s": 12.770432472229004,
+   "request_mean_s": 1.3660482369299989,
+   "ttft_p50_s": 0.50781359616,
+   "ttft_p99_s": 1.7444838071999997,
+   "cache_hit": 0.7001678721034218,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 32,
+    "gpu": 32
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1491
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 42.50616002082825,
+   "wf_mean_s": 18.14199009537697,
+   "wf_p95_s": 29.888619661331177,
+   "request_mean_s": 3.553294398429059,
+   "ttft_p50_s": 1.1203973093799997,
+   "ttft_p99_s": 8.074550322779999,
+   "cache_hit": 0.4196101372913092,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "tpu": 32,
+    "gpu": 32
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 5569
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "LB",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 39.09181189537048,
+   "wf_mean_s": 15.389279037714005,
+   "wf_p95_s": 21.916125297546387,
+   "request_mean_s": 2.9087572582742207,
+   "ttft_p50_s": 1.1450994821799974,
+   "ttft_p99_s": 4.621655671940001,
+   "cache_hit": 0.44619204021526265,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 36,
+    "tpu": 28
+   },
+   "wf_switched": "10/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 476,
+    "http://127.0.0.1:8000": 4392
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 43.54182052612305,
+   "wf_mean_s": 9.74606503546238,
+   "wf_p95_s": 14.75961709022522,
+   "request_mean_s": 1.4650787574703124,
+   "ttft_p50_s": 0.5078135961599983,
+   "ttft_p99_s": 2.4069002823799988,
+   "cache_hit": 0.6746357197898153,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 32,
+    "tpu": 32
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 3,
+   "prewarm_completed": 1,
+   "prewarm_uncached_tokens": 10772,
+   "gap_decisions": {
+    "balanced_enough": 34,
+    "gap_too_short": 3,
+    "no_destination_room": 8,
+    "move_relieve": 2,
+    "move_balance": 1
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 45,
+    "gap_move_relieve": 2,
+    "gap_move_balance": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1883
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 32.14725637435913,
+   "wf_mean_s": 13.67709156870842,
+   "wf_p95_s": 19.368260622024536,
+   "request_mean_s": 2.458976019744377,
+   "ttft_p50_s": 0.7551587770899957,
+   "ttft_p99_s": 2.9905294434000016,
+   "cache_hit": 0.6167024898413844,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 37,
+    "tpu": 27
+   },
+   "wf_switched": "4/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 19,
+    "gap_too_short": 6,
+    "move_relieve": 2,
+    "no_destination_room": 19,
+    "move_balance": 2
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 44,
+    "gap_move_relieve": 2,
+    "gap_move_balance": 2
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2092
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 44.56593632698059,
+   "wf_mean_s": 18.33761414885521,
+   "wf_p95_s": 32.43061184883118,
+   "request_mean_s": 3.645841037056564,
+   "ttft_p50_s": 1.3700761753599977,
+   "ttft_p99_s": 5.963725160619994,
+   "cache_hit": 0.3706342230651802,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 34,
+    "tpu": 30
+   },
+   "wf_switched": "5/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 56,
+    "http://127.0.0.1:8000": 6039
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 32.35491919517517,
+   "wf_mean_s": 13.503873035311699,
+   "wf_p95_s": 18.767949104309082,
+   "request_mean_s": 2.4045307562331257,
+   "ttft_p50_s": 0.692625930980002,
+   "ttft_p99_s": 3.6562898916000006,
+   "cache_hit": 0.6525175315296478,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 24,
+    "gpu": 40
+   },
+   "wf_switched": "4/16",
+   "prewarm_attempts": 5,
+   "prewarm_completed": 2,
+   "prewarm_uncached_tokens": 16384,
+   "gap_decisions": {
+    "balanced_enough": 14,
+    "gap_too_short": 5,
+    "no_destination_room": 24,
+    "move_relieve": 4,
+    "move_balance": 1
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 44,
+    "gap_move_relieve": 4
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 234,
+    "http://127.0.0.1:8000": 2225
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 41.658666133880615,
+   "wf_mean_s": 9.570187479257584,
+   "wf_p95_s": 13.325860261917114,
+   "request_mean_s": 1.4539843693435952,
+   "ttft_p50_s": 0.5609004953299959,
+   "ttft_p99_s": 1.7444838071999997,
+   "cache_hit": 0.6904442491249171,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "tpu": 33,
+    "gpu": 31
+   },
+   "wf_switched": "2/16",
+   "prewarm_attempts": 4,
+   "prewarm_completed": 3,
+   "prewarm_uncached_tokens": 19245,
+   "gap_decisions": {
+    "no_predicted_saving": 30,
+    "prewarm": 4,
+    "destination_kv_pressure": 12,
+    "prewarm_cooldown": 2
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 46,
+    "balanced_cost_move": 1,
+    "balanced_warmed_move": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1992
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "LB",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 76.52002930641174,
+   "wf_mean_s": 9.065694957971573,
+   "wf_p95_s": 12.81971001625061,
+   "request_mean_s": 1.3061268631359386,
+   "ttft_p50_s": 0.6585710438400056,
+   "ttft_p99_s": 1.6536609435600127,
+   "cache_hit": 0.5138455262868887,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 29,
+    "gpu": 35
+   },
+   "wf_switched": "13/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 623,
+    "http://127.0.0.1:8000": 3014
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.2073769569397,
+   "wf_mean_s": 8.168781131505966,
+   "wf_p95_s": 11.206048965454102,
+   "request_mean_s": 1.0707577833828135,
+   "ttft_p50_s": 0.5087250232500011,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6999136492300067,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 36,
+    "tpu": 28
+   },
+   "wf_switched": "2/16",
+   "prewarm_attempts": 2,
+   "prewarm_completed": 2,
+   "prewarm_uncached_tokens": 16384,
+   "gap_decisions": {
+    "balanced_enough": 45,
+    "gap_too_short": 1,
+    "move_balance": 2
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 46,
+    "gap_move_balance": 2
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1561
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "CA",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 39.1269690990448,
+   "wf_mean_s": 14.889451816678047,
+   "wf_p95_s": 24.89927363395691,
+   "request_mean_s": 2.7620660846487515,
+   "ttft_p50_s": 0.769115245590001,
+   "ttft_p99_s": 4.365598173480002,
+   "cache_hit": 0.5367514394640643,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 38,
+    "tpu": 26
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 3739
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 47.357686281204224,
+   "wf_mean_s": 11.534863755106926,
+   "wf_p95_s": 16.2426917552948,
+   "request_mean_s": 1.9234190646778146,
+   "ttft_p50_s": 0.6585710438399985,
+   "ttft_p99_s": 3.3647423777200274,
+   "cache_hit": 0.508448516606787,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 29,
+    "tpu": 35
+   },
+   "wf_switched": "6/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 4264
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "CA",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.39225816726685,
+   "wf_mean_s": 8.299711614847183,
+   "wf_p95_s": 11.55867862701416,
+   "request_mean_s": 1.1146310300948439,
+   "ttft_p50_s": 0.5078135961600054,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.7001678721034218,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 29,
+    "gpu": 35
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1271
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "LB",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 78.46820640563965,
+   "wf_mean_s": 9.167142242193222,
+   "wf_p95_s": 12.0695641040802,
+   "request_mean_s": 1.3095824363779704,
+   "ttft_p50_s": 0.6623205939200005,
+   "ttft_p99_s": 1.8706409259400019,
+   "cache_hit": 0.5107072351365576,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 40,
+    "tpu": 24
+   },
+   "wf_switched": "12/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 1055,
+    "http://127.0.0.1:8000": 2652
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 41.32764744758606,
+   "wf_mean_s": 9.481178015470505,
+   "wf_p95_s": 12.906143426895142,
+   "request_mean_s": 1.38809137725375,
+   "ttft_p50_s": 0.5259240302599952,
+   "ttft_p99_s": 1.7963521308000001,
+   "cache_hit": 0.6686088714016548,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 31,
+    "tpu": 33
+   },
+   "wf_switched": "1/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 33,
+    "gap_too_short": 3,
+    "no_destination_room": 11,
+    "move_balance": 1
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 47,
+    "gap_move_balance": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2070
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "LB",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 38.4942409992218,
+   "wf_mean_s": 16.285216480493546,
+   "wf_p95_s": 21.780000686645508,
+   "request_mean_s": 3.089100996188438,
+   "ttft_p50_s": 1.3700761753599977,
+   "ttft_p99_s": 5.131506019519994,
+   "cache_hit": 0.42699808062171424,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 39,
+    "tpu": 25
+   },
+   "wf_switched": "13/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 1093,
+    "http://127.0.0.1:8000": 3951
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.8319947719574,
+   "wf_mean_s": 9.66767929494381,
+   "wf_p95_s": 14.633724451065063,
+   "request_mean_s": 1.4454823259128127,
+   "ttft_p50_s": 0.5812247140200011,
+   "ttft_p99_s": 1.8013645907999996,
+   "cache_hit": 0.639320965424842,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 33,
+    "gpu": 31
+   },
+   "wf_switched": "4/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2534
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.71782779693604,
+   "wf_mean_s": 8.526696100831032,
+   "wf_p95_s": 12.841744422912598,
+   "request_mean_s": 1.1931115263129692,
+   "ttft_p50_s": 0.560900495330003,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6904442491249171,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "tpu": 26,
+    "gpu": 38
+   },
+   "wf_switched": "1/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 38,
+    "gap_too_short": 9,
+    "move_balance": 1
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 47,
+    "gap_move_balance": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1116
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "KVA",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 33.399049043655396,
+   "wf_mean_s": 14.231203988194466,
+   "wf_p95_s": 21.63540482521057,
+   "request_mean_s": 2.5975041202035927,
+   "ttft_p50_s": 0.7289589122300022,
+   "ttft_p99_s": 3.6741247916000006,
+   "cache_hit": 0.5897174414408761,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 43,
+    "tpu": 21
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2485
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "KVA",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 32.31723928451538,
+   "wf_mean_s": 13.997301205992699,
+   "wf_p95_s": 21.172991275787354,
+   "request_mean_s": 2.5278878029474994,
+   "ttft_p50_s": 0.7546345373600012,
+   "ttft_p99_s": 3.6562898916000006,
+   "cache_hit": 0.5929161390750787,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 24,
+    "gpu": 40
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 2698
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "KVA",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.844669580459595,
+   "wf_mean_s": 9.305380448698997,
+   "wf_p95_s": 12.770432472229004,
+   "request_mean_s": 1.3660482369299989,
+   "ttft_p50_s": 0.50781359616,
+   "ttft_p99_s": 1.7444838071999997,
+   "cache_hit": 0.7001678721034218,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 32,
+    "gpu": 32
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1491
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 44.070940017700195,
+   "wf_mean_s": 9.79925599694252,
+   "wf_p95_s": 14.75961709022522,
+   "request_mean_s": 1.4783764984662489,
+   "ttft_p50_s": 0.5078135961600054,
+   "ttft_p99_s": 2.4069002823799988,
+   "cache_hit": 0.6504110374096318,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 32,
+    "tpu": 32
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 34,
+    "gap_too_short": 3,
+    "no_destination_room": 8,
+    "move_relieve": 2,
+    "move_balance": 1
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 45,
+    "gap_move_relieve": 2,
+    "gap_move_balance": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1883
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "LB",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 47.43952655792236,
+   "wf_mean_s": 10.98519016802311,
+   "wf_p95_s": 16.09016728401184,
+   "request_mean_s": 1.8077350409806257,
+   "ttft_p50_s": 0.6585710438400056,
+   "ttft_p99_s": 2.5730224218700215,
+   "cache_hit": 0.47968419916423805,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "gpu": 36,
+    "tpu": 28
+   },
+   "wf_switched": "12/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 859,
+    "http://127.0.0.1:8000": 3466
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "LB",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 38.47510385513306,
+   "wf_mean_s": 16.16067998111248,
+   "wf_p95_s": 24.63313889503479,
+   "request_mean_s": 3.079873119556562,
+   "ttft_p50_s": 1.1958235977200005,
+   "ttft_p99_s": 5.5622575041200015,
+   "cache_hit": 0.3926638321906525,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "gpu": 40,
+    "tpu": 24
+   },
+   "wf_switched": "15/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 1034,
+    "http://127.0.0.1:8000": 4535
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 35.12343215942383,
+   "wf_mean_s": 15.077257335186005,
+   "wf_p95_s": 23.096781492233276,
+   "request_mean_s": 2.797876830971091,
+   "ttft_p50_s": 1.08419055252,
+   "ttft_p99_s": 4.069736942979997,
+   "cache_hit": 0.5209855604474751,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "tpu": 23,
+    "gpu": 41
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 3,
+   "prewarm_completed": 2,
+   "prewarm_uncached_tokens": 16404,
+   "gap_decisions": {
+    "no_predicted_saving": 14,
+    "destination_kv_pressure": 27,
+    "prewarm": 3,
+    "destination_busy": 3,
+    "gap_too_short": 1
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 42,
+    "balanced_cost_move": 6
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 507,
+    "http://127.0.0.1:8000": 3532
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "LB",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 76.98002862930298,
+   "wf_mean_s": 9.205640852451324,
+   "wf_p95_s": 12.656513452529907,
+   "request_mean_s": 1.3628477147120304,
+   "ttft_p50_s": 0.6585710438400056,
+   "ttft_p99_s": 1.8070041982600031,
+   "cache_hit": 0.4862222633421227,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "tpu": 27,
+    "gpu": 37
+   },
+   "wf_switched": "14/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 1070,
+    "http://127.0.0.1:8000": 3149
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.39225816726685,
+   "wf_mean_s": 8.299711614847183,
+   "wf_p95_s": 11.55867862701416,
+   "request_mean_s": 1.1146310300948439,
+   "ttft_p50_s": 0.5078135961600054,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.7001678721034218,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 29,
+    "gpu": 35
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 45,
+    "no_destination_room": 1,
+    "gap_too_short": 2
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1271
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 73.95821857452393,
+   "wf_mean_s": 8.744375437498093,
+   "wf_p95_s": 13.063515663146973,
+   "request_mean_s": 1.2038907356773407,
+   "ttft_p50_s": 0.4911080505300003,
+   "ttft_p99_s": 1.3700761753600001,
+   "cache_hit": 0.6595304664617504,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "tpu": 46,
+    "gpu": 18
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 2,
+   "prewarm_completed": 2,
+   "prewarm_uncached_tokens": 16384,
+   "gap_decisions": {
+    "no_predicted_saving": 46,
+    "prewarm": 2
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 44,
+    "balanced_warmed_move": 1,
+    "balanced_cost_move": 3
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 3234
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 35.063756465911865,
+   "wf_mean_s": 14.084666475653648,
+   "wf_p95_s": 18.837464809417725,
+   "request_mean_s": 2.53896349520281,
+   "ttft_p50_s": 0.7152920681799948,
+   "ttft_p99_s": 3.4505601342899865,
+   "cache_hit": 0.5957938028146968,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 38,
+    "tpu": 26
+   },
+   "wf_switched": "4/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 20,
+    "gap_too_short": 8,
+    "move_relieve": 3,
+    "no_destination_room": 15,
+    "move_balance": 2
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 43,
+    "gap_move_relieve": 3,
+    "gap_move_balance": 2
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 387,
+    "http://127.0.0.1:8000": 1961
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "GAPSHIFT",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 35.107340574264526,
+   "wf_mean_s": 14.132590875029564,
+   "wf_p95_s": 19.467918634414673,
+   "request_mean_s": 2.572850844366874,
+   "ttft_p50_s": 0.8357028576700003,
+   "ttft_p99_s": 2.935723411339989,
+   "cache_hit": 0.5660584571455467,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 25,
+    "gpu": 39
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 3,
+   "prewarm_completed": 3,
+   "prewarm_uncached_tokens": 17847,
+   "gap_decisions": {
+    "no_predicted_saving": 21,
+    "destination_kv_pressure": 19,
+    "gap_too_short": 2,
+    "prewarm": 3,
+    "prewarm_budget": 3
+   },
+   "route_reasons": {
+    "balanced_initial": 16,
+    "balanced_affinity": 45,
+    "balanced_cost_move": 3
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 272,
+    "http://127.0.0.1:8000": 2811
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 56.379814863204956,
+   "wf_mean_s": 12.313120171427727,
+   "wf_p95_s": 19.989928722381592,
+   "request_mean_s": 2.096076918314377,
+   "ttft_p50_s": 0.6585710438399985,
+   "ttft_p99_s": 3.944329039459994,
+   "cache_hit": 0.46819525614210833,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "tpu": 38,
+    "gpu": 26
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 5510
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "GAPSHIFT_KV",
+   "concurrency": 8,
+   "rep": 0,
+   "makespan_s": 34.3988938331604,
+   "wf_mean_s": 14.133263766765594,
+   "wf_p95_s": 18.303006887435913,
+   "request_mean_s": 2.551112821277498,
+   "ttft_p50_s": 0.7580487174999959,
+   "ttft_p99_s": 2.6311711828800006,
+   "cache_hit": 0.645944163896514,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 36,
+    "tpu": 28
+   },
+   "wf_switched": "5/16",
+   "prewarm_attempts": 5,
+   "prewarm_completed": 1,
+   "prewarm_uncached_tokens": 11082,
+   "gap_decisions": {
+    "balanced_enough": 19,
+    "gap_too_short": 10,
+    "move_relieve": 4,
+    "no_destination_room": 14,
+    "move_balance": 1
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 43,
+    "gap_move_relieve": 4,
+    "gap_move_balance": 1
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 52,
+    "http://127.0.0.1:8000": 2247
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s3.jsonl",
+   "variant": "PROFILE",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 74.92325711250305,
+   "wf_mean_s": 8.855013027787209,
+   "wf_p95_s": 13.958218812942505,
+   "request_mean_s": 1.2751907567896883,
+   "ttft_p50_s": 0.50781359616,
+   "ttft_p99_s": 1.6241181576999892,
+   "cache_hit": 0.6340688655533454,
+   "cache_hit_max": 0.6993434950887419,
+   "devices": {
+    "tpu": 44,
+    "gpu": 20
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 3552
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s1.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.844669580459595,
+   "wf_mean_s": 9.305380448698997,
+   "wf_p95_s": 12.770432472229004,
+   "request_mean_s": 1.3660482369299989,
+   "ttft_p50_s": 0.50781359616,
+   "ttft_p99_s": 1.7444838071999997,
+   "cache_hit": 0.7001678721034218,
+   "cache_hit_max": 0.7012102088203455,
+   "devices": {
+    "tpu": 32,
+    "gpu": 32
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 36,
+    "gap_too_short": 1,
+    "no_destination_room": 11
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1491
+   }
+  },
+  {
+   "trace": "logs/ec2_long16/ec2_long16.jsonl",
+   "variant": "GAPSHIFT_KV_COLD",
+   "concurrency": 2,
+   "rep": 0,
+   "makespan_s": 70.37978219985962,
+   "wf_mean_s": 8.364489421248436,
+   "wf_p95_s": 11.376190423965454,
+   "request_mean_s": 1.1196848541581275,
+   "ttft_p50_s": 0.5746576452499994,
+   "ttft_p99_s": 1.370076175360012,
+   "cache_hit": 0.6761226568157088,
+   "cache_hit_max": 0.7007839333356567,
+   "devices": {
+    "gpu": 35,
+    "tpu": 29
+   },
+   "wf_switched": "3/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {
+    "balanced_enough": 42,
+    "gap_too_short": 3,
+    "move_balance": 3
+   },
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 45,
+    "gap_move_balance": 3
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1540
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "KVA",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.77505111694336,
+   "wf_mean_s": 9.38742744922638,
+   "wf_p95_s": 12.906143426895142,
+   "request_mean_s": 1.3646537371946867,
+   "ttft_p50_s": 0.5437004041999991,
+   "ttft_p99_s": 1.7963521308000001,
+   "cache_hit": 0.6766229116244671,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 37,
+    "tpu": 27
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {
+    "kv_first_placement": 16,
+    "kv_affinity": 48
+   },
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1718
+   }
+  },
+  {
+   "trace": "traces/sim/long16_s2.jsonl",
+   "variant": "CA",
+   "concurrency": 4,
+   "rep": 0,
+   "makespan_s": 42.77505111694336,
+   "wf_mean_s": 9.38742744922638,
+   "wf_p95_s": 12.906143426895142,
+   "request_mean_s": 1.3646537371946867,
+   "ttft_p50_s": 0.5437004041999991,
+   "ttft_p99_s": 1.7963521308000001,
+   "cache_hit": 0.6766229116244671,
+   "cache_hit_max": 0.7007520988920042,
+   "devices": {
+    "gpu": 37,
+    "tpu": 27
+   },
+   "wf_switched": "0/16",
+   "prewarm_attempts": 0,
+   "prewarm_completed": 0,
+   "prewarm_uncached_tokens": 0,
+   "gap_decisions": {},
+   "route_reasons": {},
+   "evicted_blocks": {
+    "http://127.0.0.1:8001": 0,
+    "http://127.0.0.1:8000": 1718
+   }
+  }
+ ]
+}

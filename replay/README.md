@@ -19,12 +19,37 @@ python replay/replay.py --trace traces/synthetic.jsonl --sweep \
 ```
 
 Output in `logs/<trace name>/`:
-- `CA_c4_r0.jsonl`: one line per LLM call (written by the Router: 4 timestamps, device, cached_tokens)
+- `CA_c4_r0.jsonl`: foreground `call` events, plus workflow completion events; GapShift adds `prewarm` and `gap_decision` events
 - `CA_c4_r0.meta.json`: settings, salt, wall time
+- `CA_c4_r0.metrics.json`: backend models, versions and raw engine metrics before/after the run
 - `CA_c4_r0.errors.jsonl`: failed calls, only if any (each call is retried once; a workflow whose call
   still fails is dropped, and the run's summary line says so)
 
-An existing log is skipped, so an interrupted sweep can just be restarted; `--overwrite` redoes it.
+A run is skipped only when completed metadata matches the requested configuration.
+An interrupted or different run requires `--overwrite` or a new output directory.
+Failed workflows cause a nonzero exit status.
+
+## Profile-based methods
+
+Collect profiles from the router machine while both engines are idle, then run:
+
+```bash
+python scripts/profile_backends.py --out logs/profiles.json
+python replay/replay.py --trace traces/synthetic.jsonl --sweep \
+    --policies GPU_ONLY TPU_ONLY CA PROFILE GAPSHIFT --profiles logs/profiles.json \
+    --concurrency_list 4 8 16 --reps 3
+```
+
+PROFILE adapts placement without pre-warming; GAPSHIFT can rebuild all or part
+of the previous prompt during the tool wait, then rechecks placement at arrival.
+Default predictions use previous observed steps and shared completed-gap history. `--gap_mode oracle` reveals actual future sizes/gaps as a labelled ablation.
+`--gap_scale`, `--gap_margin_s`, `--max_prewarms 0`, `--prewarm_token_ratio`,
+`--no_arrival_recheck` and `--full_prefix_only` support controlled ablations.
+The [EC2 guide](../scripts/ec2/README.md) and [method notes](../docs/gapshift.md)
+describe the full comparison and model assumptions.
+
+Analysis keeps pre-warm work separate from foreground latency and cache reuse.
+Cancelled pre-warms have unknown partial engine work and are counted explicitly.
 
 ## Details worth knowing
 
@@ -48,4 +73,25 @@ python replay/mock_vllm.py --port 8000 --prefill_tps 6000  --tpot 0.008 &   # "T
 python traces/gen_synthetic.py --tool_min 0.05 --tool_max 0.2 --per_combo 2 --out /tmp/fast.jsonl
 python replay/replay.py --trace /tmp/fast.jsonl --sweep --policies LB FF CA RR --concurrency_list 1 4 --reps 1
 python analysis/analyze.py logs/fast/*.jsonl
+```
+
+## Calibrated simulator
+
+`sim_vllm.py` models an engine more closely, for comparing policies when no
+accelerators are available. Its constants are fitted to `logs/profiles_*.json`, and
+it reproduces the hardware ordering of the EC2 baselines. It models:
+- block-level prefix caching with LRU eviction at the measured KV capacity;
+- continuous batching with `max_num_seqs` and a per-step token budget;
+- the tunnel delay on the GPU path.
+
+It can run as a server (same interface as vLLM) or in process through
+`scripts/sim_compare.py`, which runs this replay loop and the router in virtual
+time. Its numbers are simulation estimates, not measurements; see
+[docs/gapshift_kv.md](../docs/gapshift_kv.md).
+
+```bash
+python replay/sim_vllm.py --device gpu --port 8001 &
+python replay/sim_vllm.py --device tpu --port 8000 &
+python replay/replay.py --trace logs/ec2_long16/ec2_long16.jsonl --profiles logs/profiles_32768.json \
+    --policy GAPSHIFT_KV --concurrency 8 --limit 8 --log_dir /tmp/sim
 ```

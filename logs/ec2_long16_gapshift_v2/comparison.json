@@ -1,0 +1,390 @@
+{
+  "trace": "/home/jovyan/hetero-llm-inference/logs/ec2_long16/ec2_long16.jsonl",
+  "trace_sha256": "f60b693f859d0d7f5550ac6d859b24f1b0a2e8f4233722f7589ab716eb3d4918",
+  "profile_sha256": "5bd0c40861ab50f2fd9fc43b029fd077a961301881668abea744a05b6c63f560",
+  "source_sha256": "81ec081476860fe6b0de1df040ce4aaaf4f9cad6842ceba140c86a31c0e6bbe8",
+  "model": "Qwen/Qwen3-4B",
+  "backends": {
+    "gpu": "http://127.0.0.1:8001",
+    "tpu": "http://127.0.0.1:8000"
+  },
+  "seed": 2026,
+  "comparison_script_sha256": "c50c2e4dd2c5ce532f4f5e976a4ccc84d30e53a79cf06a618d686078308cca4c",
+  "plan": [
+    {
+      "rep": 0,
+      "concurrency": 2,
+      "variant": "CA"
+    },
+    {
+      "rep": 0,
+      "concurrency": 4,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 0,
+      "concurrency": 2,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 0,
+      "concurrency": 8,
+      "variant": "LB"
+    },
+    {
+      "rep": 0,
+      "concurrency": 8,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 0,
+      "concurrency": 2,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 0,
+      "concurrency": 4,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 0,
+      "concurrency": 4,
+      "variant": "LB"
+    },
+    {
+      "rep": 0,
+      "concurrency": 2,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 0,
+      "concurrency": 8,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 0,
+      "concurrency": 8,
+      "variant": "CA"
+    },
+    {
+      "rep": 0,
+      "concurrency": 8,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 0,
+      "concurrency": 4,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 0,
+      "concurrency": 4,
+      "variant": "CA"
+    },
+    {
+      "rep": 0,
+      "concurrency": 2,
+      "variant": "LB"
+    },
+    {
+      "rep": 1,
+      "concurrency": 8,
+      "variant": "LB"
+    },
+    {
+      "rep": 1,
+      "concurrency": 2,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 1,
+      "concurrency": 4,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 1,
+      "concurrency": 4,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 1,
+      "concurrency": 8,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 1,
+      "concurrency": 8,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 1,
+      "concurrency": 2,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 1,
+      "concurrency": 2,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 1,
+      "concurrency": 4,
+      "variant": "LB"
+    },
+    {
+      "rep": 1,
+      "concurrency": 4,
+      "variant": "CA"
+    },
+    {
+      "rep": 1,
+      "concurrency": 8,
+      "variant": "CA"
+    },
+    {
+      "rep": 1,
+      "concurrency": 2,
+      "variant": "CA"
+    },
+    {
+      "rep": 1,
+      "concurrency": 8,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 1,
+      "concurrency": 4,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 1,
+      "concurrency": 2,
+      "variant": "LB"
+    },
+    {
+      "rep": 2,
+      "concurrency": 4,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 2,
+      "concurrency": 8,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 2,
+      "concurrency": 2,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 2,
+      "concurrency": 4,
+      "variant": "LB"
+    },
+    {
+      "rep": 2,
+      "concurrency": 8,
+      "variant": "CA"
+    },
+    {
+      "rep": 2,
+      "concurrency": 4,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 2,
+      "concurrency": 2,
+      "variant": "LB"
+    },
+    {
+      "rep": 2,
+      "concurrency": 2,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 2,
+      "concurrency": 4,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 2,
+      "concurrency": 8,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 2,
+      "concurrency": 2,
+      "variant": "CA"
+    },
+    {
+      "rep": 2,
+      "concurrency": 8,
+      "variant": "LB"
+    },
+    {
+      "rep": 2,
+      "concurrency": 2,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 2,
+      "concurrency": 8,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 2,
+      "concurrency": 4,
+      "variant": "CA"
+    },
+    {
+      "rep": 3,
+      "concurrency": 2,
+      "variant": "CA"
+    },
+    {
+      "rep": 3,
+      "concurrency": 4,
+      "variant": "CA"
+    },
+    {
+      "rep": 3,
+      "concurrency": 2,
+      "variant": "LB"
+    },
+    {
+      "rep": 3,
+      "concurrency": 2,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 3,
+      "concurrency": 2,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 3,
+      "concurrency": 4,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 3,
+      "concurrency": 8,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 3,
+      "concurrency": 8,
+      "variant": "CA"
+    },
+    {
+      "rep": 3,
+      "concurrency": 4,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 3,
+      "concurrency": 4,
+      "variant": "LB"
+    },
+    {
+      "rep": 3,
+      "concurrency": 8,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 3,
+      "concurrency": 2,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 3,
+      "concurrency": 8,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 3,
+      "concurrency": 4,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 3,
+      "concurrency": 8,
+      "variant": "LB"
+    },
+    {
+      "rep": 4,
+      "concurrency": 8,
+      "variant": "LB"
+    },
+    {
+      "rep": 4,
+      "concurrency": 8,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 4,
+      "concurrency": 8,
+      "variant": "CA"
+    },
+    {
+      "rep": 4,
+      "concurrency": 2,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 4,
+      "concurrency": 8,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 4,
+      "concurrency": 2,
+      "variant": "LB"
+    },
+    {
+      "rep": 4,
+      "concurrency": 2,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 4,
+      "concurrency": 8,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 4,
+      "concurrency": 4,
+      "variant": "GAPSHIFT"
+    },
+    {
+      "rep": 4,
+      "concurrency": 4,
+      "variant": "PROFILE"
+    },
+    {
+      "rep": 4,
+      "concurrency": 2,
+      "variant": "CA"
+    },
+    {
+      "rep": 4,
+      "concurrency": 4,
+      "variant": "GAPSHIFT_LEGACY"
+    },
+    {
+      "rep": 4,
+      "concurrency": 4,
+      "variant": "CA"
+    },
+    {
+      "rep": 4,
+      "concurrency": 4,
+      "variant": "LB"
+    },
+    {
+      "rep": 4,
+      "concurrency": 2,
+      "variant": "GAPSHIFT"
+    }
+  ]
+}
